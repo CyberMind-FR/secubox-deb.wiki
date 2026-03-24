@@ -1,16 +1,21 @@
-## Navigation
+### Getting Started
+* [[Home]]
+* [[Live USB]]
+* [[Installation]]
+* [[First Boot]]
 
-**[Home](Home)**
+### User Guides
+* [[Dashboard]]
+* [[Security]]
+* [[Networking]]
+* [[Email]]
 
-### Modules
-- [🇬🇧 English](MODULES-EN)
-- [🇫🇷 Français](MODULES-FR)
-- [🇩🇪 Deutsch](MODULES-DE)
-- [🇨🇳 中文](MODULES-ZH)
+### Reference
+* [[API Reference]]
+* [[Configuration]]
+* [[Troubleshooting]]
 
-### Comparison
-- [UI Comparison](UI-COMPARISON)
-
-### Links
-- [Repository](https://github.com/CyberMind-FR/secubox-deb)
-- [SecuBox.in](https://secubox.in)
+### Development
+* [[Building Packages]]
+* [[Building Images]]
+* [[Contributing]]
