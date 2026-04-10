@@ -17,6 +17,10 @@
 * [[MODULES-DE|Modules DE]] 🇩🇪
 * [[MODULES-ZH|Modules 中文]] 🇨🇳
 
+### Architecture
+* [[Boot-Architecture|Boot Chain & Execution Modes]]
+* [[Graphic-Charter|Graphic Charter & 6 Modules]]
+
 ### Reference
 * [[API-Reference]] | [FR](API-Reference-FR) | [中文](API-Reference-ZH)
 * [[UI-COMPARISON|UI Comparison]]
