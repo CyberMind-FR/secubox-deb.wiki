@@ -1,4 +1,4 @@
-**[Home](Home)** | [FR](Home-FR) | [中文](Home-ZH) | **v1.5.3**
+**[Home](Home)** | [FR](Home-FR) | [中文](Home-ZH) | **v1.6.5**
 
 ### Getting Started
 * [[Live-USB-VirtualBox|VirtualBox (2 min)]] ⭐
