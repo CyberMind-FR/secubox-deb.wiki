@@ -1,8 +1,14 @@
 # SecuBox-DEB
 
-**Security Appliance for Debian** | [Français](Home-FR) | [中文](Home-ZH) | **v1.5.1**
+**Security Appliance for Debian** | [Français](Home-FR) | [中文](Home-ZH) | **v1.6.5**
 
 SecuBox is a complete security appliance solution ported from OpenWrt to Debian bookworm, designed for GlobalScale ARM64 boards (MOCHAbin, ESPRESSObin) and x86_64 systems. Now featuring **124 packages** with **2000+ API endpoints**.
+
+**v1.6.5 Highlights:**
+- 🖼️ **Kiosk Mode** - Fullscreen browser dashboard (default boot)
+- 🎨 **Plymouth Splash** - Animated boot screen
+- ⌨️ **Fixed Input Devices** - Keyboard/mouse in GUI mode
+- 🌉 **Bridge Mode** - Inline transparent bridge boot option
 
 ---
 
@@ -14,7 +20,7 @@ Test SecuBox instantly in VirtualBox - no USB drive needed:
 
 ```bash
 # Download image
-wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.5.1/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.6.5/secubox-live-amd64-bookworm.img.gz
 gunzip secubox-live-amd64-bookworm.img.gz
 
 # Convert to VDI format
@@ -50,7 +56,7 @@ Boot directly from USB on physical hardware:
 
 ```bash
 # Download
-wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.5.1/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.6.5/secubox-live-amd64-bookworm.img.gz
 
 # Flash to USB drive (replace /dev/sdX)
 zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress

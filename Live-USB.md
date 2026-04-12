@@ -6,16 +6,20 @@ Boot SecuBox directly from a USB drive with all packages pre-installed.
 
 ## Download
 
-**Latest Release:** [secubox-live-amd64-bookworm.img.gz](https://github.com/CyberMind-FR/secubox-deb/releases/latest)
+**Latest Release:** [SecuBox Live v1.6.5](https://github.com/CyberMind-FR/secubox-deb/releases/tag/v1.6.5)
 
 ## Features
 
 | Feature | Description |
 |---------|-------------|
-| UEFI Boot | Modern GRUB bootloader |
-| SquashFS | Compressed root (~250MB) |
+| UEFI + BIOS | Hybrid boot (GRUB) |
+| SquashFS | Compressed root (~350MB) |
 | Persistence | Save changes across reboots |
-| Slipstream | All 30+ SecuBox packages included |
+| Kiosk Mode | Fullscreen browser GUI (default) |
+| Console TUI | Text-based dashboard |
+| Bridge Mode | Inline transparent bridge |
+| Plymouth | Animated boot splash |
+| All 124+ Packages | Complete SecuBox stack |
 
 ## Flash to USB
 
@@ -42,20 +46,39 @@ sync
 
 | Option | Description |
 |--------|-------------|
-| **SecuBox Live** | Normal boot with persistence |
-| **Safe Mode** | Minimal drivers for troubleshooting |
-| **No Persistence** | Fresh start, changes not saved |
-| **To RAM** | Load entire system to memory |
+| ⚡ **SecuBox Live** | Console login with persistence |
+| 🖼️ **Kiosk GUI** | Fullscreen browser dashboard (default) |
+| 📟 **Console TUI** | Text-based dashboard interface |
+| 🌉 **Bridge Mode** | Inline transparent bridge |
+| 🔧 **Safe Mode** | Minimal drivers, no persistence |
+| 💾 **Install to Disk** | Permanent installation |
+| 🚀 **To RAM** | Load entire system to memory |
+| 🐛 **Debug** | Verbose boot with shell access |
 
 ## Default Credentials
 
 | Service | Username | Password |
 |---------|----------|----------|
-| Web UI | admin | admin |
+| Web UI | admin | secubox |
 | SSH | root | secubox |
 | SSH | secubox | secubox |
 
 **Important:** Change passwords after first boot!
+
+## Kiosk Mode
+
+The default boot option launches a fullscreen Chromium browser displaying the SecuBox dashboard.
+
+### Features
+- Auto-login to graphical session
+- Fullscreen browser on VT7
+- Keyboard/mouse input via libinput
+- VT switching (Ctrl+Alt+F1-F6) for console access
+- Plymouth boot splash animation
+
+### Exit Kiosk
+- Press `Ctrl+Alt+F1` to switch to console
+- Or select a different boot option from GRUB
 
 ## Network Access
 
@@ -88,9 +111,10 @@ sudo mkfs.ext4 -L persistence /dev/sdX3
 
 | Partition | Size | Type | Purpose |
 |-----------|------|------|---------|
-| p1 | 512MB | EFI | GRUB bootloader |
-| p2 | 2GB | FAT32 | Live system (SquashFS) |
-| p3 | Remaining | ext4 | Persistence |
+| p1 | 2MB | BIOS Boot | Legacy BIOS support |
+| p2 | 512MB | EFI System | GRUB UEFI bootloader |
+| p3 | 5.5GB | FAT32 | Live system (SquashFS + kernel) |
+| p4 | 2GB+ | ext4 | Persistence storage |
 
 ## Verification
 
