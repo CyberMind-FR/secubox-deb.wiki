@@ -26,6 +26,10 @@
 * [[API-Reference]] | [FR](API-Reference-FR) | [中文](API-Reference-ZH)
 * [[UI-COMPARISON|UI Comparison]]
 
+### Project
+* [[Roadmap]] 🗓️
+* [[Board-Feedback|Hardware Testing]] 🔧
+
 ### Links
 * [Releases](https://github.com/CyberMind-FR/secubox-deb/releases)
 * [Issues](https://github.com/CyberMind-FR/secubox-deb/issues)
