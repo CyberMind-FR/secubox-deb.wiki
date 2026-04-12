@@ -1,6 +1,6 @@
 # SecuBox-DEB
 
-**Appliance de Sécurité pour Debian** | [English](Home) | [中文](Home-ZH) | **v1.5.1**
+**Appliance de Sécurité pour Debian** | [English](Home) | [中文](Home-ZH) | **v1.6.5**
 
 SecuBox est une solution d'appliance de sécurité complète portée d'OpenWrt vers Debian bookworm, conçue pour les cartes ARM64 GlobalScale (MOCHAbin, ESPRESSObin) et les systèmes x86_64. Maintenant avec **124 paquets** et plus de **2000+ points d'API**.
 
@@ -14,7 +14,7 @@ Testez SecuBox instantanément dans VirtualBox - aucune clé USB requise :
 
 ```bash
 # Télécharger l'image
-wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.5.1/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.6.5/secubox-live-amd64-bookworm.img.gz
 gunzip secubox-live-amd64-bookworm.img.gz
 
 # Convertir au format VDI
@@ -50,7 +50,7 @@ Démarrez directement depuis USB sur du matériel physique :
 
 ```bash
 # Télécharger
-wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.5.1/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.6.5/secubox-live-amd64-bookworm.img.gz
 
 # Flasher sur clé USB (remplacer /dev/sdX)
 zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
