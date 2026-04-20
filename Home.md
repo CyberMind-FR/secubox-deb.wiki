@@ -1,26 +1,32 @@
 # SecuBox-DEB
 
-**Security Appliance for Debian** | [Français](Home-FR) | [中文](Home-ZH) | **v1.6.5**
+**Security Appliance for Debian** | [Français](Home-FR) | [中文](Home-ZH) | **v1.8.0**
 
 SecuBox is a complete security appliance solution ported from OpenWrt to Debian bookworm, designed for GlobalScale ARM64 boards (MOCHAbin, ESPRESSObin) and x86_64 systems. Now featuring **124 packages** with **2000+ API endpoints**.
 
-**v1.6.5 Highlights:**
-- 🖼️ **Kiosk Mode** - Fullscreen browser dashboard (default boot)
-- 🎨 **Plymouth Splash** - Animated boot screen
-- ⌨️ **Fixed Input Devices** - Keyboard/mouse in GUI mode
-- 🌉 **Bridge Mode** - Inline transparent bridge boot option
+**v1.8.0 Highlights:**
+- **Eye Remote** - Multi-mode USB gadget for RPi Zero W + HyperPixel Round
+- 5 USB modes: Normal, Flash, Debug, TTY (keyboard), Auth (FIDO2)
+- Smart auto-mode detection at boot
+- Ready-to-flash SD card image builder
+- x64 live boot support for Eye Remote dashboard
+
+**v1.6.x Features:**
+- Kiosk Mode - Fullscreen browser dashboard (default boot)
+- Plymouth Splash - Animated boot screen
+- Bridge Mode - Inline transparent bridge boot option
 
 ---
 
 ## Quick Start
 
-### VirtualBox (2 Minutes) ⭐
+### VirtualBox (2 Minutes)
 
 Test SecuBox instantly in VirtualBox - no USB drive needed:
 
 ```bash
 # Download image
-wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.6.5/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.8.0/secubox-live-amd64-bookworm.img.gz
 gunzip secubox-live-amd64-bookworm.img.gz
 
 # Convert to VDI format
@@ -56,7 +62,7 @@ Boot directly from USB on physical hardware:
 
 ```bash
 # Download
-wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.6.5/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/v1.8.0/secubox-live-amd64-bookworm.img.gz
 
 # Flash to USB drive (replace /dev/sdX)
 zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
@@ -79,36 +85,50 @@ See [[Installation]] for detailed instructions.
 
 ---
 
-## VM Creation Script Options
+## Eye Remote (v1.8.0)
 
-The `create-secubox-vm.sh` script supports:
+The **SecuBox Eye Remote** transforms a Raspberry Pi Zero W with HyperPixel 2.1 Round display into a powerful debugging and security control device.
 
-```bash
-./create-secubox-vm.sh [OPTIONS] <image.vdi|image.img>
-
-Options:
-    --download        Download latest image automatically
-    --name NAME       VM name (default: SecuBox-Live)
-    --memory MB       RAM in MB (default: 4096)
-    --cpus N          CPU count (default: 2)
-    --ssh-port PORT   SSH port (default: 2222)
-    --https-port PORT HTTPS port (default: 9443)
-    --headless        Start without GUI
-    --no-start        Create VM without starting
+```
+        ┌──────────────────────┐
+        │    HyperPixel Round  │
+        │     [GPIO Header]    │
+        └──────────┬───────────┘
+        ┌──────────┴───────────┐
+        │   Raspberry Pi Zero  │
+        │  [PWR]  [DATA]       │
+        │    ○      ●          │
+        │          ↑           │
+        │   USB OTG to SecuBox │
+        └──────────────────────┘
 ```
 
-**Examples:**
+### USB Gadget Modes
+
+| Mode | Functions | Use Case |
+|------|-----------|----------|
+| **Normal** | Network + Serial | Monitoring dashboard |
+| **Flash** | Bootable USB | Recovery/eMMC flashing |
+| **Debug** | Network + Storage | Log export, diagnostics |
+| **TTY** | HID Keyboard | U-Boot automation |
+| **Auth** | FIDO2/U2F | Security key + QR |
+
+### Quick Start
 
 ```bash
-# Download and create headless VM
-./create-secubox-vm.sh --download --headless
+cd secubox-deb/remote-ui/round
 
-# Custom configuration
-./create-secubox-vm.sh secubox.vdi --name "SecuBox-Dev" --memory 8192 --cpus 4
+# Build ready-to-flash SD image
+./build-eye-remote-image.sh \
+    -i raspios-lite.img.xz \
+    -s "YourWiFi" \
+    -p "password"
 
-# Different ports (if defaults are in use)
-./create-secubox-vm.sh secubox.vdi --ssh-port 2223 --https-port 9444
+# Flash to SD card
+sudo dd if=/tmp/secubox-eye-remote-1.8.0.img of=/dev/sdX bs=4M status=progress
 ```
+
+See [[Eye-Remote]] for complete documentation.
 
 ---
 
@@ -123,8 +143,9 @@ Options:
 | **Applications** | Ollama, Jellyfin, HomeAssistant, Matrix, Jitsi, PeerTube | 21 |
 | **System Tools** | Glances, MQTT, TURN, Vault, Cloner, VM | 22 |
 | **Email & DNS** | Postfix/Dovecot, Webmail, DNS Provider | 9 |
+| **Remote UI** | Eye Remote (RPi Zero W + HyperPixel Round) | 1 |
 
-**Total: 124 packages**
+**Total: 124+ packages**
 
 ---
 
@@ -136,16 +157,18 @@ Options:
 | ESPRESSObin v7 | Armada 3720 | Lite | Home/SMB Router |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | Home with Wi-Fi |
 | Raspberry Pi 4/5 | BCM2711/2712 | Lite/Full | Maker Projects |
+| **RPi Zero W** | BCM2835 | **Eye Remote** | USB Gadget Controller |
 | VM x86_64 | Any | Full | Testing/Development |
 
 ---
 
 ## Documentation
 
-- [[Live-USB-VirtualBox]] - **VirtualBox quick start** ⭐
+- [[Live-USB-VirtualBox]] - VirtualBox quick start
 - [[Live-USB]] - Bootable USB guide
+- [[Eye-Remote]] - **Eye Remote guide** (v1.8.0)
 - [[Installation]] - Full installation
-- [[Modules]] - All 93 modules
+- [[Modules]] - All modules
 - [[API-Reference]] - REST API (2000+ endpoints)
 - [[Troubleshooting]] - Common issues
 
@@ -157,6 +180,7 @@ Options:
 |---------|----------|----------|
 | Web UI | admin | secubox |
 | SSH | root | secubox |
+| Eye Remote | pi | raspberry |
 
 ---
 
@@ -165,4 +189,5 @@ Options:
 - [GitHub Repository](https://github.com/CyberMind-FR/secubox-deb)
 - [Releases](https://github.com/CyberMind-FR/secubox-deb/releases)
 - [Issues](https://github.com/CyberMind-FR/secubox-deb/issues)
+- [Issue #30 - Eye Remote](https://github.com/CyberMind-FR/secubox-deb/issues/30)
 - [CyberMind](https://cybermind.fr)
