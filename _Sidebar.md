@@ -1,12 +1,49 @@
-## Navigation
+**[SecuBox OS](Home)** · [FR](Home-FR) · [中文](Home-ZH)
 
-**[Home](Home)**
+---
 
-### Eye Remote
-- [Implementation](Eye-Remote-Implementation)
-- [Hardware](Eye-Remote-Hardware)
-- [Gateway & Emulator](Eye-Remote-Gateway)
+## SecuBox OS
 
-### Project
-- [Migration Guide](../PORTING-GUIDE)
-- [CLAUDE.md](../../CLAUDE)
+### 🔴 BOOT — Démarrage
+* [[Home|Overview]]
+* [[Live-USB-VirtualBox|VirtualBox]]
+* [[Live-USB|USB Boot]]
+* [[Installation|APT Install]]
+* [[ARM-Installation|Boards ARM]]
+
+### 🟢 ROOT — Configuration
+* [[Configuration]]
+* [[Configuration-Advanced]]
+* [[Troubleshooting]]
+
+### 🟣 MIND — Architecture
+* [[Architecture-Boot|Boot Layers]]
+* [[Architecture-Modules|Modules]]
+* [[Architecture-Security|Security]]
+
+### 🟡 WALL — Modules
+* [[Modules|All Modules (125)]]
+* [[Modules-Security]]
+* [[Modules-Networking]]
+
+### 🔵 MESH — Dev
+* [[Developer-Guide]]
+* [[Design-System]]
+* [[API-Reference]]
+
+---
+
+## Addons
+
+### 👁️ Eye Remote
+* [[Eye-Remote|Overview]]
+* [[Eye-Remote-Hardware|Hardware]]
+* [[Eye-Remote-Implementation|Implementation]]
+* [[Eye-Remote-Bootstrap|Boot Media]]
+
+---
+
+### Links
+* [GitHub](https://github.com/CyberMind-FR/secubox-deb)
+* [Releases](https://github.com/CyberMind-FR/secubox-deb/releases)
+* [CyberMind](https://cybermind.fr)
