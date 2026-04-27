@@ -1,115 +1,236 @@
-# 👁️ Eye Remote — Addon
+# Eye Remote — Pi Zero USB Gadget
 
-**SecuBox Eye Remote** — Addon de monitoring USB gadget pour SecuBox OS.
-
-> **Note:** Eye Remote est un **addon optionnel** pour SecuBox OS.
-> Il n'est pas nécessaire pour utiliser SecuBox OS, mais offre un affichage
-> déporté pratique pour le monitoring et le débogage.
-
-**Hardware:** Raspberry Pi Zero W + HyperPixel 2.1 Round (480×480)
+> **SecuBox Eye Remote** transforms a Raspberry Pi Zero W into a portable USB boot media controller for ARM64 SecuBox devices (ESPRESSObin, MOCHAbin).
 
 ---
 
-## Pour qui ?
+## Overview
 
-| Cas d'usage | Description |
-|-------------|-------------|
-| **Datacenter** | Monitoring visuel sans écran sur appliance |
-| **Debug terrain** | Console série + affichage status |
-| **Démonstration** | Dashboard compact pour salons/présentations |
-| **Récupération** | Boot USB de secours via mass storage |
+The Eye Remote presents a multiboot storage image to the host device via USB gadget mass_storage, enabling network-less deployment and recovery.
 
----
-
-## Documentation
-
-| Page | Description |
-|------|-------------|
-| [[Eye-Remote-Hardware]] | Configuration matérielle, GPIO, display |
-| [[Eye-Remote-Implementation]] | Architecture logicielle, agent, renderer |
-| [[Eye-Remote-Bootstrap]] | Boot device, slots A/B, mass storage |
-| [[Eye-Remote-Gateway]] | Émulateur gateway pour tests |
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    Eye Remote Architecture                       │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   ┌──────────────┐        USB OTG         ┌─────────────────┐   │
+│   │  Pi Zero W   │ ◄─────────────────────►│  ESPRESSObin    │   │
+│   │              │   mass_storage +       │  or MOCHAbin    │   │
+│   │  Eye Remote  │   ECM network          │                 │   │
+│   └──────────────┘                        └─────────────────┘   │
+│         │                                        │              │
+│         │ µSD Card                               │              │
+│         ▼                                        ▼              │
+│   ┌──────────────┐                        ┌─────────────────┐   │
+│   │ storage.img  │ ────presented as───►   │ /dev/sda        │   │
+│   │ 16GB image   │    USB mass storage    │ Bootable disk   │   │
+│   └──────────────┘                        └─────────────────┘   │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
 ## Features
 
-### Dashboard circulaire
-- Affichage framebuffer 480×480 rond
-- 6 anneaux de status (AUTH, WALL, BOOT, MIND, ROOT, MESH)
-- Métriques temps réel SecuBox
-- Navigation tactile
-
-### Connexion USB OTG
-- **CDC-ECM** : réseau 10.55.0.2 ↔ 10.55.0.1
-- **CDC-ACM** : console série
-- **Mass Storage** : images de boot
-
-### Boot Device (optionnel)
-- Slots A/B pour boot media
-- Swap atomique pour mises à jour sécurisées
-- Rollback 4 niveaux (R1-R4)
-- Serveur TFTP netboot
+| Feature | Description |
+|---------|-------------|
+| **USB Mass Storage** | Pi Zero presents `storage.img` as USB disk to host |
+| **USB ECM Network** | Ethernet over USB for remote management |
+| **Serial Console** | USB ACM serial for debug access |
+| **Dual Boot Menu** | Interactive menu: Live RAM Boot or Flash to eMMC |
+| **Web Dashboard** | xterm.js serial console + status UI |
 
 ---
 
-## Schéma de connexion
+## Hardware Requirements
 
-```
-┌─────────────────┐     USB OTG      ┌─────────────────┐
-│   Eye Remote    │◄────────────────►│   SecuBox OS    │
-│  Pi Zero W      │   10.55.0.0/30   │   Appliance     │
-│  HyperPixel 2.1 │                  │                 │
-└─────────────────┘                  └─────────────────┘
-       │                                     │
-       │ Display                             │ LAN/WAN
-       ▼                                     ▼
-  ┌─────────┐                          ┌─────────┐
-  │ 480×480 │                          │ Network │
-  │ Round   │                          │ Clients │
-  └─────────┘                          └─────────┘
-```
+| Component | Specification |
+|-----------|---------------|
+| Pi Zero W | Any revision (W for WiFi management) |
+| µSD Card | 32GB+ Class 10 / A1 recommended |
+| USB Cable | USB-A to Micro-USB OTG |
+| Target | ESPRESSObin, MOCHAbin, or compatible ARM64 |
 
 ---
 
-## Build & Deploy
+## Quick Start
+
+### 1. Flash the Eye Remote Image
 
 ```bash
-# Prérequis: SecuBox OS déjà déployé sur l'appliance cible
+# Download the Eye Remote image
+wget https://github.com/CyberMind-FR/secubox-deb/releases/download/eye-remote-v2.2.4/secubox-eye-remote.img.xz
 
-# Build image Eye Remote
-cd remote-ui/round
-sudo ./build-eye-remote-image.sh -i raspios-lite.img.xz
+# Flash to µSD card
+xzcat secubox-eye-remote.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+sync
+```
 
-# Flasher sur carte SD
-sudo dd if=eye-remote.img of=/dev/sdX bs=4M status=progress
+### 2. Connect Pi Zero to Target
 
-# Brancher le Pi Zero W sur le port USB de l'appliance SecuBox
-# (port DATA, pas PWR)
+1. Insert µSD card into Pi Zero
+2. Connect Pi Zero USB port to target's USB port
+3. Power on target device
+
+### 3. Boot Menu
+
+The target device will see a USB mass storage device and boot from it. The U-Boot boot.scr presents:
+
+```
+============================================
+          BOOT MENU
+============================================
+
+  [1] Live RAM Boot (default)
+  [2] Flash SecuBox to eMMC
+
+Auto-boot in 5 seconds...
 ```
 
 ---
 
-## Palette de couleurs
+## Partition Layout
 
-| Module | Couleur | Hex |
-|--------|---------|-----|
-| AUTH | Orange | #C04E24 |
-| WALL | Jaune-brun | #9A6010 |
-| BOOT | Rouge-brun | #803018 |
-| MIND | Violet | #3D35A0 |
-| ROOT | Vert | #0A5840 |
-| MESH | Bleu | #104A88 |
-
-Voir [[eye-remote-icons]] pour la référence des icônes.
+| Partition | Label | Size | Purpose |
+|-----------|-------|------|---------|
+| 1 | SECUBOX-EFI | 512MB | Boot files (kernel, DTB, GRUB, U-Boot) |
+| 2 | secubox-arm64 | ~4GB | ARM64 rootfs (RAM-loaded) |
+| 3 | secubox-amd64 | ~4GB | AMD64 rootfs (for x86 targets) |
+| 4 | secubox-data | ~7GB | Shared persistent data |
 
 ---
 
-## Traductions
+## USB Gadget Configuration
 
-- [[Eye-Remote-Bootstrap-FR|Français]]
-- [[Eye-Remote-Bootstrap-ZH|中文]]
+The Pi Zero configures multiple USB gadget functions:
+
+```bash
+# /boot/config.txt
+dtoverlay=dwc2
+
+# cmdline.txt (after rootwait)
+modules-load=dwc2,g_multi
+```
+
+### Gadget Functions
+
+| Function | Device | Purpose |
+|----------|--------|---------|
+| `mass_storage` | Host sees USB disk | Boot media |
+| `ecm` | usb0 network | Remote access |
+| `acm` | ttyGS0 serial | Debug console |
 
 ---
 
-*← Retour à [[Home|SecuBox OS]]*
+## Building the Image
+
+### From Repository
+
+```bash
+cd secubox-deb
+
+# Build the Eye Remote image
+sudo bash image/eye-remote/build-eye-remote.sh \
+    --output output/secubox-eye-remote.img \
+    --storage-size 16G
+
+# Or with multiboot integration
+sudo bash image/multiboot/build-multiboot.sh \
+    --output output/secubox-multiboot.img \
+    --size 16G
+```
+
+### GitHub Actions
+
+The image is automatically built via CI:
+- Workflow: `.github/workflows/build-eye-remote.yml`
+- Trigger: Push to `eye-remote-v*` tags
+
+---
+
+## Remote Management
+
+### WiFi Configuration
+
+Edit `/boot/wpa_supplicant.conf` on the µSD card before first boot:
+
+```
+country=FR
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+    ssid="YourWiFi"
+    psk="YourPassword"
+}
+```
+
+### SSH Access
+
+```bash
+# Via WiFi (if configured)
+ssh secubox@<pi-zero-ip>
+
+# Via USB ECM network
+ssh secubox@10.55.0.1
+```
+
+### Web Dashboard
+
+Access at `http://10.55.0.1:8080`:
+- Serial console via xterm.js
+- Boot media status
+- Storage swap controls
+
+---
+
+## API Reference
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/eye-remote/status` | System status |
+| GET | `/api/v1/eye-remote/boot-media/state` | Boot media state |
+| POST | `/api/v1/eye-remote/boot-media/upload` | Upload to shadow |
+| POST | `/api/v1/eye-remote/boot-media/swap` | Swap active/shadow |
+| POST | `/api/v1/eye-remote/boot-media/rollback` | Rollback swap |
+
+---
+
+## Troubleshooting
+
+### Pi Zero Not Booting
+
+1. Check µSD card is properly seated
+2. Verify `config.txt` contains `dtoverlay=dwc2`
+3. Check power LED (solid red = powered)
+4. Check activity LED (flashing green = reading SD)
+
+### Target Not Seeing USB Storage
+
+1. Ensure USB cable supports data (not charge-only)
+2. Check Pi Zero is fully booted (activity LED stops flashing)
+3. On target, run `lsusb` to check USB detection
+4. Check `dmesg` for mass_storage errors
+
+### Boot Menu Not Appearing
+
+1. Target U-Boot must support `usb start`
+2. Check boot order in U-Boot: `printenv boot_targets`
+3. Manually try: `usb start; fatload usb 0:1 $kernel_addr_r Image`
+
+---
+
+## See Also
+
+- [[Multiboot|Multi-Boot Live OS]] — Full multiboot documentation
+- [[ARM-Installation]] — ARM64 installation guide
+- [[ESPRESSObin]] — ESPRESSObin specific setup
+- [[Live-USB]] — Standard Live USB guide
+
+---
+
+## Support
+
+- **Issues**: https://github.com/CyberMind-FR/secubox-deb/issues
+- **Wiki**: https://github.com/CyberMind-FR/secubox-deb/wiki

@@ -1,4 +1,4 @@
-**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.2.3**
+**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.2.4-pre1**
 
 ### 🔴 BOOT — Getting Started
 * [[Multiboot|Multi-Boot Live OS]] ⭐ **NEW**
