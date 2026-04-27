@@ -1,175 +1,149 @@
-# SecuBox OS
+# SecuBox
 
 **CyberMind · Gondwana · Notre-Dame-du-Cruet · Savoie** | [FR](Home-FR) | [中文](Home-ZH)
 
-**SecuBox OS** — Appliance de cybersécurité complète portée depuis OpenWrt vers Debian bookworm.
-Conçue pour boards ARM64 GlobalScale (MOCHAbin, ESPRESSObin) et systèmes x86_64.
-
-**125 modules · 2000+ endpoints API · Candidat ANSSI CSPN**
+Complete security appliance solution ported from OpenWrt to Debian bookworm. Designed for GlobalScale ARM64 boards (MOCHAbin, ESPRESSObin) and x86_64 systems. **125 packages** with **2000+ API endpoints**.
 
 ---
 
-## Qu'est-ce que SecuBox OS ?
-
-SecuBox OS est un système d'exploitation durci orienté sécurité réseau :
-
-| Fonction | Description |
-|----------|-------------|
-| **Firewall** | nftables DEFAULT DROP, règles automatiques |
-| **IDS/IPS** | CrowdSec + Suricata, threat intelligence temps réel |
-| **WAF** | HAProxy + mitmproxy, 300+ règles ModSecurity |
-| **VPN** | WireGuard natif, mesh P2P |
-| **DPI** | nDPId + netifyd, analyse trafic L7 |
-| **DNS** | Unbound Vortex, blocklists automatiques |
+> **NEW v2.2.3 — Multi-Boot Live OS with Eye Remote Integration**
+>
+> Dual-architecture bootable image (ARM64 + AMD64) with RAM-based execution and shared persistent storage. Boot from USB or use Pi Zero Eye Remote as USB gadget to boot ESPRESSObin/MOCHAbin.
+>
+> **Features:**
+> - Boot any ARM64 (U-Boot) or AMD64 (UEFI) system from one USB stick
+> - Pi Zero presents multiboot image as USB storage for ESPRESSObin boot
+> - RAM-based live execution — minimal I/O, perfect for USB gadgets
+> - Shared data partition accessible from both architectures
+>
+> See [[Multiboot]] for documentation | [Download v2.2.3](https://github.com/CyberMind-FR/secubox-deb/releases/tag/multiboot-v2.2.3)
 
 ---
 
-## 🔴 BOOT — Démarrage rapide
+## 🔴 BOOT — Quick Start
 
-### VirtualBox (Recommandé)
+### VirtualBox (2 Minutes) ⭐
+
+Test SecuBox instantly in VirtualBox — no USB drive needed:
 
 ```bash
-# One-liner avec téléchargement auto
+# Download latest image
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
+gunzip secubox-live-amd64-bookworm.img.gz
+
+# Convert to VDI format
+VBoxManage convertfromraw secubox-live-amd64-bookworm.img secubox-live.vdi --format VDI
+
+# Create and start VM
+curl -sLO https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/image/create-vbox-vm.sh
+chmod +x create-vbox-vm.sh
+./create-vbox-vm.sh secubox-live.vdi
+```
+
+**One-liner with auto-download:**
+
+```bash
 curl -sL https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/image/create-vbox-vm.sh | bash -s -- --download
 ```
 
-Voir [[Live-USB-VirtualBox]] pour les détails.
+See [[Live-USB-VirtualBox]] for full documentation.
 
-### Live USB
+### Live USB (Hardware) ⚡
+
+Boot directly from USB on physical hardware:
 
 ```bash
 wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
 zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
 ```
 
-Voir [[Live-USB]] pour le guide complet.
+See [[Live-USB]] for complete guide.
 
-### Installation APT
+### APT Installation (Existing Debian)
 
 ```bash
 curl -fsSL https://apt.secubox.in/install.sh | sudo bash
-sudo apt install secubox-full
+sudo apt install secubox-full   # or secubox-lite
 ```
 
----
-
-## 🟠 AUTH — Accès
-
-| Service | Utilisateur | Mot de passe | Port |
-|---------|-------------|--------------|------|
-| Web UI | admin | secubox | 9443 |
-| SSH | root | secubox | 2222 |
+See [[Installation]] for detailed instructions.
 
 ---
 
-## 🟢 ROOT — Matériel supporté
+## 🟠 AUTH — Access Credentials
 
-### ARM64 (Production)
-
-| Board | SoC | Profil | Usage |
-|-------|-----|--------|-------|
-| MOCHAbin | Armada 7040 | Full | Entreprise, datacenter |
-| ESPRESSObin v7 | Armada 3720 | Lite | PME, agences |
-| ESPRESSObin Ultra | Armada 3720 | Lite+ | PME étendu |
-
-### x86_64 (Dev/Test)
-
-| Plateforme | Profil | Usage |
-|------------|--------|-------|
-| VirtualBox | Full | Développement |
-| QEMU/KVM | Full | Test/CI |
-| Bare metal | Full | Production x86 |
+| Service | Username | Password |
+|---------|----------|----------|
+| **Web UI** | admin | secubox |
+| **SSH** | root | secubox |
+| **Access** | https://localhost:9443 | SSH port 2222 |
 
 ---
 
-## 🟣 MIND — Stack modulaire
+## 🟢 ROOT — System Requirements
 
-SecuBox OS est organisé en 6 stacks fonctionnelles :
+| Board | SoC | Profile | Use Case |
+|-------|-----|---------|----------|
+| MOCHAbin | Armada 7040 | Full | Enterprise Gateway |
+| ESPRESSObin v7 | Armada 3720 | Lite | Home/SMB Router |
+| ESPRESSObin Ultra | Armada 3720 | Lite+ | Home with Wi-Fi |
+| Raspberry Pi 400 | BCM2711 | Full | Maker Projects |
+| VM x86_64 | Any | Full | Testing/Development |
+| QEMU ARM64 | Emulated | Full | ARM testing on x86 |
 
-| Stack | Code couleur | Modules clés |
-|-------|--------------|--------------|
-| 🟠 **AUTH** | Orange | auth, portal, nac, users |
-| 🟡 **WALL** | Jaune | crowdsec, waf, ipblock, threats |
-| 🔴 **BOOT** | Rouge | cloner, vault, vm, backup |
-| 🟣 **MIND** | Violet | dpi, ai-insights, netdata |
-| 🟢 **ROOT** | Vert | core, hub, system, admin |
-| 🔵 **MESH** | Bleu | wireguard, haproxy, qos, mesh |
+---
 
-Voir [[Modules]] pour les 125 modules.
+## 🟣 MIND — Feature Overview
+
+| Stack | Description | Modules |
+|-------|-------------|---------|
+| 🟠 **AUTH** | Authentication, ZeroTrust, MFA | auth, portal, users, nac |
+| 🟡 **WALL** | Firewall, CrowdSec, WAF, IDS/IPS | crowdsec, waf, threats, ipblock |
+| 🔴 **BOOT** | Deployment, provisioning | cloner, vault, vm, rezapp |
+| 🟣 **MIND** | AI, behavioral analysis, DPI | dpi, netifyd, ai-insights, soc |
+| 🟢 **ROOT** | System, CLI, hardening | core, hub, system, console |
+| 🔵 **MESH** | Network, WireGuard, QoS | wireguard, haproxy, netmodes, turn |
+
+**Total: 125 packages**
+
+See [[MODULES-EN|Modules]] for complete module documentation.
 
 ---
 
 ## 🔵 MESH — Documentation
 
-### Démarrage
-- [[Live-USB-VirtualBox|VirtualBox]]
-- [[Live-USB|USB Boot]]
-- [[ARM-Installation|Boards ARM]]
-- [[QEMU-ARM64|Émulation QEMU]]
+### Getting Started
+- [[Live-USB-VirtualBox|VirtualBox Quick Start]] ⭐
+- [[Live-USB]] — Bootable USB guide
+- [[ARM-Installation]] — ARM boards & U-Boot ⚡
+- [[QEMU-ARM64]] — ARM emulation on x86 🖥️
 
 ### Configuration
-- [[Configuration]]
-- [[Configuration-Advanced]]
-- [[Troubleshooting]]
+- [[Configuration]] — System configuration
+- [[Troubleshooting]] — Common issues
 
-### Architecture
-- [[Architecture-Boot|Couches de boot]]
-- [[Architecture-Modules|Design modulaire]]
-- [[Architecture-Security|Modèle de sécurité]]
-
-### Développement
-- [[Developer-Guide]]
-- [[Design-System|UI/UX]]
-- [[API-Reference]]
+### Reference
+- [[MODULES-EN|Modules]] — All 125 modules
+- [[API-Reference]] — REST API (2000+ endpoints)
 
 ---
 
-## 🟡 WALL — Sécurité
+## 🟡 WALL — Security Features
 
-### Firewall & IDS
-- **nftables** — DEFAULT DROP, règles dynamiques
-- **CrowdSec** — IDS communautaire, bouncer automatique
-- **Suricata** — Signatures ET Open
-
-### WAF & Inspection
-- **HAProxy** — TLS 1.3, load balancing
-- **mitmproxy** — Inspection HTTPS transparente
-- **300+ règles** — OWASP ModSecurity CRS
-
-### AI & Threat Intel
-- **AI-Insights** — Détection ML anomalies
-- **Threat feeds** — AbuseIPDB, Emerging Threats
-- **Geo-blocking** — Blocage par pays
+- **CrowdSec** — Community-driven IDS/IPS
+- **WAF** — 300+ ModSecurity rules
+- **nftables** — Default DROP policy
+- **AI-Insights** — ML threat detection
+- **IPBlock** — Automated blocklist management
+- **MAC-Guard** — MAC address control
 
 ---
 
-## Addons
+## Links
 
-### 👁️ Eye Remote (Addon)
-
-Dashboard USB gadget compact pour monitoring SecuBox.
-
-| Composant | Description |
-|-----------|-------------|
-| Hardware | Pi Zero W + HyperPixel 2.1 Round (480×480) |
-| Connexion | USB OTG (10.55.0.0/30) ou WiFi |
-| Modes | Normal, Flash, Debug, TTY, Auth |
-
-**Documentation :** [[Eye-Remote|Eye Remote Addon]]
-
-```bash
-# Build image Pi Zero W
-cd remote-ui/round
-sudo ./build-eye-remote-image.sh -i raspios-lite.img.xz
-```
-
----
-
-## Liens
-
-- [GitHub](https://github.com/CyberMind-FR/secubox-deb)
+- [GitHub Repository](https://github.com/CyberMind-FR/secubox-deb)
 - [Releases](https://github.com/CyberMind-FR/secubox-deb/releases)
-- [APT Repository](https://apt.secubox.in)
+- [Issues](https://github.com/CyberMind-FR/secubox-deb/issues)
 - [CyberMind](https://cybermind.fr)
 
 ---
