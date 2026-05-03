@@ -38,7 +38,7 @@ Le travail de portage est publié sous la même licence que le projet. Le sponso
 - Tests de régression automatisés
 - Maintenance pendant 2 cycles de release
 
-**Exemple** : NanoPi R6S, Banana Pi BPI-R4
+**Exemple** : NanoPi R6S, Banana Pi BPI-R4 / BPI-R4 Pro
 
 ### Port lourd — ~12 000 €+
 
@@ -100,7 +100,8 @@ Cibles matérielles recherchant un sponsor :
 |-------|-----|------------|---------------|---------|
 | **MACCHIATObin** | Armada 8040 | Lourd | ~12 000 € | Server-grade 10GbE |
 | **HoneyComb LX2K** | LX2160A | Lourd | ~15 000 € | 25GbE, NVMe |
-| **Banana Pi BPI-R4** | MT7988A | Standard | ~6 000 € | MediaTek 2.5GbE |
+| **Banana Pi BPI-R4** | MT7988A | Standard | ~5 000 € | Edge/budget, 4 GB, 4× GbE |
+| **Banana Pi BPI-R4 Pro** | MT7988A | Standard | ~6 000 € | MOCHAbin-class, 8 GB, 4× 2.5GbE |
 | **NanoPi R6S** | RK3588S | Standard | ~5 000 € | Rockchip compact |
 | **Traverse Ten64** | LS1088A | Lourd | ~10 000 € | Open hardware |
 

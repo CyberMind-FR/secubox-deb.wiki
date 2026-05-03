@@ -36,7 +36,8 @@ SecuBox-Deb fonctionne sur du matériel que vous possédez ou achetez directemen
 |-------|-----|-----|--------|--------|--------|-------|
 | **Raspberry Pi 400** | BCM2711 | 4 GB | 1× GbE | ![Community](https://img.shields.io/badge/-community-104A88?style=flat-square) | 6.6 LTS | USB-Ethernet recommandé |
 | **NanoPi R6S** | RK3588S | 8 GB | 2× 2.5GbE | ![Experimental](https://img.shields.io/badge/-experimental-C04E24?style=flat-square) | 6.6 | En test |
-| **Banana Pi BPI-R4** | MT7988A | 4 GB | 4× 2.5GbE + SFP+ | ![Wishlist](https://img.shields.io/badge/-wishlist-6B6963?style=flat-square) | — | MediaTek, sponsor recherché |
+| **Banana Pi BPI-R4** | MT7988A | 4 GB | 4× GbE + 2× 10G SFP | ![Wishlist](https://img.shields.io/badge/-wishlist-6B6963?style=flat-square) | — | Edge/budget, sponsor recherché |
+| **Banana Pi BPI-R4 Pro** | MT7988A | 4-8 GB | 4× 2.5GbE + 2× 10G SFP+ | ![Wishlist](https://img.shields.io/badge/-wishlist-6B6963?style=flat-square) | — | Candidat MOCHAbin-class |
 | **HoneyComb LX2K** | LX2160A | 64 GB | 4× 10GbE + 2× 25GbE | ![Wishlist](https://img.shields.io/badge/-wishlist-6B6963?style=flat-square) | — | Server-grade, sponsor recherché |
 
 ### x86_64
@@ -60,13 +61,22 @@ Déploiement nomade, consommation minimale, pas de ventilateur.
 - ClearFog Base
 - Raspberry Pi 400
 
-### Appliance PME
+### Appliance PME (small)
 
 Routeur/firewall pour petite structure, 10-50 utilisateurs.
 
 - ESPRESSObin Ultra (avec Wi-Fi)
 - ClearFog Pro
+- Banana Pi BPI-R4 (4 GB, edge/budget)
 - NanoPi R6S (en test)
+
+### Appliance PME (medium)
+
+Capacité mémoire accrue, DPI, 50-200 utilisateurs.
+
+- MOCHAbin (recommandé)
+- Banana Pi BPI-R4 Pro (8 GB, candidat sérieux)
+- NanoPC-T6 (à venir)
 
 ### Gateway Entreprise
 
