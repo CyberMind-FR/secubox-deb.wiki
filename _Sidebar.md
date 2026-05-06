@@ -1,4 +1,4 @@
-**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.2.4-pre1**
+**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.4.0**
 
 ---
 
@@ -8,6 +8,7 @@
 * [[Architecture]]
 * [[Hardware-Matrix]]
 * [[Roadmap]]
+* [[License]] | [FR](License-FR) ⚖️
 
 ### Soutenir
 
