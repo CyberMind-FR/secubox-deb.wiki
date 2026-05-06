@@ -28,6 +28,20 @@ SecuBox-DEB est publié sous la **Licence CyberMind Source-Disclosed v1.0 (CMSD-
 
 ---
 
+## 📖 Livret Imprimable
+
+Un livret A4 imprimable de la licence CMSD-1.0 est disponible en téléchargement :
+
+[![Télécharger PDF](https://img.shields.io/badge/Télécharger-Livret_CMSD--1.0_(PDF)-gold?style=for-the-badge&logo=adobe-acrobat-reader)](https://github.com/CyberMind-FR/secubox-deb/releases/download/v2.4.0/CMSD-1.0_livret_imposition_A4.pdf)
+
+**Fichier :** `CMSD-1.0_livret_imposition_A4.pdf` (28 Mo)
+**Format :** Mise en page livret A4 (imposition pour pliage)
+**Contenu :** Texte intégral de la licence en français avec design typographique
+
+> 💡 **Conseil :** Imprimez en recto-verso, retournement bord court, puis pliez pour créer un livret.
+
+---
+
 ## Identifiant SPDX
 
 ```

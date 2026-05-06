@@ -28,6 +28,20 @@ SecuBox-DEB is released under the **CyberMind Source-Disclosed License v1.0 (CMS
 
 ---
 
+## 📖 Printable Mini-Guide
+
+A printable A4 booklet of the CMSD-1.0 license is available for download:
+
+[![Download PDF](https://img.shields.io/badge/Download-CMSD--1.0_Booklet_(PDF)-gold?style=for-the-badge&logo=adobe-acrobat-reader)](https://github.com/CyberMind-FR/secubox-deb/releases/download/v2.4.0/CMSD-1.0_livret_imposition_A4.pdf)
+
+**File:** `CMSD-1.0_livret_imposition_A4.pdf` (28 MB)
+**Format:** A4 booklet layout (imposition for folding)
+**Contents:** Full license text in French with typographic design
+
+> 💡 **Tip:** Print double-sided, flip on short edge, then fold to create a booklet.
+
+---
+
 ## SPDX Identifier
 
 ```
