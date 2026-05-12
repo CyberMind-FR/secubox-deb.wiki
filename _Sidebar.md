@@ -1,4 +1,4 @@
-**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.4.0**
+**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.2.4-pre1**
 
 ---
 
@@ -8,7 +8,6 @@
 * [[Architecture]]
 * [[Hardware-Matrix]]
 * [[Roadmap]]
-* [[License]] | [FR](License-FR) ⚖️
 
 ### Soutenir
 
@@ -53,6 +52,10 @@
 
 * [[Device-Categories]]
 * [[Smart-Strip]]
+
+### 🤖 Workflow Agents
+
+* [[Multi-Agent-Worktree]] — un agent · une issue · une branche
 
 ---
 
