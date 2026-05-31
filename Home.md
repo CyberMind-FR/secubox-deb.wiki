@@ -21,7 +21,10 @@ La documentation technique couvre l'installation sur différentes cibles matéri
 - **[[Installation]]** — Guide d'installation complet (APT, Live USB, ARM)
 - **[[Live-USB-VirtualBox]]** — Test rapide en machine virtuelle
 - **[[QEMU-ARM64]]** — Émulation ARM sur x86 pour développement
-- **[[MODULES-EN|Modules]]** — Documentation des 125 paquets
+- **[[Kiosk-Mode]]** — Mode kiosk fullscreen (Pi 400, live amd64)
+- **[[Federation-OCM]]** — Fédérer deux SecuBox Nextcloud via OCM
+- **[[Cross-Build-CI]]** — Le pipeline arm64 et la chaîne v2.13.x
+- **[[MODULES-EN|Modules]]** — Documentation des 139 paquets
 
 ---
 
