@@ -125,8 +125,77 @@ gh run list --workflow "Build SecuBox .deb packages" --branch v2.13.4 --json con
 
 ---
 
+## Kiosk image chain — the v2.13.5 → v2.13.10 saga (#436)
+
+A separate cross-build chain, **not** for packages — for the rpi400
+**image build** in `build-rpi-usb.sh`. Where the packages chain
+(traps 1-3 above) was about cross-compiling .debs on the amd64 runner,
+this chain is about running a foreign-arch debootstrap chroot via
+qemu-aarch64-static.
+
+After v2.13.4 shipped clean packages, **#433** revealed that the
+rpi400 image build was *silently* shipping without the kiosk : the
+script printed `[OK] Kiosk mode installed and enabled` while the
+final .img had no chromium, no kiosk service, no boot-mode seed.
+
+PR #435 (v2.13.5) made the kiosk install **fail-loud** and added a
+build-time assertion right before Step 7's rsync. That assertion
+then exposed FIVE stacked qemu-arm64 chroot bugs over six tags :
+
+| Tag | PR | Failure exposed | Fix |
+|-----|-----|-----------------|-----|
+| v2.13.5 | #435 | `[OK]` was lying | fail-loud + pre-rsync assertion |
+| v2.13.6 | #437 | `Failed to connect to bus: Host is down` cascading through every secubox-* postinst | systemctl wrapper exports `SYSTEMD_OFFLINE=1` ; `policy-rc.d` 101 blocks invoke-rc.d ; tmpfs at `/boot/firmware` (64M) |
+| v2.13.7 | #438 | ENOSPC on tmpfs + `findmnt: can't read /proc/mounts` | tmpfs 64M → 512M + bind `/proc`,`/sys` into chroot |
+| v2.13.8 | #439 | `secubox-kiosk.service not in graphical.target.wants/` | explicit `ln -sf` of the WantedBy symlink |
+| v2.13.9 | #440 | assertion still failed — absolute symlink target unreadable from host | switch to relative target (`../secubox-kiosk.service`) |
+| **v2.13.10** | **#441** | Step 7 : `config.txt: No such file` — tmpfs at `/boot/firmware` discarded raspi-firmware's writes on umount | tmpfs → `mount --bind ${ROOTFS}/boot/firmware ${ROOTFS}/boot/firmware` (self-bind preserves writes) |
+
+### What this taught about debootstrap+qemu chroots
+
+* `/run/systemd/system` bind-mounted from host makes systemctl believe
+  systemd is running. **Fix** : wrap systemctl with one that exports
+  `SYSTEMD_OFFLINE=1` before exec'ing the real binary. systemctl then
+  enables/disables units via filesystem only.
+* `policy-rc.d` returning 101 is the other half — blocks invoke-rc.d
+  from trying to *start* daemons during apt operations.
+* For mountpoints needed by build-time hooks (raspi-firmware's
+  `mountpoint -q /boot/firmware`), use **bind-mount on self**, never
+  tmpfs. tmpfs throws away postinst writes ; self-bind preserves them
+  in the underlying directory.
+* `[[ -e symlink ]]` from the host follows the symlink target. Absolute
+  symlinks inside `${ROOTFS}` point to non-existent host paths. Use
+  relative targets (matches systemctl's own convention anyway).
+
+### How to verify v2.13.10's rpi400 image
+
+```bash
+# Find the build-live-usb run for the tag
+RUN=$(gh run list --workflow "Build SecuBox Live USB (All Platforms)" \
+                  --branch v2.13.10 --limit 1 --json databaseId \
+                  --jq '.[0].databaseId')
+
+# Confirm rpi400 job succeeded
+gh run view "$RUN" --json jobs --jq \
+  '.jobs[] | select(.name | contains("rpi400")) | "\(.conclusion)"'
+# expect : success
+
+# Download the workflow artifact (the Release publish may have failed
+# due to orthogonal x64/mochabin/espressobin failures, but the artifact
+# is published from the rpi400 job itself)
+gh run download "$RUN" -n secubox-rpi-arm64-bookworm -D /tmp/rpi
+ls /tmp/rpi  # expect : .img.gz + .sha256
+
+# Flash + boot Pi 400
+sudo bash -c "gunzip -c /tmp/rpi/secubox-rpi-arm64-bookworm.img.gz | \
+              dd of=/dev/mmcblk0 bs=4M conv=fsync status=progress"
+```
+
+---
+
 ## See also
 
 - [[Architecture]] — package structure (which packages are arch-specific vs all)
-- [[Kiosk-Mode]] — `--kiosk` flag CI propagation (separate matrix trap)
-- v2.13.4 release notes : https://github.com/CyberMind-FR/secubox-deb/releases/tag/v2.13.4
+- [[Kiosk-Mode]] — what the kiosk image actually does at runtime
+- v2.13.4 release notes (packages chain) : https://github.com/CyberMind-FR/secubox-deb/releases/tag/v2.13.4
+- v2.13.10 was not auto-released (image artefact only, see above)
