@@ -150,6 +150,70 @@ See [Board-Specific-Notes.md](Board-Specific-Notes.md)
 
 ---
 
+## Security & WAF
+
+### How are scanners dropped?
+
+Phase 7 enforcement pipeline (see [WAF-active-enforcement](WAF-active-enforcement)) :
+
+1. **nft rate-limit** drops slowloris/SYN-flood at kernel level (>30 SYN/s on
+   tcp 80/443 → 5-min ban in `@offenders_v4` set).
+2. **nginx honeypot** answers known bot recon paths (`/wp-admin`, `/.env`,
+   `/.git/config`, `/phpmyadmin`, `/actuator`) with empty 200s and logs to
+   `/var/log/nginx/honeypot.log`.
+3. **mitm WAF pattern match** detects payload-level attacks (SQLi, XSS, LFI).
+   When `count >= BAN_THRESHOLD` (default 3 within 5 min), the WAF POSTs
+   `/v1/alerts` to CrowdSec LAPI via a socat bridge (LXC → host loopback).
+4. **CrowdSec firewall-bouncer** propagates the decision to `nft table ip
+   crowdsec`, dropping subsequent packets before TCP handshake.
+
+Round-trip from WAF detection to nft drop : ~12 seconds.
+
+### How do I see active bans?
+
+```bash
+sudo cscli decisions list --origin secubox-waf
+sudo nft list set inet secubox_waf_ratelimit offenders_v4
+```
+
+Or the operator dashboard at
+[admin.gk2.secubox.in/mitmproxy/threats.html](https://admin.gk2.secubox.in/mitmproxy/threats.html)
+(SSO-gated, auto-refresh 5s).
+
+### How do I manually ban an IP?
+
+```bash
+sudo cscli decisions add --ip <X.Y.Z.W> --duration 24h --reason "manual"
+```
+
+### How do I unban an IP I caught wrongly?
+
+```bash
+sudo cscli decisions delete --ip <X.Y.Z.W>
+# or remove from the pre-mitm offender set :
+sudo nft delete element inet secubox_waf_ratelimit offenders_v4 { <X.Y.Z.W> }
+```
+
+### The bridge log says "config disabled" — what now?
+
+Re-run `sudo /usr/sbin/secubox-waf-cs-bridge-setup` then copy
+`/tmp/crowdsec.toml` to `/etc/secubox/waf/crowdsec.toml`. Bind-mount into the
+mitmproxy LXC if applicable. Restart the WAF.
+
+### Honeypot returns 404 instead of 200 — what now?
+
+Your vhost doesn't include `/etc/nginx/secubox-routes.d/*.conf`. Add :
+
+```nginx
+server {
+    ...
+    include /etc/nginx/secubox-routes.d/*.conf;
+    ...
+}
+```
+
+---
+
 ## Getting Help
 
 1. **Check GitHub Issues first**: https://github.com/CyberMind-FR/secubox-deb/issues

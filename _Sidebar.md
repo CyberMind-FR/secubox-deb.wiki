@@ -36,6 +36,12 @@
 * [[Configuration]] | [FR](Configuration-FR) | [DE](Configuration-DE) | [中文](Configuration-ZH)
 * [[Troubleshooting]] | [FR](Troubleshooting-FR) | [DE](Troubleshooting-DE) | [中文](Troubleshooting-ZH)
 
+### 🛡 Security — WAF & Mesh
+
+* [[R3-WireGuard-install]] 🌐
+* [[WAF-active-enforcement]] 🛡
+* [[FAQ-Troubleshooting]]
+
 ### 🟣 MIND — Modules
 
 * [[MODULES-EN|Modules]] 🇬🇧
