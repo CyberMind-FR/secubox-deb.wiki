@@ -40,6 +40,7 @@
 
 * [[R3-WireGuard-install]] 🌐
 * [[WAF-active-enforcement]] 🛡
+* [[Phase-7-Roadmap]] 🗺
 * [[FAQ-Troubleshooting]]
 
 ### 🟣 MIND — Modules
