@@ -90,6 +90,108 @@ kernel rebuild with `CONFIG_TCP_CONG_BBR` + `CONFIG_NET_SCH_FQ`).
 
 ---
 
+## ✅ Phase 7.D — ASGI consolidation (shipped 2026-06-06)
+
+Memory pressure on gk2 came from ~100 per-module uvicorn processes each
+carrying its own Python interpreter + FastAPI + Pydantic + Starlette
+(~30 MB duplicated × N modules). Phase 7.D collapses that into a single
+master uvicorn that mounts every module's FastAPI as a sub-app.
+
+```
+nginx /api/v1/<name>/...
+  ↓ proxy_pass http://unix:/run/secubox/aggregator.sock:/api/v1/<name>/
+secubox-aggregator (1 uvicorn process)
+  ├─ /api/v1/ad-guard          → mounted FastAPI (auth/...)
+  ├─ /api/v1/admin             → mounted FastAPI
+  ├─ /api/v1/auth              → mounted FastAPI
+  ├─ ... (119 modules total)
+  └─ /health                   → load report (mounted / failed)
+```
+
+### What's in the package
+
+- **`secubox-aggregator`** (new deb, ~430 lines) :
+  - `aggregator/main.py` — reads `/etc/secubox/aggregator.toml`,
+    walks `/usr/lib/secubox/<name>/api/main.py` and mounts each
+    FastAPI at `/api/v1/<name>`. Failures isolated per-module via
+    try/except, surfaced at `/health`.
+  - `systemd/secubox-aggregator.service` — single uvicorn on
+    `/run/secubox/aggregator.sock`, `--workers 1 --backlog 400
+    --limit-concurrency 200`, `PYTHONOPTIMIZE=1`, `MemoryMax=1G`.
+  - `sbin/secubox-aggregator-migrate` — idempotent cutover helper
+    (see below).
+
+### Loader strategy (the hard part)
+
+Modules are not pip-installed — they ship as
+`/usr/lib/secubox/<name>/api/main.py` so the legacy systemd unit
+could `uvicorn api.main:app` from that directory. The aggregator
+needs to load 100+ such modules in one interpreter without their
+`api/` packages colliding.
+
+The loader builds a **synthetic parent package** per module :
+
+1. `sbx_pkg_<name>` with `__path__ = ["<name>/api"]`
+2. Load `api/main.py` as `<pkg>.main` with `__package__ = <pkg>`
+3. Relative imports (`from .deps import X`) now resolve through
+   `submodule_search_locations` to the right `deps.py`
+4. Clear `sys.modules["api"]` and `sys.modules["api.*"]` **before
+   and after** every module load so one module's `api.webui_identity`
+   cannot shadow another's (the bug that hit `haproxy` after `auth`
+   had loaded — both shipped that exact filename)
+
+### Cutover helper
+
+`/usr/sbin/secubox-aggregator-migrate` does the whole flip in one
+command :
+
+1. Discover every `/usr/lib/secubox/<name>/api/main.py`
+2. Generate `/etc/secubox/aggregator.toml`
+3. Restart aggregator, read `/health` to know what mounted
+4. Rewrite every nginx `proxy_pass` to target `aggregator.sock` AND
+   preserve the `/api/v1/<name>/` prefix upstream — across THREE
+   places :
+     - `/etc/nginx/secubox.d/*.conf`
+     - `/etc/nginx/secubox-routes.d/*.conf`
+     - inline `location /api/v1/<name>/` blocks + `/api/` catch-all
+       in `sites-enabled/webui.conf`
+5. Stop + disable migrated per-module systemd units
+6. `nginx -t` + reload, print rollback recipe
+
+Idempotent — re-run after installing any new `secubox-*` package to
+fold it into the aggregator.
+
+### Live numbers (gk2, post-reboot)
+
+|                       | Before Phase 7.D    | After Phase 7.D |
+|-----------------------|--------------------:|----------------:|
+| uvicorn processes     | 103                 | 41              |
+| RAM uvicorn (RSS sum) | 3499 MB             | 1984 MB         |
+| Free RAM              | 153 MB              | 2.7 GiB (+18×)  |
+| Modules mounted       | each on own port    | 119/121 in 1 pr |
+| Aggregator RSS        | —                   | ≈170 MB         |
+
+### Gotcha to know if you re-run the migration
+
+The nginx `proxy_pass http://unix:/path/to/sock:/;` syntax with
+trailing `:/` strips the matching `location` prefix and sends the
+upstream a bare `/foo`. That was fine when each module owned its
+own uvicorn at root, but the aggregator mounts every sub-app under
+`/api/v1/<name>` — it MUST receive the full prefix. The migration
+helper rewrites the `:/` to `:/api/v1/<name>/` so the prefix arrives
+intact. If you ever hand-edit a route file, keep that form.
+
+### Two follow-ups (real module bugs, not loader bugs)
+
+- `magicmirror` — `from .routers import mmpm` references a
+  `routers/` package that's missing from the deb. Was already
+  broken under per-module systemd.
+- `openclaw` — `/var/lib/secubox/openclaw/` is `0750 root:root`,
+  the aggregator runs as `secubox` and can't traverse it. Fix is
+  a postinst chown.
+
+---
+
 ## 🟡 Phase 7.C — Remaining (long-term)
 
 Three independent tracks. Decisions from 2026-06-06 :
