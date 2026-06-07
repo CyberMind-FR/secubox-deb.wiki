@@ -192,6 +192,177 @@ intact. If you ever hand-edit a route file, keep that form.
 
 ---
 
+## ✅ Phase 7.E — Reboot follow-up sprint (shipped 2026-06-07)
+
+The Phase 7.D reboot exposed a chain of boot-time gaps that broke
+the iPhone WireGuard tunnel end-to-end + several detection bugs in
+the R3 verification flow. Five packages bumped :
+
+| Package | from → to | Why |
+|---|---|---|
+| secubox-toolbox | 2.1.0 → **2.2.0** | WG boot survival + R3 detection + NM keyfile |
+| secubox-aggregator | 0.1.0 → **0.2.0** | Loader v2 + migration helper v2 |
+| secubox-waf | 1.1.3 → **1.2.0** | /bans/history + Tracked Attackers tile |
+| secubox-magicmirror | 1.1.0 → **1.1.1** | api/routers/ shipping fix |
+| secubox-openclaw | 1.0.0 → **1.0.1** | postinst chown for aggregator user |
+
+### 1. WG boot survival (`secubox-toolbox` 2.2.0)
+
+The `secubox-toolbox-wg-provision` script created its nft table +
+peer state at install time only ; reboot wiped everything.
+
+- New `nftables.d/secubox-toolbox-wg.nft` drop-in loaded by
+  `nftables.service` : `udp 51820 accept` on inet filter input +
+  `inet wg-toolbox` table (postrouting MASQUERADE, forward accept,
+  QUIC drop, prerouting DNAT 443/80 → mitm-wg :8081 + DNS DNAT
+  10.99.0.1:53 → 10.99.1.1:53 + captive HTTP DNAT
+  10.99.0.1:8088 → 10.99.1.1:8088).
+- New `secubox-toolbox-wg-restore.service` one-shot
+  After=wg-quick@wg-toolbox replays `wg-peers.json` (35 enrolled
+  peers) via `wg set`.
+- New `unbound/99-secubox-wg.conf` binds unbound on
+  `10.99.1.1` + `10.99.0.1` with `ip-transparent`, allows
+  `10.99.0.0/16` to query.
+- `wg.py` hands out `DNS = 10.99.1.1` on new profiles (was
+  `10.99.0.1`, captive-AP IP often linkdown).
+- `service.d/20-bind-all.conf` : captive portal uvicorn binds
+  `0.0.0.0:8088` so DNAT can route WG peer probes.
+
+### 2. R3 detection chain
+
+The kbin verification card was permanently reading "Hors tunnel R3"
+even with the iPhone clearly on the tunnel. Three bugs :
+
+- mitm-wg proxies upstream without preserving the original peer IP →
+  toolbox FastAPI sees the box's own WAN IP as the client.
+- The detection read `request.client.host` (the upstream proxy peer)
+  instead of XFF.
+- The JS probe was `<img src="http://10.99.0.1:8088/...">` from an
+  HTTPS page : iOS Safari blocks mixed content → request never fires.
+
+**Fix** :
+
+- New `inject_xff.py` mitmproxy addon (loaded first in the launcher)
+  attaches `X-Forwarded-For`, `X-R3-Peer: 10.99.1.x`,
+  `X-Through-R3-Tunnel: 1` on every upstream request.
+- `api.py` new `_client_ip(request)` helper :
+  `X-R3-Peer` > leftmost XFF > raw socket peer.
+- New `GET /wg/r3-check` returns `{tunnel: bool, peer_ip}` based on
+  `_client_ip()`. Same-origin HTTPS so Safari allows it.
+- `landing.html.j2` JS rewritten to `fetch('/wg/r3-check')` for
+  tunnel detection + `fetch('https://duckduckgo.com/favicon.ico',
+  mode: 'no-cors')` for CA-trust verification. The cert probe used
+  to target gstatic.com which sits in `ignore_hosts` — so mitm-wg
+  passed it through with Google's real cert and the probe never
+  actually tested the R3 CA.
+
+### 3. NetworkManager keyfile (Linux import fix)
+
+The wg-quick `.conf` works on iOS / Windows / wg-quick CLI but
+Cosmic / GNOME / KDE refuse to bring it up via the GUI :
+
+```
+failed to connect to WireGuard VPN: le mot de passe pour
+«wireguard.private-key» n'est pas indiqué dans le paramètre
+«passwd-file» et nmcli ne peut le demander à l'utilisateur sans
+l'option «--ask».
+```
+
+Default `private-key-flags=1` (agent-owned) makes nmcli require an
+interactive prompt. New endpoint
+`GET /wg/profile/new.nmconnection` emits a native NetworkManager
+keyfile with `private-key-flags=0` (system-owned). Operator install :
+
+```bash
+sudo install -m 0600 village3b-toolbox.nmconnection \
+     /etc/NetworkManager/system-connections/
+sudo nmcli connection reload
+nmcli connection up <conn-id>
+```
+
+### 4. Rate-limit on `/api/v1/toolbox/admin/*`
+
+A single Firefox tab on the toolbox admin dashboard accumulated
+stacked `setInterval(refreshAll, 10000)` timers across session-
+restore + aggregator restarts, ending up hammering the FastAPI at
+~530 req/sec.
+
+New nginx drop-in :
+
+```nginx
+limit_req_zone $binary_remote_addr zone=sbx_toolbox_admin:10m rate=20r/s;
+
+location ^~ /api/v1/toolbox/admin/ {
+    limit_req zone=sbx_toolbox_admin burst=40 nodelay;
+    limit_req_status 429;
+    proxy_pass http://10.99.0.1:8088/admin/;
+    include /etc/nginx/snippets/secubox-proxy.conf;
+}
+```
+
+Captive-portal `/api/v1/toolbox/` proper stays unlimited so real
+users aren't capped. Live impact : load avg 9.16 → 2.34, free RAM
+137 MB → 353 MB, aggregator CPU 83 % → 18 %.
+
+### 5. Loader v2 + migration helper v2 (`secubox-aggregator` 0.2.0)
+
+- Loader builds a synthetic parent package `sbx_pkg_<name>` with
+  `__path__ → <name>/api`, clears `sys.modules["api*"]` before and
+  after each load. 9 of the 11 originally-failing modules now mount
+  (relative imports + cross-module `api` shadow both handled).
+- Migration helper walks both `/etc/nginx/secubox.d/` AND
+  `/etc/nginx/secubox-routes.d/` AND the inline blocks +
+  `/api/` catch-all in `sites-enabled/webui.conf`. Preserves
+  `/api/v1/<name>/` prefix on every rewrite. Special-cases hub TCP
+  `127.0.0.1:8001` → aggregator unix. Skips legacy
+  `secubox-*` twin dirs.
+
+### 6. Silenced-but-tracked attackers (`secubox-waf` 1.2.0)
+
+Operator request : drop the attackers at the firewall but keep
+visibility on who they are after the CrowdSec decision expires.
+
+- New `GET /bans/history?hours=N&limit=M` aggregates
+  `waf-threats.log` per source IP within the window. Returns
+  count + first_seen + last_seen + severity_max + top_categories +
+  sample_path + `currently_banned` (cross-referenced with the warm
+  /bans cache).
+- New "Tracked Attackers" glass-card on the WAF dashboard : top 30
+  IPs with state badge (🚫 silenced / 👁️ tracked-only), severity,
+  top categories, first/last seen.
+
+### Live numbers after the sprint
+
+| | Before | After |
+|---|---:|---:|
+| Load avg (1 m) | 9.16 | 2.34 |
+| Free RAM | 137 MB | 353 MB |
+| Aggregator CPU | 83 % | 18 % |
+| mitm-wg CPU | 2.1 % | 4.3 % |
+| Modules mounted | 117/121 | 117/121 |
+| iPhone tunnel | broken | working |
+| Banner injection | missing | working |
+| R3 verification card | wrong | correct |
+
+### Commits
+
+`8b0d4840` (DNS DNAT + unbound) →
+`22748b29` (XFF + bind 0.0.0.0) →
+`613de765` (same-origin probe) →
+`9ac35005` (cert probe non-whitelisted) →
+`7e5c510c` (admin rate-limit) →
+`6812dfb0` (NM keyfile).
+
+### Pending follow-ups
+
+- `secubox-ui-manager.service` was looping in `activating(start)`
+  consuming 74 % CPU ; masked live, source-side fix not yet shipped.
+- `heartbeat` 503 (service-state) and `sentinelle-gsm` 404
+  (`/status` instead of `/health`) — minor module-state issues,
+  not loader-related.
+
+---
+
 ## 🟡 Phase 7.C — Remaining (long-term)
 
 Three independent tracks. Decisions from 2026-06-06 :
