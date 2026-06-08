@@ -363,6 +363,183 @@ visibility on who they are after the CrowdSec decision expires.
 
 ---
 
+## ✅ Phase 7.E.x — LXC hygiene + auth recovery (shipped 2026-06-08)
+
+Continuation 24 h plus tard. Quatre packages bumped, plus une
+découverte architecturale sur la migration mitm-wg en LXC.
+
+| Package | from → to | Why |
+|---|---|---|
+| secubox-waf | 1.2.0 → **1.2.1** | LXC `mitmproxy.service` `RuntimeMaxSec=21600` + memory caps |
+| secubox-toolbox | 2.2.0 → **2.3.2** | auto-detect `/wg/onboard` + NM keyfile name fix + LXC mitm-wg scaffolding |
+| secubox-auth | 1.0.1 → **1.0.2** | `ntp_health` fallback chrony → timedatectl |
+| secubox-users | 1.4.1 → **1.4.2** | postinst chowns `auth.toml` too |
+
+### 1. LXC mitm WAF hygiene (`secubox-waf` 1.2.1)
+
+Phase 6.P avait shippé `RuntimeMaxSec=21600` pour les host units mais
+oublié la LXC. Diagnostic live : `mitmproxy.service` inside `mitmproxy`
+LXC tournait 1 d 16 h avec 200 MB RSS, 934 conns persistantes,
+**51 % d'eresp** sur le HAProxy backend `mitmproxy_inspector`. Cycle
+propre toutes les 6 h ajouté en source.
+
+### 2. Auto-detect `/wg/onboard` (`secubox-toolbox` 2.3.0)
+
+Une URL unique à donner à n'importe qui : sniff `User-Agent` → panneau
+de la bonne plate-forme expanded en premier (iOS / Android / Linux /
+macOS / Windows). Les autres restent en `<details>` collapsed. Tous
+les artefacts (`/wg/profile/new`, `/wg/profile/new.nmconnection`,
+`/wg/ca.mobileconfig`, `/wg/ca.pem`, `/wg/qr.png`) restent à leurs
+paths existants ; l'onboard compose juste.
+
+### 3. NM connection name fix (`secubox-toolbox` 2.3.1)
+
+Le `.nmconnection` portait `id=Mozilla/5.0 (X11; Linux x86_64;
+rv:151.0) Gecko/20100101 Firefox/151.0` (User-Agent brut) dans le
+Network panel Cosmic. Switch sur `village3b-r3-<dernier-octet>`.
+
+### 4. LXC mitm-wg scaffolding + finding architectural (`secubox-toolbox` 2.3.2)
+
+Suite de la Phase 7.D : tentative de relocaliser le dernier mitm
+host-side dans une LXC.
+
+- `secubox-toolbox-lxc-provision wg` provisionne maintenant la
+  LXC `toolbox-mitm-wg` à `10.100.0.62` en **mode privilégié** (drop
+  de `lxc.idmap`) — résout la perm denial sur le bind mount
+  `/etc/secubox/toolbox/ca-wg` qui bloquait en non-privilégié.
+- Launcher `secubox-toolbox-mitm-wg-launch` paramétré par
+  `MITM_WG_LISTEN_HOST` (host : `10.99.1.1` / LXC : `0.0.0.0`).
+
+Cutover live tenté + rollback :
+
+- DNAT host re-routé sur `10.100.0.62:8081`, host service disabled.
+- Le trafic iPhone atteint la LXC mais chaque flow erre avec
+  `Transparent mode failure: FileNotFoundError(2, 'No such file or
+  directory')`.
+- **Root cause architectural** : `mitmproxy` transparent mode utilise
+  `SO_ORIGINAL_DST` pour récupérer le dest IP/port original. Or
+  `SO_ORIGINAL_DST` est conntrack-backed, et **conntrack est
+  namespace-scoped**. Les entries créées par le `nft prerouting` dans
+  le netns hôte sont invisibles depuis le netns de la LXC.
+
+Alternative `mitmproxy --mode wireguard` (la LXC devient elle-même
+le wg endpoint, plus de DNAT du tout) explorée — strictement
+**single-peer** (le conf généré est un JSON `{server_key, client_key}`,
+print exactly un client `[Interface]+[Peer]` block). Migration des 35
+peers actuellement enrôlés = ré-onboarding complet OU 35 mitmdump
+instances. Pas viable.
+
+**Décision** : mitm-wg reste sur l'hôte. Scaffolding LXC reste
+shippée pour une éventuelle archi multi-instance dispatcher dans un
+futur Phase 9. Finding documenté inline dans
+`toolbox-mitm-wg.conf.template` :
+
+```
+KNOWN LIMITATION (Phase 7 #498 cutover attempt 2026-06-08)
+Transparent mode in this LXC FAILS when DNAT happens in the host
+netns. mitmproxy 11+ uses Linux's SO_ORIGINAL_DST socket option
+(conntrack-backed) to recover the original destination IP/port.
+conntrack is namespace-scoped — the entries created by the host's
+nft prerouting chain are invisible inside the LXC's netns…
+```
+
+### 5. Auth recovery (`secubox-auth` 1.0.2 + `secubox-users` 1.4.2)
+
+Symptôme : utilisateur locked out de l'admin UI avec "Clock not synced"
+permanent + "Identifiants incorrects" même avec le bon password.
+**Trois bugs empilés** que les deux paquets ensemble corrigent :
+
+1. `ntp_health.probe()` appelait uniquement `chronyc` → fallback
+   timedatectl ajouté (les SecuBox stock ship `systemd-timesyncd`).
+2. Clock à +3.28 s vs NTP, `System clock synchronized: no` malgré
+   timesyncd actif. Force-step via `ntpdate` → drift 0.3 ms.
+3. **`/etc/secubox/users.json` et `/etc/secubox/auth.toml` étaient
+   `root:root`** → l'aggregator user `secubox` ne pouvait lire ni
+   l'un ni l'autre → `user_store: fallback to auth.toml... Permission
+   denied` → tous les logins → "Identifiants incorrects" quel que
+   soit le password.
+   - users.json avait été reset par une intervention plus ancienne
+     (les `.bak` du 2026-05-16 le confirment).
+   - **auth.toml n'avait JAMAIS été chown'd par AUCUN postinst**
+     depuis l'install initiale en mai. Dette source originelle.
+   - Fix source : `secubox-users` 1.4.2 chowne maintenant les deux à
+     `root:secubox 0640`.
+
+Live mitigation également posée : drop-in systemd
+`40-etc-secubox-rw.conf` ajoute `/etc/secubox` à `ReadWritePaths`,
+nécessaire parce que `verify_totp_for_user` réécrit `last_step` après
+chaque verify réussi — sans le RW path, le verify levait 500
+`Read-only file system: '/etc/secubox/.users.json.0qt5vaiz'`. Note :
+ce paramètre est déjà en source dans `secubox-aggregator` 0.2.1 ;
+le drop-in vit jusqu'à ce que le paquet soit upgrade.
+
+### Commits
+
+`c5f0482e` (LXC WAF hygiene + onboard + wg scaffolding) →
+`f1418b53` (NM name fix + provisioner refinements) →
+`3c4d1cc1` (wg LXC privileged + listen-host env + netns finding) →
+`87bd8e51` (ntp_health timedatectl fallback) →
+`64e4de16` (postinst chowns auth.toml).
+
+### Pending follow-ups
+
+- Rebuild + dpkg upgrade live sur gk2 pour `secubox-aggregator` 0.2.1
+  et `secubox-users` 1.4.2. Tant que pas fait, les mitigations live
+  (chown + drop-in) restent en place.
+- Investigation : pourquoi `systemd-timesyncd` reste
+  `NTPSynchronized: no` sur gk2 même avec NTP servers configurés et
+  UDP 123 outbound fonctionnel (`ntpdate` direct marche). Peut-être
+  un IPv6-only resolve qui échoue silencieusement.
+
+---
+
+## 🚀 Phase 8 — Anti-tracking opérateur (Utiq) — issue #500 (planning)
+
+**Nouveau tracker ouvert 2026-06-08.** Utiq est le système de tracking
+opérateur lancé fin 2023 par le consortium Deutsche Telekom + Orange
++ Telefónica + Vodafone. Identifiant publicitaire au niveau ISP/SIM
+qui contourne les défenses navigateur classiques : ce n'est ni un
+cookie ni un fingerprint client, mais un identifiant attribué par le
+carrier mobile via la SIM.
+
+Le tunnel SecuBox R3 (mitm-wg) **est déjà dans le chemin** : tout le
+trafic HTTPS du peer mobile passe par lui, mitmproxy 11 voit les
+requêtes vers `*.utiq.com` + le contenu de `utiqLoader.js` en clair.
+
+### Plan — 4 niveaux de défense opt-in par client R3
+
+| Niveau | Action mitm-wg | UX banner |
+|---|---|---|
+| **R0** | passthrough + log (visibilité) | "Utiq détecté (lecture seule)" |
+| **R1** | RST sur `*.utiq.com` + drop loader | "Utiq bloqué" |
+| **R2** | 200 OK + corps neutralisé (`mtid=null`) | "Utiq masqué" |
+| **R3** | pseudo-mtid forgé via `avatar.py` | "Avatar Utiq actif — tu pollues le pool" |
+
+### Quick Win — 1 j
+
+Addon R0 + R1 seulement, tile banner "🎯 Utiq detecté", tableau brut
+`/admin/utiq-events`, schéma SQLite `utiq_events`.
+
+### Phase 2 — 1 sem
+
+R2 (mask `utiqLoader.js` → mtid=null) + R3 (pseudo-avatar publisher-
+stable, session-stable, randomisé entre sessions, n'expose jamais
+l'IMSI / phone number réel).
+
+### Phase 3 — doctrine + intégration
+
+Section CSPN sur le risque juridique du R3 (forge d'identifiant),
+consentement explicite client, banner UX étoffé avec rapport éphémère
+24 h, mention dans `/wg/onboard`.
+
+### Références
+
+- Issue tracker : [#500](https://github.com/CyberMind-FR/secubox-deb/issues/500)
+- Utiq docs : <https://docs.utiq.com/docs/utiq-technology>
+- arXiv academic : <https://arxiv.org/html/2405.09205v1>
+
+---
+
 ## 🟡 Phase 7.C — Remaining (long-term)
 
 Three independent tracks. Decisions from 2026-06-06 :
