@@ -110,6 +110,28 @@ and points at the tweaks/quirks/gotchas specific to that mode.
 
 ---
 
+## 📡 VILLAGE3B health reporting — public cybersecurity kiosk
+
+**Hardware** : MOCHAbin (Armada 7040) + captive Wi-Fi radio (`wlxa854b2428fbb`), VILLAGE3B Eye chassis. Designed for civic deployment — village hall, library, town square — under the "cabine numérique" framing (CM-WALL-OPAD-2026-05, see [POSTER grand public VILLAGE3B](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/marketing/POSTER-grand-public-village3b.md)).
+
+**Image** : `secubox-mochabin-bookworm.img.gz`, `toolbox` preset — strict-minimum profile that ships only `secubox-toolbox` + `secubox-aggregator`. Nextcloud / PeerTube / PhotoPrism / Gitea / Jitsi / Matrix are masked at boot.
+
+**What you get** :
+- Open SSID `VILLAGE3B` (hostapd + dnsmasq) — any smartphone that joins is captured by `secubox-toolbox`'s consent splash and offered a one-shot R2 cybersecurity diagnostic (cookies / DPI / tracker scan / Utiq detection, R2 opt-in only, MAC-hash rotating salt).
+- Portable R3 tunnel via WireGuard (`/wg/onboard` UA-auto-detect → iOS / Android / Linux / macOS / Windows panel) — diagnostic and report URL remain accessible **after the user leaves VILLAGE3B Wi-Fi** (4G/5G/other Wi-Fi).
+- Per-cabine health telemetry exported by `secubox-aggregator` ([packages/secubox-aggregator/aggregator/main.py:219](https://github.com/CyberMind-FR/secubox-deb/blob/master/packages/secubox-aggregator/aggregator/main.py#L219) — `/health` endpoint, per-module load state and unit aliveness) for fleet-level rollup.
+- OPAD modem-side WAN signal via `secubox-rbs-sensor` (DMR + signal aggregator) for offline-period correlation.
+- Phase 9 fanout (4-worker mitm-wg via nft `numgen mod 4`) keeps the R3 tunnel responsive even when 30+ peers share the cabine.
+
+**Quirks** :
+- **Strict-minimum positioning is enforced** : Nextcloud / PeerTube / PhotoPrism / Gitea / Jitsi / Matrix MUST stay masked on a VILLAGE3B kiosk image. See positioning rule in [docs/marketing/PROMPT-claude-presse-gouv.md](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/marketing/PROMPT-claude-presse-gouv.md) and #480.
+- Captive AP interface name is hardware-pinned (`wlxa854b2428fbb` for the GlobalScale MOCHAbin batch) — see [AI-HANDOVER-cabine-evolution](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/AI-HANDOVER-cabine-evolution.md).
+- Health export polls : never trigger a mass restart of `secubox-*` on the cabine (~111 daemons → thundering-herd outage). See [feedback_no_mass_daemon_restart](https://github.com/CyberMind-FR/secubox-deb/blob/master/.claude/memory/feedback_no_mass_daemon_restart.md).
+- Phase 9 fanout NFT drop-in MUST be present at `/etc/nftables.d/zz-secubox-toolbox-wg-fanout.nft` (zz- prefix so it loads AFTER the table-creator). The 2.5.2 postinst (#501) installs it automatically — earlier installs need a manual cp from `/usr/share/secubox/toolbox/nftables.d/`. See [feedback_nft_layered_dropins_persistence](https://github.com/CyberMind-FR/secubox-deb/blob/master/.claude/memory/feedback_nft_layered_dropins_persistence.md).
+- The report URL is shareable post-disconnect (kbin.gk2.secubox.in style HMAC token, 24 h TTL) — the operator doesn't need to keep the cabine within radio range.
+
+---
+
 ## 🛡️ Headless appliance — bridge / bump-in-the-wire
 
 **Hardware** : MOCHAbin / ESPRESSObin between WAN and LAN.
