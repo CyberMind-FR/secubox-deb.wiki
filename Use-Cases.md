@@ -132,6 +132,28 @@ and points at the tweaks/quirks/gotchas specific to that mode.
 
 ---
 
+## 🕸️ Cartographie sociale — "You Have Been Tracked" (kbin, Phase 11)
+
+**Hardware** : MOCHAbin VILLAGE3B cabine + R3 WireGuard tunnel on the visitor's phone.
+
+**Image** : `secubox-mochabin-bookworm.img.gz`, `toolbox` preset (`secubox-toolbox` ≥ 2.6.1).
+
+**What you get** :
+- A consenting R3 visitor browses the web through the cabine ; the mitm pipeline records which **3rd-party tracker domains** set/receive cookies on which 1st-party sites, plus the **JA4 fingerprint** per flow.
+- A force-directed d3 graph at `https://kbin.gk2.secubox.in/social/me` (🕸️ "Ma carto" on the splash) shows, in real time, **the same browser recognized site-to-site** — e.g. one ad-tech relay IP bridging `360yield` + `seedtag` + `smartadserver` + `smilewanted`.
+- Per-client **legal evidence** (Phase 11.C) : trackers fired before consent (RGPD art. 6.1.a + 7), extra-EU transfers (art. 44), bilingual FR/EN PDF report.
+- One-tap **RGPD art. 17 erasure** wipes the visitor's whole graph.
+- Operator aggregate at `admin.gk2.secubox.in/toolbox/#social` (KPI tiles + top tracker domains + anonymized client table).
+
+**Quirks** :
+- **R3-consented only** : the graph is built solely for peers who installed the WG profile + CA — the tunnel IS the opt-in. R0/R1/R2 captive clients aren't graphed.
+- **Anonymous by construction** : `client_mac_hash` uses a 24 h rotating salt, so the graph is unreachable after rotation. Raw cookie values are NEVER persisted — only `sha256(domain‖name‖value)[:16]`.
+- Addons run inside the mitm-wg venv ; the launcher MUST export `PYTHONPATH=/usr/lib/secubox/toolbox` or every `from secubox_toolbox import …` silently degrades (cost a half-day on 2026-06-10 — the graph stayed empty while traffic flowed). See [feedback_no_mass_daemon_restart](https://github.com/CyberMind-FR/secubox-deb/blob/master/.claude/memory/feedback_no_mass_daemon_restart.md) for the sequential-restart rule when redeploying the 4 workers.
+- The kbin vhost routes via HAProxy straight to uvicorn (bypassing nginx), so the WebUI assets are served by a FastAPI `StaticFiles` mount and `/var/log` + `/usr/share/secubox/www` parents must stay 0755-traversable.
+- Poster / press accroche : [docs/marketing/POSTER-you-have-been-tracked.md](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/marketing/POSTER-you-have-been-tracked.md). Plan + design lock : [#502](https://github.com/CyberMind-FR/secubox-deb/issues/502).
+
+---
+
 ## 🛡️ Headless appliance — bridge / bump-in-the-wire
 
 **Hardware** : MOCHAbin / ESPRESSObin between WAN and LAN.
