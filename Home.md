@@ -19,15 +19,9 @@ La documentation technique couvre l'installation sur différentes cibles matéri
 - **[[Architecture]]** — Vue d'ensemble des six modules et de la stack technique
 - **[[Hardware-Matrix]]** — Matrice de compatibilité BYOH par carte et SoC
 - **[[Installation]]** — Guide d'installation complet (APT, Live USB, ARM)
-- **[[Use-Cases]]** — Scénarios terrain + tweaks par mode (home, salon, traveller, eye, bridge)
 - **[[Live-USB-VirtualBox]]** — Test rapide en machine virtuelle
 - **[[QEMU-ARM64]]** — Émulation ARM sur x86 pour développement
-- **[[Kiosk-Mode]]** — Mode kiosk fullscreen (Pi 400, live amd64)
-- **[[Federation-OCM]]** — Fédérer deux SecuBox Nextcloud via OCM
-- **[[Cross-Build-CI]]** — Le pipeline arm64 et la chaîne v2.13.x
-- **[[MODULES-EN|Modules]]** — Documentation des 139 paquets
-
-> **Statut (2026-06-02)** — Versioning dev alpha, release line v2.13.x **all-in-the-pipe working** : partly efficient, partly modules-integration ready, partly upgradeable, **first-point POC**. Design KISS. SecuBox vise à être un **OS complet pour outil sécurité — Swiss army knife + appliance modulaire**.
+- **[[MODULES-EN|Modules]]** — Documentation des 125 paquets
 
 ---
 

@@ -29,6 +29,8 @@
 * [[ARM-Installation]] | [FR](ARM-Installation-FR) | [DE](ARM-Installation-DE) | [中文](ARM-Installation-ZH)
 * [[ESPRESSObin]] | [FR](ESPRESSObin-FR) | [DE](ESPRESSObin-DE) | [中文](ESPRESSObin-ZH)
 * [[Eye-Remote]] 📡
+* [[Android-ToolBox]] 📱 one-tap R3
+* [[Browser-Extension]] 🧩 cartographie
 * [[QEMU-ARM64]] 🖥️
 
 ### 🟢 ROOT — Configuration
@@ -36,15 +38,10 @@
 * [[Configuration]] | [FR](Configuration-FR) | [DE](Configuration-DE) | [中文](Configuration-ZH)
 * [[Troubleshooting]] | [FR](Troubleshooting-FR) | [DE](Troubleshooting-DE) | [中文](Troubleshooting-ZH)
 
-### 🛡 Security — WAF & Mesh
-
-* [[R3-WireGuard-install]] 🌐
-* [[WAF-active-enforcement]] 🛡
-* [[Phase-7-Roadmap]] 🗺
-* [[FAQ-Troubleshooting]]
-
 ### 🟣 MIND — Modules
 
+* [[Anti-Track]] 🛡️ bloque · empoisonne · anonymise
+* [[ThreatMesh]] 🛰️ blocklist souveraine (feeds + mesh, sans CAPI) | [FR](ThreatMesh-FR)
 * [[MODULES-EN|Modules]] 🇬🇧
 * [[MODULES-FR]] 🇫🇷
 * [[MODULES-DE]] 🇩🇪
