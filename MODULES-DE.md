@@ -1,3 +1,10 @@
+<!--
+  SPDX-License-Identifier: LicenseRef-CMSD-1.0
+  Copyright (c) 2026 CyberMind — Gérald Kerma <devel@cybermind.fr>
+  Source-Disclosed License — All rights reserved except as expressly granted.
+  See LICENCE-CMSD-1.0.md for terms.
+-->
+
 # SecuBox Module
 
 *Vollständige Moduldokumentation*
@@ -139,6 +146,7 @@
 | 🧰 **ToolBoX (Cabine)** | Security | Captive-AP + einvernehmlicher MITM-Datenschutz-Analysator |
 | 💻 **VM Manager** | System | Virtualisierungsverwaltung |
 | 🔎 **YaCy** | Network | Peer-to-Peer-Suchmaschine |
+| 🥾 **Netzwerk-Boot** | System | HTTP/TFTP-Netboot-Provisionierung + signierter FIT-Installer (Tow-Boot) |
 
 ---
 

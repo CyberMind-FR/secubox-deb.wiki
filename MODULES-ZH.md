@@ -1,8 +1,15 @@
+<!--
+  SPDX-License-Identifier: LicenseRef-CMSD-1.0
+  Copyright (c) 2026 CyberMind — Gérald Kerma <devel@cybermind.fr>
+  Source-Disclosed License — All rights reserved except as expressly granted.
+  See LICENCE-CMSD-1.0.md for terms.
+-->
+
 # SecuBox模块
 
 *完整的模块文档*
 
-**模块总数:** 127
+**模块总数:** 128
 
 [🇬🇧 English](MODULES-EN.md) | [🇫🇷 Français](MODULES-FR.md) | [🇩🇪 Deutsch](MODULES-DE.md) | [🇨🇳 中文](MODULES-ZH.md)
 
@@ -139,6 +146,7 @@
 | 🧰 **ToolBoX (Cabine)** | Security | 强制门户 AP + 知情同意的 MITM 隐私分析器 |
 | 💻 **VM Manager** | System | 虚拟化管理 |
 | 🔎 **YaCy** | Network | 点对点搜索引擎 |
+| 🥾 **网络启动** | System | HTTP/TFTP网络启动配置 + 签名FIT安装程序（Tow-Boot） |
 
 ---
 

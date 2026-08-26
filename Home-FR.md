@@ -1,8 +1,15 @@
+<!--
+  SPDX-License-Identifier: LicenseRef-CMSD-1.0
+  Copyright (c) 2026 CyberMind — Gérald Kerma <devel@cybermind.fr>
+  Source-Disclosed License — All rights reserved except as expressly granted.
+  See LICENCE-CMSD-1.0.md for terms.
+-->
+
 # SecuBox
 
 **CyberMind · Gondwana · Notre-Dame-du-Cruet · Savoie** | [EN](Home) | [中文](Home-ZH)
 
-Solution complète d'appliance de sécurité portée d'OpenWrt vers Debian bookworm. Conçue pour les cartes ARM64 GlobalScale (MOCHAbin, ESPRESSObin) et les systèmes x86_64. **125 paquets** avec plus de **2000+ points d'API**.
+Solution complète d'appliance de sécurité portée d'OpenWrt vers Debian bookworm. Conçue pour les cartes ARM64 GlobalScale (MOCHAbin, ESPRESSObin) et les systèmes x86_64. **176 paquets** avec plus de **3000 points d'API**.
 
 ---
 
@@ -84,13 +91,13 @@ Voir [[Installation-FR]] pour les instructions détaillées.
 | Stack | Description | Modules |
 |-------|-------------|---------|
 | 🟠 **AUTH** | Authentification, ZeroTrust, MFA | auth, portal, users, nac |
-| 🟡 **WALL** | Pare-feu, CrowdSec, WAF, IDS/IPS | crowdsec, waf, threats, ipblock |
+| 🟡 **WALL** | Pare-feu, WAF, IDS/IPS, veille d'authentification | waf, authwatch, threats, ipblock |
 | 🔴 **BOOT** | Déploiement, provisioning | cloner, vault, vm, rezapp |
 | 🟣 **MIND** | IA, analyse comportementale, DPI | dpi, netifyd, ai-insights, soc |
 | 🟢 **ROOT** | Système, CLI, durcissement | core, hub, system, console |
 | 🔵 **MESH** | Réseau, WireGuard, QoS | wireguard, haproxy, netmodes, turn |
 
-**Total : 125 paquets**
+**Total : 176 paquets**
 
 Voir [[Modules|MODULES-FR]] pour la documentation complète des modules.
 
@@ -109,14 +116,15 @@ Voir [[Modules|MODULES-FR]] pour la documentation complète des modules.
 - [[Troubleshooting-FR]] — Problèmes courants
 
 ### Référence
-- [[Modules|MODULES-FR]] — Les 125 modules
+- [[Modules|MODULES-FR]] — Les 128 modules
 - [[API-Reference-FR]] — API REST (2000+ endpoints)
 
 ---
 
 ## 🟡 WALL — Fonctionnalités de Sécurité
 
-- **CrowdSec** — IDS/IPS communautaire
+- **sbxwaf** — WAF souverain : motif détecté → bannissement noyau nftables
+- **sbx-authwatch** — SSH/SMTP/IMAP et leurres, vers le même ensemble de bannissement
 - **WAF** — 300+ règles ModSecurity
 - **nftables** — Politique DROP par défaut
 - **AI-Insights** — Détection ML des menaces

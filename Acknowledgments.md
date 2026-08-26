@@ -1,3 +1,10 @@
+<!--
+  SPDX-License-Identifier: LicenseRef-CMSD-1.0
+  Copyright (c) 2026 CyberMind — Gérald Kerma <devel@cybermind.fr>
+  Source-Disclosed License — All rights reserved except as expressly granted.
+  See LICENCE-CMSD-1.0.md for terms.
+-->
+
 # Acknowledgments
 
 Cette page crédite les contributeurs au projet SecuBox-Deb : donateurs, sponsors de portage, et contributeurs techniques.
@@ -107,6 +114,14 @@ la SecuBox.
 * **Pré-2025** — Évaluations terrain, sponsoring matériel et financement de
   l'infrastructure de POC qui a permis la maturation de SecuBox-OpenWrt puis
   la migration SecuBox-Deb.
+* **2026-05** — Contributions techniques : validation hardware Pi 4B + DSI,
+  Pi Zero W + HyperPixel ; co-design des dashboards remote-ui converged
+  (round/square) sur la base `secubox_common` ; radar concentric painter
+  avec animation phase ; cleanup d'image round (ifupdown, sudo secubox,
+  commentaire OTG).
+* **PRs techniques** : [#140](https://github.com/CyberMind-FR/secubox-deb/pull/140),
+  [#142](https://github.com/CyberMind-FR/secubox-deb/pull/142),
+  [#143](https://github.com/CyberMind-FR/secubox-deb/pull/143)
 
 ```
 Format d'entrée :

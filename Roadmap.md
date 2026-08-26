@@ -1,3 +1,10 @@
+<!--
+  SPDX-License-Identifier: LicenseRef-CMSD-1.0
+  Copyright (c) 2026 CyberMind — Gérald Kerma <devel@cybermind.fr>
+  Source-Disclosed License — All rights reserved except as expressly granted.
+  See LICENCE-CMSD-1.0.md for terms.
+-->
+
 # Roadmap
 
 État courant du projet et wishlist de développement. Cette roadmap est **non datée** — le projet progresse au rythme des moyens disponibles.
@@ -23,7 +30,7 @@ Les modules suivants sont fonctionnels et testés :
 | Stack | Modules |
 |-------|---------|
 | 🟠 AUTH | auth, portal, users, nac |
-| 🟡 WALL | crowdsec, waf, threats, ipblock, mitmproxy |
+| 🟡 WALL | waf, authwatch, threats, ipblock, mitmproxy |
 | 🔴 BOOT | cloner, vault, vm, rezapp |
 | 🟣 MIND | dpi, netifyd, ai-insights |
 | 🟢 ROOT | core, hub, system, console |
