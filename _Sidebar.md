@@ -48,6 +48,7 @@
 
 ### 🟣 MIND — Modules
 
+* [[SBXOS · le Hall|Cartes-du-Hall]] 🖥️ le bureau web · cartes vivantes
 * [[ToolBox]] 👁️ cabine numérique · rapport vie privée
 * [[Anti-Track]] 🛡️ bloque · empoisonne · anonymise
 * [[Billets]] 📮 micro-blog gateway · média vignette zoomable
