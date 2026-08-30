@@ -49,6 +49,7 @@
 ### 🟣 MIND — Modules
 
 * [[SBXOS · le Hall|Cartes-du-Hall]] 🖥️ le bureau web · cartes vivantes
+* [[ZIA Hall|ZIA-Hall]] 🦊 IA locale · interface du bus d'objets (POC)
 * [[ToolBox]] 👁️ cabine numérique · rapport vie privée
 * [[Anti-Track]] 🛡️ bloque · empoisonne · anonymise
 * [[Billets]] 📮 micro-blog gateway · média vignette zoomable
