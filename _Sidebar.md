@@ -49,6 +49,7 @@
 ### 🟣 MIND — Modules
 
 * [[SBXOS · le Hall|Cartes-du-Hall]] 🖥️ le bureau web · cartes vivantes
+* [[DPI vivant|DPI-Vivant]] 🔬 trafic réel classé nDPI 5.x (sbxdpi)
 * [[ZIA Hall|ZIA-Hall]] 🦊 IA locale · interface du bus d'objets (POC)
 * [[ToolBox]] 👁️ cabine numérique · rapport vie privée
 * [[Anti-Track]] 🛡️ bloque · empoisonne · anonymise

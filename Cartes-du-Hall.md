@@ -34,6 +34,24 @@ En ajoutant une carte, mettre à jour les **trois** ensemble.
 | ☁️ **Délégués** | Cloud, Photos, Social, Mail : aperçu authentifié + validation d'accès souveraine. |
 | 📊 **Cumul (groupe)** | Carte de groupe : santé et activité d'un ensemble de services (sécurité, contenu, cloud…) d'un coup d'œil. |
 | ⚡ **Accès rapide** | Saut direct vers un service (Dépôt, YTSaS, Torrent) avec son état en direct. |
+| 🔬 **DPI · Trafic** | Trafic **vivant** classé par nDPI 5.x (protocoles / applications / talkers / risques), tranché à la barre à bullets. Sans PII. |
+| 🎚️ **Lyrion** | Client Squeezebox/LMS : now-playing, transport, volume, power. 📡 **diffuse** l'audio du parc vers un lecteur ; 🎧 écoute un lecteur web dans le navigateur. |
+
+## Slices & nouveautés (2026-08)
+
+Plusieurs cartes se **tranchent** désormais à une **barre à bullets doubles** en
+bas (pilule active en dégradé) — on choisit la vue, la rotation continue dedans :
+
+* **DPI · Trafic** — 🌐 Protocoles · 📱 Applications · 🗣️ Talkers · ⚠️ Risques,
+  sur des **données réelles** (moteur nDPI 5.x émancipé en Go, `sbxdpi`).
+* **PeerTube** — 🆕 Récentes · 🔥 Populaires · 📂 Catégories · 📺 Chaînes · 🎞️ Playlists.
+* **MetaNews** — 🌍 Une + les **sections** (catégories de sources).
+* **Radio** — 💬 Messages · 🔁 Playlist · 🗳️ Propositions.
+
+Autres : **Nextcloud** gagne un onglet **📅 Agenda** (CalDAV, lecture seule) ; les
+**diffusions du parc** sont gardées par profil et listées **au survol** du menu
+profil (badge de non-vues sur l'avatar) ; le **viewer** garde sa pastille sur la
+barre média tant qu'il joue.
 
 ## Prise en main
 
