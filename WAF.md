@@ -71,11 +71,68 @@ locally.
 - **Campaign** detection (keyed on the targeted account) and **non-existent
   account** detection — an attempt against a domain nobody uses is an attack,
   not a typo.
-- **10 decoy ports**. A decoy records and stays quiet; it never imitates the
-  protocol, because imitating means offering a surface.
+- **10 decoy ports**. By default a decoy records and stays quiet. With
+  `--leurre-bannieres` it sends a *static* greeting — SSH, SMTP, FTP and VNC
+  announce themselves first — and captures the client's first frame **without
+  ever interpreting it**. The old rule still holds: we never implement a
+  protocol. Writing a compiled constant and discarding what we read produces no
+  implementation flaw, because the flaw always comes from interpretation.
+  Bounded by a short deadline, a byte cap and a concurrency cap.
 - Declarative per-service filters in `/etc/secubox/authwatch/services.json` — a
   service without a verified pattern stays `"actif": false` with the reason
   written down, rather than shipping a guessed pattern.
+
+## Decoys and watermarks
+
+An unrouted host used to get a mute **421**. The scanner concluded "nothing
+here" and left — so we only ever saw its *first* probe, when it is the sequence
+that identifies the tool. With `--honeypot` it gets a plausible, **inert** page
+instead, and keeps going.
+
+Three invariants, none negotiable:
+
+1. **No real service is involved.** The decoy lives only in the space the box
+   serves to nobody, and proxies nothing.
+2. **Nothing is executed, nothing is read from disk.** Bodies are compiled
+   constants; the only attacker-supplied value that reappears is the host name,
+   escaped.
+3. **No protocol is imitated.** `sbxwaf` already terminates HTTP — serving a
+   static body adds no parsing surface.
+
+**Learning only**: no ban, no block follows. The LAN and first-party names keep
+their 421 — a name of ours that is simply not wired belongs to one of our users,
+and a fake "site under construction" would lie to them where the 421 was merely
+terse.
+
+### The watermark
+
+Every seeded body carries a self-verifying mark — `random ‖ HMAC-SHA256(secret,
+random)`. We recognise one of our marks **anywhere** (a login attempt, a request
+body, another vhost, weeks later) without keeping any table, and nobody can
+forge one. The mark travels *embedded* in the fake value — a 64-character AWS
+key, a 40-character commit hash — so the search slides a window rather than
+looking for an isolated token.
+
+### Recognise, then simulate
+
+A bounded "theatre" remembers scenes in progress. An actor who **replays** a mark
+we seeded gets what that mark promises, and carries on revealing its kit. POST is
+accepted for exactly this reason — replaying a fake credential *is* a POST — with
+the body read up to 8 KiB and **never parsed**.
+
+### Bait paths on real vhosts
+
+A 404 from a real vhost on an intrinsic bait path (`.env`, `.git`,
+credentials…) becomes a decoy — but only **after** the service has answered, so
+no legitimate path can ever be shadowed. An ordinary 404 is never touched:
+turning a real site's dead links into fake pages would mislead its visitors.
+
+The block page no longer announces the product on those paths. It used to say
+"SecuBox" four times, "WAF" twice and "sbxwaf" once inside a 403 — the single
+most useful thing a scanner learns during reconnaissance. **The protection is
+unchanged**: the request is still blocked, and the ban decision and threat log
+happen upstream. Only the page changes, and only on a bait path — an SQL
+injection keeps its 403.
 
 ## Watching it work
 
