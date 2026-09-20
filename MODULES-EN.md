@@ -24,11 +24,10 @@
 | 📋 **Migration Roadmap** | Dashboard | OpenWRT to Debian migration tracking |
 | 📈 **System Metrics** | Dashboard | Real-time system metrics dashboard |
 | ⚙️ **Admin Panel** | Dashboard | System administration panel |
-| 🛡️ **CrowdSec** | Security | Collaborative security engine with behavior analysis |
 | 🔥 **Web Application Firewall** | Security | WAF with 300+ OWASP security rules |
 | 🔥 **Vortex Firewall** | Security | nftables-based threat enforcement firewall |
 | 🔒 **System Hardening** | Security | Kernel and system hardening for ANSSI CSPN compliance |
-| 🔍 **MITM Proxy** | Security | Traffic inspection and WAF proxy with auto-ban |
+| 🔍 **sbxwaf** | Security | Traffic inspection and WAF proxy with auto-ban |
 | 🔐 **Auth Guardian** | Security | Unified authentication management |
 | 🛡️ **Network Access Control** | Security | Client guardian and NAC with quarantine |
 | 🚫 **IP Block Manager** | Security | IP and network blocking management |
@@ -69,8 +68,6 @@
 | 💬 **SimpleX Chat** | Privacy | Privacy-focused messaging |
 | 🔐 **Secret Vault** | Privacy | Secrets and credentials management |
 | 📊 **Netdata** | Monitoring | Real-time system monitoring |
-| 🔬 **Deep Packet Inspection** | Monitoring | DPI with netifyd/nDPId |
-| 🔬 **Netifyd DPI** | Monitoring | Netifyd deep packet inspection |
 | 🔬 **nDPId** | Monitoring | nDPI daemon for traffic analysis |
 | 📱 **Device Intelligence** | Monitoring | Asset discovery and fingerprinting |
 | 👁️ **Watchdog** | Monitoring | Service and container monitoring |
@@ -142,7 +139,6 @@
 | 🔌 **SaaS Relay** | Network | SaaS / API proxy relay |
 | 🎯 **Security Posture** | Security | Honest board-truthful security scorecard |
 | 📡 **SENTINELLE-GSM** | Security | Passive rogue-BTS sensor (MIND layer) |
-| 🕸️ **ThreatMesh** | Security | Sovereign threat-intel mesh (CrowdSec CAPI replacement) |
 | 🧰 **ToolBoX (Cabine)** | Security | Captive AP + consented MITM privacy analyzer |
 | 💻 **VM Manager** | System | Virtualization management |
 | 🔎 **YaCy** | Network | Peer-to-peer search engine |
@@ -918,13 +914,13 @@ Kernel and system hardening for ANSSI CSPN compliance
 
 ![System Hardening](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/hardening.png)
 
-#### 🔍 MITM Proxy
+#### 🔍 sbxwaf
 
 Traffic inspection and WAF proxy with auto-ban
 
 **Features:** Traffic inspection, Request logging, Auto-ban, SSL interception
 
-![MITM Proxy](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/mitmproxy.png)
+![sbxwaf](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/mitmproxy.png)
 
 #### 🔐 Auth Guardian
 

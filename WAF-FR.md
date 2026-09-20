@@ -80,56 +80,6 @@ reconstruite localement.
   un service sans motif vérifié y reste `"actif": false`, avec la raison écrite,
   plutôt qu'avec un motif deviné.
 
-## Leurres et filigranes
-
-Un hôte non routé recevait un **421 muet** : le scanner en déduisait « rien ici »
-et partait — on ne voyait que sa *première* sonde, alors que c'est la séquence
-qui identifie l'outil. Avec `--honeypot`, il reçoit un contenu plausible et
-**inerte**, et continue.
-
-Trois invariants, non négociables :
-
-1. **Aucun service réel en jeu.** Le leurre ne vit que dans l'espace que la box
-   ne sert à personne, et ne proxifie rien.
-2. **Rien n'est exécuté, rien n'est lu sur le disque.** Les corps sont des
-   constantes compilées ; la seule valeur de l'attaquant qui réapparaît est le
-   nom d'hôte, échappé.
-3. **Aucun protocole n'est imité.** `sbxwaf` termine déjà le HTTP — servir un
-   corps statique n'ajoute aucune surface d'analyse.
-
-**Apprentissage seul** : aucun ban, aucun blocage n'en découle. Le LAN et les
-noms de première partie gardent leur 421 — un nom à nous simplement non câblé
-appartient à un de nos utilisateurs, et un faux « site en configuration » lui
-mentirait là où le 421 se contentait d'être sec.
-
-### Le filigrane
-
-Chaque contenu semé porte une marque auto-vérifiable — `aléa ‖ HMAC-SHA256(secret,
-aléa)`. On reconnaît une de nos marques **n'importe où** (tentative
-d'authentification, corps de requête, autre vhost, des semaines plus tard) sans
-tenir aucune table, et nul ne peut en fabriquer une. Elle voyage **noyée** dans
-la fausse valeur — clé AWS de 64 signes, SHA de commit de 40 — la recherche
-glisse donc une fenêtre au lieu de chercher un jeton isolé.
-
-### Reconnaître, puis simuler
-
-Un « théâtre » borné retient les scènes en cours. Qui **rejoue** une marque semée
-obtient ce qu'elle promet, et continue de décrire son outillage. Le POST est
-admis précisément pour cela — rejouer une fausse clé *est* un POST — avec un
-corps lu au plus 8 Kio et **jamais analysé**.
-
-### Chemins-appâts sur vhosts réels
-
-Un 404 d'un vhost réel sur un appât intrinsèque devient un leurre — mais
-seulement **après** la réponse du service, pour qu'aucun chemin légitime ne
-puisse être masqué. Une 404 ordinaire n'est jamais touchée.
-
-La page de blocage n'annonce plus le produit sur ces chemins. Elle disait
-« SecuBox » quatre fois, « WAF » deux fois et « sbxwaf » une fois dans un 403 —
-l'information la plus utile de toute la reconnaissance d'un scanner. **La
-protection est inchangée** : la requête reste bloquée, le ban et le journal sont
-décidés en amont. Une injection SQL garde son 403.
-
 ## Voir ce qui se passe
 
 `https://waf.<box>/` — LAN uniquement. Attaquants, pays, noms non résolus par
@@ -139,7 +89,6 @@ externe.
 
 ## Notes
 
-- Le paquet `crowdsec` peut rester installé : il est simplement arrêté et
   désactivé au démarrage.
 - `secubox-blacklist-sync` et `secubox-threatmesh-bridge` en dépendent par
   `Requisite=` : sans CrowdSec ils ne démarrent pas, au lieu d'échouer en boucle.

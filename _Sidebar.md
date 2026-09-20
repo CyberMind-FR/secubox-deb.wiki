@@ -5,7 +5,7 @@
   See LICENCE-CMSD-1.0.md for terms.
 -->
 
-**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v2.2.4-pre1**
+**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v3.0.0-alpha.4**
 
 ---
 
@@ -13,6 +13,7 @@
 
 * [[Home]]
 * [[Architecture]]
+* [[Trixie]]
 * [[Hardware-Matrix]]
 * [[Roadmap]]
 
@@ -48,9 +49,6 @@
 
 ### 🟣 MIND — Modules
 
-* [[SBXOS · le Hall|Cartes-du-Hall]] 🖥️ le bureau web · cartes vivantes
-* [[DPI vivant|DPI-Vivant]] 🔬 trafic réel classé nDPI 5.x (sbxdpi)
-* [[ZIA Hall|ZIA-Hall]] 🦊 IA locale · interface du bus d'objets (POC)
 * [[ToolBox]] 👁️ cabine numérique · rapport vie privée
 * [[Anti-Track]] 🛡️ bloque · empoisonne · anonymise
 * [[Billets]] 📮 micro-blog gateway · média vignette zoomable
