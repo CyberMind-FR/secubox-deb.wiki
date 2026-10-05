@@ -9,7 +9,7 @@
 
 *Complete module documentation*
 
-**Total modules:** 128
+**Total modules:** 125
 
 [🇬🇧 English](MODULES-EN.md) | [🇫🇷 Français](MODULES-FR.md) | [🇩🇪 Deutsch](MODULES-DE.md) | [🇨🇳 中文](MODULES-ZH.md)
 
@@ -21,7 +21,6 @@
 |--------|----------|-------------|
 | 🏠 **SecuBox Hub** | Dashboard | Central dashboard and control center |
 | 🛡️ **Security Operations Center** | Dashboard | SOC with world clock, threat map, tickets |
-| 📋 **Migration Roadmap** | Dashboard | OpenWRT to Debian migration tracking |
 | 📈 **System Metrics** | Dashboard | Real-time system metrics dashboard |
 | ⚙️ **Admin Panel** | Dashboard | System administration panel |
 | 🔥 **Web Application Firewall** | Security | WAF with 300+ OWASP security rules |
@@ -38,7 +37,6 @@
 | 🔬 **Threat Analyst** | Security | AI-powered threat analysis |
 | 🔴 **CVE Triage** | Security | CVE vulnerability tracking and triage |
 | 🛡️ **Wazuh SIEM** | Security | Wazuh SIEM integration |
-| 🦞 **OpenClaw Scanner** | Security | Network vulnerability scanner |
 | 🔌 **IoT Guard** | Security | IoT device security monitoring |
 | 🌐 **Network Modes** | Network | Network topology configuration |
 | 📊 **QoS Manager** | Network | Quality of Service with HTB/VLAN |
@@ -58,7 +56,7 @@
 | 🌐 **DNS Provider** | DNS | External DNS provider integration |
 | 🚫 **AdGuard** | DNS | AdGuard Home DNS blocking |
 | 🔗 **WireGuard VPN** | VPN | Modern VPN with kernel integration |
-| 🕸️ **Mesh Network** | VPN | Mesh networking with Yggdrasil |
+| 🕸️ **Mesh Network** | VPN | Mesh networking (802.11s + Passpoint) |
 | 🔗 **P2P Network** | VPN | Peer-to-peer networking |
 | 🔗 **MasterLink** | VPN | SecuBox mesh federation |
 | 🧅 **Tor Network** | Privacy | Tor anonymity and hidden services |
@@ -66,7 +64,6 @@
 | 🔐 **Zero-Knowledge Proofs** | Privacy | ZKP Hamiltonian authentication |
 | 💬 **SimpleX Chat** | Privacy | Privacy-focused messaging |
 | 🔐 **Secret Vault** | Privacy | Secrets and credentials management |
-| 📊 **Netdata** | Monitoring | Real-time system monitoring |
 | 🔬 **nDPId** | Monitoring | nDPI daemon for traffic analysis |
 | 📱 **Device Intelligence** | Monitoring | Asset discovery and fingerprinting |
 | 👁️ **Watchdog** | Monitoring | Service and container monitoring |
@@ -122,19 +119,16 @@
 | 🖥️ **RTTY Console** | System | Remote terminal access |
 | 🧑 **Avatar Manager** | Apps | Identity and avatar manager |
 | 📜 **Certificate Manager** | Security | ACME / TLS certificate manager |
-| 📻 **FM Relay** | Media | rtl_fm to Icecast MP3 mount with live RDS metadata |
 | 📊 **Grafana** | Monitoring | Security metrics dashboards |
 | ❤️ **Hub Health** | Dashboard | Service health and status board |
 | 🧠 **KSM Optimizer** | System | Kernel same-page memory optimization dashboard |
-| 🪞 **MagicMirror** | Apps | MagicMirror smart-display management |
 | 🧪 **Metabolizer** | Monitoring | Log processor and analyzer |
 | 🗄️ **Metoblizer** | Monitoring | Centralized log aggregator |
 | 📇 **Metacatalog** | Services | Service catalog and registry |
 | 🍺 **PicoBrew** | IoT | Homebrew / fermentation controller |
 | 🎙️ **Podcaster** | Media | Modern podcast manager |
+| 🗣️ **VoiceStudio** | Media | Studio voice engine (text-to-speech, dictation) in a native LXC |
 | 🤖 **ReDroid** | Apps | Android-in-container runtime |
-| 📦 **RezApp** | Services | Application deployment and management |
-| 🖥️ **RustDesk** | Access | Self-hosted remote desktop relay |
 | 🔌 **SaaS Relay** | Network | SaaS / API proxy relay |
 | 🎯 **Security Posture** | Security | Honest board-truthful security scorecard |
 | 📡 **SENTINELLE-GSM** | Security | Passive rogue-BTS sensor (MIND layer) |
@@ -225,13 +219,6 @@ SAML/OIDC identity provider
 
 ![Identity Provider](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/identity.png)
 
-#### 🖥️ RustDesk
-
-Self-hosted remote desktop relay
-
-**Features:** Relay server, ID server, Sessions, Self-hosted
-
-![RustDesk](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/rustdesk.png)
 
 ---
 
@@ -268,14 +255,6 @@ Identity and avatar manager
 **Features:** Identity profiles, Avatar generation, Per-user assets
 
 ![Avatar Manager](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/avatar.png)
-
-#### 🪞 MagicMirror
-
-MagicMirror smart-display management
-
-**Features:** Module layout, Widgets, Themes, Remote control
-
-![MagicMirror](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/magicmirror.png)
 
 #### 🤖 ReDroid
 
@@ -393,13 +372,6 @@ SOC with world clock, threat map, tickets
 
 ![Security Operations Center](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/soc.png)
 
-#### 📋 Migration Roadmap
-
-OpenWRT to Debian migration tracking
-
-**Features:** Progress tracking, Module status, Category view
-
-![Migration Roadmap](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/roadmap.png)
 
 #### 📈 System Metrics
 
@@ -517,6 +489,12 @@ Media server
 
 ![Jellyfin](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/jellyfin.png)
 
+#### 🗣️ VoiceStudio
+
+Studio voice engine in a native LXC (no podman, no docker): text-to-speech and dictation, with an administration panel and a user page
+
+**Features:** Pinned upstream source (commit + sha256), permanent or on-demand mode, key rotation, published on LAN/mesh only, backup, voice test
+
 #### 🎵 Lyrion Music
 
 Music streaming server
@@ -565,14 +543,6 @@ Usenet/NNTP client
 
 ![Newsbin](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/newsbin.png)
 
-#### 📻 FM Relay
-
-rtl_fm to Icecast MP3 mount with live RDS metadata
-
-**Features:** SDR FM capture, Icecast stream, RDS metadata, Station presets
-
-![FM Relay](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/fmrelay.png)
-
 #### 🎙️ Podcaster
 
 Modern podcast manager
@@ -584,14 +554,6 @@ Modern podcast manager
 ---
 
 ### Monitoring
-
-#### 📊 Netdata
-
-Real-time system monitoring
-
-**Features:** Metrics, Alerts, Charts, Plugins
-
-![Netdata](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netdata.png)
 
 #### 🔬 Deep Packet Inspection
 
@@ -1001,14 +963,6 @@ Wazuh SIEM integration
 
 ![Wazuh SIEM](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/wazuh.png)
 
-#### 🦞 OpenClaw Scanner
-
-Network vulnerability scanner
-
-**Features:** Port scanning, Service detection, Vulnerability checks, Reports
-
-![OpenClaw Scanner](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/openclaw.png)
-
 #### 🔌 IoT Guard
 
 IoT device security monitoring
@@ -1092,14 +1046,6 @@ Service catalog and registry
 **Features:** Service registry, Discovery, Metadata, Catalog UI
 
 ![Metacatalog](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/metacatalog.png)
-
-#### 📦 RezApp
-
-Application deployment and management
-
-**Features:** App deploy, Lifecycle, Config, Status
-
-![RezApp](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/rezapp.png)
 
 ---
 
@@ -1199,7 +1145,7 @@ Modern VPN with kernel integration
 
 #### 🕸️ Mesh Network
 
-Mesh networking with Yggdrasil
+Mesh networking (802.11s + Passpoint)
 
 **Features:** Peer discovery, Routing, Encryption, IPv6 overlay
 

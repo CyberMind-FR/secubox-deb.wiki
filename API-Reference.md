@@ -167,7 +167,6 @@ Intrusion detection and prevention.
 | `/unban` | POST | Yes | Unban IP address |
 | `/nftables` | GET | Yes | nftables statistics |
 | `/console/status` | GET | Yes | Console connection status |
-| `/migrate` | POST | Yes | Migrate from OpenWrt |
 
 #### Ban IP Example
 ```bash
@@ -330,7 +329,6 @@ VPN tunnel management.
 | `/peer/{name}/qr` | GET | Yes | Peer QR code |
 | `/genkey` | POST | Yes | Generate keypair |
 | `/genpsk` | POST | Yes | Generate PSK |
-| `/migrate` | POST | Yes | Migrate from OpenWrt |
 
 #### Add Peer Example
 ```bash
@@ -465,30 +463,7 @@ Virtual host management.
 | `/certificate/issue` | POST | Yes | Issue Let's Encrypt cert |
 | `/reload` | POST | Yes | Reload nginx |
 | `/test` | POST | Yes | Test configuration |
-| `/migrate` | POST | Yes | Migrate from OpenWrt |
 | `/logs/{domain}` | GET | Yes | Virtual host logs |
-
-### Netdata API (`/api/v1/netdata/`)
-
-System monitoring proxy.
-
-| Endpoint | Method | Auth | Description |
-|----------|--------|------|-------------|
-| `/status` | GET | No | Netdata status |
-| `/info` | GET | Yes | Netdata info |
-| `/charts` | GET | Yes | Available charts |
-| `/data` | GET | Yes | Chart data |
-| `/stats` | GET | No | System stats |
-| `/cpu` | GET | Yes | CPU metrics |
-| `/memory` | GET | Yes | Memory metrics |
-| `/disk` | GET | Yes | Disk metrics |
-| `/network` | GET | Yes | Network metrics |
-| `/processes` | GET | Yes | Process list |
-| `/sensors` | GET | Yes | Hardware sensors |
-| `/alerts` | GET | Yes | Active alerts |
-| `/alarms` | GET | Yes | Alarm list |
-| `/restart_netdata` | POST | Yes | Restart service |
-| `/secubox_logs` | GET | Yes | SecuBox logs |
 
 ### CDN Cache API (`/api/v1/cdn/`)
 
@@ -839,16 +814,16 @@ Mesh network DNS resolution.
 
 ### Mesh API (`/api/v1/mesh/`)
 
-Yggdrasil mesh network.
+Mesh 802.11s (backhaul) + AP Passpoint — `secubox-mesh`.
 
 | Endpoint | Method | Auth | Description |
 |----------|--------|------|-------------|
-| `/status` | GET | No | Mesh network status |
-| `/peers` | GET | Yes | Connected peers |
-| `/add_peer` | POST | Yes | Add peer |
-| `/remove_peer` | POST | Yes | Remove peer |
-| `/routes` | GET | Yes | Routing table |
-| `/keys` | GET | Yes | Node keys |
+| `/health` | GET | No | Module health |
+| `/mesh/peers` | GET | Yes | 802.11s mesh peers |
+| `/mesh/rf` | GET | Yes | Radio state |
+| `/mesh/key/rotate` | POST | Yes | Rotate the mesh key |
+| `/ap/clients` | GET | Yes | Passpoint AP clients |
+| `/reg/domain` | POST | Yes | Regulatory domain |
 
 ### P2P API (`/api/v1/p2p/`)
 
@@ -887,17 +862,6 @@ APT repository management.
 | `/remove_package` | POST | Yes | Remove package |
 | `/sign` | POST | Yes | Sign repository |
 | `/sync` | POST | Yes | Sync to remote |
-
-### Roadmap API (`/api/v1/roadmap/`)
-
-Migration tracking.
-
-| Endpoint | Method | Auth | Description |
-|----------|--------|------|-------------|
-| `/status` | GET | No | Roadmap status |
-| `/phases` | GET | No | Migration phases |
-| `/modules` | GET | No | Module status |
-| `/progress` | GET | No | Overall progress |
 
 ---
 

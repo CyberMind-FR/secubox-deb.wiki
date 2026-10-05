@@ -9,7 +9,7 @@
 
 **Debian 安全设备** | [English](Home) | [Français](Home-FR)
 
-SecuBox 是一个完整的安全设备解决方案，从 OpenWrt 移植到 Debian bookworm，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin）和 x86_64 系统设计。现在包含 **93 个软件包**和 **2000+ 个 API 端点**。
+SecuBox 是一个完整的安全设备解决方案，基于 Debian bookworm，提供 lite、isp、full 三种配置，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
 
 ---
 
@@ -119,7 +119,7 @@ sudo apt install secubox-full   # 或 secubox-lite
 |------|------|------|
 | **网络** | WireGuard、HAProxy、DPI、QoS、网络模式、Interceptor | 12 |
 | **SOC** | Fleet 监控、告警关联、威胁地图、控制台 TUI | 6 |
-| **监控** | Netdata、Metrics、Threats、OpenClaw OSINT | 8 |
+| **监控** | Metrics、Threats | 6 |
 | **应用** | Ollama、Jellyfin、HomeAssistant、Matrix、Jitsi、PeerTube | 21 |
 | **系统工具** | Glances、MQTT、TURN、Vault、Cloner、VM | 22 |
 | **邮件和 DNS** | Postfix/Dovecot、Webmail、DNS Provider | 9 |

@@ -9,7 +9,7 @@
 
 *完整的模块文档*
 
-**模块总数:** 128
+**模块总数:** 125
 
 [🇬🇧 English](MODULES-EN.md) | [🇫🇷 Français](MODULES-FR.md) | [🇩🇪 Deutsch](MODULES-DE.md) | [🇨🇳 中文](MODULES-ZH.md)
 
@@ -21,7 +21,6 @@
 |--------|----------|-------------|
 | 🏠 **SecuBox Hub** | Dashboard | 中央仪表板和控制中心 |
 | 🛡️ **Security Operations Center** | Dashboard | 安全运营中心，包含世界时钟、威胁地图、工单 |
-| 📋 **Migration Roadmap** | Dashboard | OpenWRT到Debian迁移跟踪 |
 | 📈 **System Metrics** | Dashboard | 实时系统指标仪表板 |
 | ⚙️ **Admin Panel** | Dashboard | 系统管理面板 |
 | 🔥 **Web Application Firewall** | Security | 具有300+条OWASP安全规则的WAF |
@@ -38,7 +37,6 @@
 | 🔬 **Threat Analyst** | Security | AI驱动的威胁分析 |
 | 🔴 **CVE Triage** | Security | CVE漏洞跟踪和分类 |
 | 🛡️ **Wazuh SIEM** | Security | Wazuh SIEM集成 |
-| 🦞 **OpenClaw Scanner** | Security | 网络漏洞扫描器 |
 | 🔌 **IoT Guard** | Security | IoT设备安全监控 |
 | 🌐 **Network Modes** | Network | 网络拓扑配置 |
 | 📊 **QoS Manager** | Network | HTB/VLAN服务质量 |
@@ -58,7 +56,7 @@
 | 🌐 **DNS Provider** | DNS | 外部DNS提供商集成 |
 | 🚫 **AdGuard** | DNS | AdGuard Home DNS拦截 |
 | 🔗 **WireGuard VPN** | VPN | 具有内核集成的现代VPN |
-| 🕸️ **Mesh Network** | VPN | 使用Yggdrasil的Mesh网络 |
+| 🕸️ **Mesh Network** | VPN | Mesh网络（802.11s + Passpoint） |
 | 🔗 **P2P Network** | VPN | 点对点网络 |
 | 🔗 **MasterLink** | VPN | SecuBox网格联邦 |
 | 🧅 **Tor Network** | Privacy | Tor匿名和隐藏服务 |
@@ -66,7 +64,6 @@
 | 🔐 **Zero-Knowledge Proofs** | Privacy | ZKP哈密顿认证 |
 | 💬 **SimpleX Chat** | Privacy | 注重隐私的消息 |
 | 🔐 **Secret Vault** | Privacy | 密钥和凭据管理 |
-| 📊 **Netdata** | Monitoring | 实时系统监控 |
 | 🔬 **nDPId** | Monitoring | 用于流量分析的nDPI守护进程 |
 | 📱 **Device Intelligence** | Monitoring | 资产发现和指纹识别 |
 | 👁️ **Watchdog** | Monitoring | 服务和容器监控 |
@@ -122,19 +119,15 @@
 | 🖥️ **RTTY Console** | System | 远程终端访问 |
 | 🧑 **Avatar Manager** | Apps | 身份与头像管理器 |
 | 📜 **Certificate Manager** | Security | ACME / TLS 证书管理器 |
-| 📻 **FM Relay** | Media | rtl_fm 转 Icecast MP3 挂载，含实时 RDS 元数据 |
 | 📊 **Grafana** | Monitoring | 安全指标仪表板 |
 | ❤️ **Hub Health** | Dashboard | 服务健康与状态面板 |
 | 🧠 **KSM Optimizer** | System | 内核同页内存（KSM）优化仪表板 |
-| 🪞 **MagicMirror** | Apps | MagicMirror 智能显示管理 |
 | 🧪 **Metabolizer** | Monitoring | 日志处理与分析器 |
 | 🗄️ **Metoblizer** | Monitoring | 集中式日志聚合器 |
 | 📇 **Metacatalog** | Services | 服务目录与注册表 |
 | 🍺 **PicoBrew** | IoT | 自酿 / 发酵控制器 |
 | 🎙️ **Podcaster** | Media | 现代播客管理器 |
 | 🤖 **ReDroid** | Apps | 容器中的 Android 运行时 |
-| 📦 **RezApp** | Services | 应用部署与管理 |
-| 🖥️ **RustDesk** | Access | 自托管远程桌面中继 |
 | 🔌 **SaaS Relay** | Network | SaaS / API 代理中继 |
 | 🎯 **Security Posture** | Security | 诚实的、基于真实状态的安全评分卡 |
 | 📡 **SENTINELLE-GSM** | Security | 被动式伪基站传感器（MIND 层） |
@@ -225,13 +218,6 @@ SAML/OIDC身份提供者
 
 ![Identity Provider](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/identity.png)
 
-#### 🖥️ RustDesk
-
-自托管远程桌面中继
-
-**功能:** 中继服务器, ID 服务器, 会话, 自托管
-
-![RustDesk](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/rustdesk.png)
 
 ---
 
@@ -268,14 +254,6 @@ APT仓库管理
 **功能:** 身份档案, 头像生成, 按用户资源
 
 ![Avatar Manager](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/avatar.png)
-
-#### 🪞 MagicMirror
-
-MagicMirror 智能显示管理
-
-**功能:** 模块布局, 小部件, 主题, 远程控制
-
-![MagicMirror](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/magicmirror.png)
 
 #### 🤖 ReDroid
 
@@ -393,13 +371,6 @@ AdGuard Home DNS拦截
 
 ![Security Operations Center](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/soc.png)
 
-#### 📋 Migration Roadmap
-
-OpenWRT到Debian迁移跟踪
-
-**功能:** 进度跟踪, 模块状态, 分类视图
-
-![Migration Roadmap](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/roadmap.png)
 
 #### 📈 System Metrics
 
@@ -565,14 +536,6 @@ Usenet/NNTP客户端
 
 ![Newsbin](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/newsbin.png)
 
-#### 📻 FM Relay
-
-rtl_fm 转 Icecast MP3 挂载，含实时 RDS 元数据
-
-**功能:** SDR FM 采集, Icecast 流, RDS 元数据, 电台预设
-
-![FM Relay](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/fmrelay.png)
-
 #### 🎙️ Podcaster
 
 现代播客管理器
@@ -584,14 +547,6 @@ rtl_fm 转 Icecast MP3 挂载，含实时 RDS 元数据
 ---
 
 ### Monitoring
-
-#### 📊 Netdata
-
-实时系统监控
-
-**功能:** 指标, 告警, 图表, 插件
-
-![Netdata](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netdata.png)
 
 #### 🔬 Deep Packet Inspection
 
@@ -1001,14 +956,6 @@ Wazuh SIEM集成
 
 ![Wazuh SIEM](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/wazuh.png)
 
-#### 🦞 OpenClaw Scanner
-
-网络漏洞扫描器
-
-**功能:** 端口扫描, 服务检测, 漏洞检查, 报告
-
-![OpenClaw Scanner](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/openclaw.png)
-
 #### 🔌 IoT Guard
 
 IoT设备安全监控
@@ -1092,14 +1039,6 @@ Git服务器(LXC)
 **功能:** 服务注册, 发现, 元数据, 目录界面
 
 ![Metacatalog](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/metacatalog.png)
-
-#### 📦 RezApp
-
-应用部署与管理
-
-**功能:** 应用部署, 生命周期, 配置, 状态
-
-![RezApp](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/rezapp.png)
 
 ---
 
@@ -1199,7 +1138,7 @@ APT镜像管理
 
 #### 🕸️ Mesh Network
 
-使用Yggdrasil的Mesh网络
+Mesh网络（802.11s + Passpoint）
 
 **功能:** 节点发现, 路由, 加密, IPv6覆盖
 
