@@ -9,9 +9,11 @@
 
 *Complete module documentation*
 
-**Total modules:** 125
+**Total modules:** 116
 
 [🇬🇧 English](MODULES-EN.md) | [🇫🇷 Français](MODULES-FR.md) | [🇩🇪 Deutsch](MODULES-DE.md) | [🇨🇳 中文](MODULES-ZH.md)
+
+**Detailed wiki pages:** [[SOC]] · [[NAC]] · [[Metrics]] · [[Certificates]] · [[Portal]] · [[SBX-OS]] · [[Aurora-Design]] · [[Auto-Load]] · [[First-Boot-Premier-Pas]] · [[Profils]]
 
 ---
 
@@ -71,7 +73,6 @@
 | 🔐 **Login Portal** | Access | Authentication portal with JWT |
 | 👥 **User Management** | Access | Unified identity management |
 | 🪪 **Identity Provider** | Access | SAML/OIDC identity provider |
-| 📦 **Services Portal** | Services | C3Box services portal |
 | 🦊 **Gitea** | Services | Git server (LXC) |
 | ☁️ **Nextcloud** | Services | File sync (LXC) |
 | 🦙 **Ollama** | AI | Local LLM server |
@@ -196,9 +197,9 @@ Model Context Protocol server
 
 #### 🔐 Login Portal
 
-Authentication portal with JWT
+Authentication portal with JWT, and a read-only overview at `/portal/` (see [[Portal]])
 
-**Features:** JWT auth, Sessions, Password recovery, Captive portal
+**Features:** JWT auth, Sessions, Password recovery, Captive portal, Overview (health, online services, sessions, 24 h connections, bans, certificates, most visited sites, recent events)
 
 ![Login Portal](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/portal.png)
 
@@ -329,9 +330,9 @@ Mesh network domain resolution
 
 #### 🛡️ DNS Guard
 
-DNS-based threat protection
+DNS anomaly detection and sinkhole (Aurora admin page)
 
-**Features:** Malware blocking, Phishing protection, Analytics, Whitelist
+**Features:** Suspicious domains ranking, Breakdown by type, Most blocked domains, Affected clients, Domain check, Sinkhole lists (allow, sync, enable/disable, sources, whitelist, IP allowlist)
 
 ![DNS Guard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dns-guard.png)
 
@@ -365,18 +366,18 @@ Central dashboard and control center
 
 #### 🛡️ Security Operations Center
 
-SOC with world clock, threat map, tickets
+Security Operations Center: one place that gathers the views scattered across the box (see [[SOC]])
 
-**Features:** World clock, Threat map, Ticket system, P2P intel, Alerts
+**Features:** Guardian (default), live network (throughput per interface over 24 h, packets dropped by the firewall), firewall (threats, attackers, campaigns, surfaces, visits, history), traffic (DPI), intelligence (Actor Intelligence), watch, meta-metrics, alert center, fleet views
 
 ![Security Operations Center](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/soc.png)
 
 
 #### 📈 System Metrics
 
-Real-time system metrics dashboard
+Real-time system metrics, visit statistics and health (see [[Metrics]])
 
-**Features:** CPU/Memory, Network stats, Disk I/O, Historical data
+**Features:** CPU/Memory, Network stats, Disk I/O, Visits, Aurora-style PDF attendance report, visitor-origin world maps, global health (the WAF state follows sbxwaf)
 
 ![System Metrics](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/metrics.png)
 
@@ -556,25 +557,17 @@ Modern podcast manager
 
 #### 🔬 Deep Packet Inspection
 
-DPI with netifyd/nDPId
+DPI analytics: nDPId/sbxdpi application and protocol classification; also carries the nDPId and Media Flow pages (aggregated, no dedicated daemon)
 
 **Features:** Protocol detection, App identification, Flow analysis, Statistics
 
 ![Deep Packet Inspection](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dpi.png)
 
-#### 🔬 Netifyd DPI
-
-Netifyd deep packet inspection
-
-**Features:** Application detection, Protocol analysis, Flow stats, API
-
-![Netifyd DPI](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netifyd.png)
-
 #### 🔬 nDPId
 
-nDPI daemon for traffic analysis
+nDPI engine view, part of `secubox-dpi` (aggregated: served by the aggregator, no dedicated daemon)
 
-**Features:** Protocol detection, Flow tracking, JSON API, Real-time
+**Features:** Tabs Flows, Protocols, Fingerprints (JA4), Risks, Settings; noisy nDPI risks are filtered out
 
 ![nDPId](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/ndpid.png)
 
@@ -596,7 +589,7 @@ Service and container monitoring
 
 #### 🎬 Media Flow
 
-Media traffic analytics
+Media traffic analytics, part of `secubox-dpi` (aggregated: no dedicated daemon)
 
 **Features:** Stream detection, Bandwidth usage, Protocol analysis, QoE
 
@@ -712,9 +705,9 @@ Network troubleshooting tools
 
 #### 📉 Network Anomaly
 
-Network anomaly detection
+Network anomaly detection, shipped with `secubox-dns-guard`
 
-**Features:** Traffic baselines, Anomaly alerts, ML detection, Visualization
+**Features:** Collector run every minute, 24 h histogram, Ranking by score, Traffic baselines, Acknowledgement
 
 ![Network Anomaly](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/network-anomaly.png)
 
@@ -842,19 +835,11 @@ RSS/Atom feed aggregator
 
 ### Security
 
-#### 🛡️ CrowdSec
-
-Collaborative security engine with behavior analysis
-
-**Features:** Decision management, Alerts, Bouncers, Collections, Community blocklists
-
-![CrowdSec](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/crowdsec.png)
-
 #### 🔥 Web Application Firewall
 
 WAF with 300+ OWASP security rules
 
-**Features:** OWASP rules, Custom rules, CrowdSec integration, Request logging
+**Features:** OWASP rules, Custom rules, Request logging
 
 ![Web Application Firewall](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/waf.png)
 
@@ -892,9 +877,9 @@ Unified authentication management
 
 #### 🛡️ Network Access Control
 
-Client guardian and NAC with quarantine
+Client guardian and NAC with quarantine (see [[NAC]])
 
-**Features:** Device control, MAC filtering, Quarantine, VLAN assignment
+**Features:** Device cards with search, filters and sort, OS and zone breakdown, New devices 24 h, Quarantine and release with confirmation, Automatic isolation of a LAN device from Actor Intelligence, History
 
 ![Network Access Control](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/nac.png)
 
@@ -932,9 +917,9 @@ Cookie and session security management
 
 #### ⚠️ Threat Dashboard
 
-Unified threat visualization
+Unified threat visualization (read-only)
 
-**Features:** Threat feeds, Attack timeline, Severity levels, Correlation
+**Features:** Alerts 24 h, Active IOCs, Open incidents, Sources, Risk score gauge and ranking, Severity timeline, Intelligence feeds, Reports
 
 ![Threat Dashboard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/threats.png)
 
@@ -965,9 +950,9 @@ IoT device security monitoring
 
 #### 📜 Certificate Manager
 
-ACME / TLS certificate manager
+ACME / TLS certificate manager (see [[Certificates]])
 
-**Features:** ACME issuance, Renewal, SAN / wildcard, Inventory
+**Features:** ACME issuance, Renewal, SAN / wildcard, Inventory, Unreadable certificates shown as unknown rather than expired
 
 ![Certificate Manager](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/certs.png)
 
@@ -989,7 +974,7 @@ Passive rogue-BTS sensor (MIND layer)
 
 #### 🕸️ ThreatMesh
 
-Sovereign threat-intel mesh (CrowdSec CAPI replacement)
+Sovereign threat-intel mesh
 
 **Features:** P2P intel sharing, Sovereign feed, Confidence gating, Blocklist sync
 
@@ -1006,14 +991,6 @@ Captive AP + consented MITM privacy analyzer
 ---
 
 ### Services
-
-#### 📦 Services Portal
-
-C3Box services portal
-
-**Features:** Service links, Status overview, Quick access, Categories
-
-![Services Portal](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/c3box.png)
 
 #### 🦊 Gitea
 

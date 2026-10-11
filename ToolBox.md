@@ -107,6 +107,114 @@ spotting anomalous usage at the network scale.
 
 ---
 
+## Operator panel — eight tabs
+
+The operator console lives in the admin interface (`/toolbox/`); every tab is a
+standalone page in the common *Aurora reference* style (tiles, charts, tables),
+refreshed automatically and never while you are typing or confirming an action.
+All admin writes are **refused on the public `kbin` vhost** and from a
+`wg-toolbox` tunnel peer: they only work from the authenticated admin interface.
+Every action below asks for a confirmation **inside the page** and shows its
+result next to the button.
+
+![Vue d'ensemble](images/aurora/toolbox-apercu-bureau.webp)
+
+*Demonstration screenshots: fictitious data, flagged by an orange banner on the page.*
+
+| Tab | What it shows | Actions |
+|-----|---------------|---------|
+| **Vue d'ensemble** | Network throughput (24 h), clients per level R0–R3, events per source, blocked ads/trackers, network drops, service status, latest detections, latest clients | none (read-only) |
+| **Clients** | Every device (identified by a hash of its MAC, never the address), level, state, details | change level, reset statistics, forget clients |
+| **Filtres MITM** | Which hosts escape decryption: TLS passthrough (pinned apps), legacy bypass patterns, auto-learned proposals | toggle/delete a filter, splice whitelist, promote/ignore a proposal |
+| **Cartographie sociale** | Who talks to whom: trackers, CDN/edge networks, anti-bot, operator-grade surfaces, most exposed devices (24 h) | quarantine a device |
+| **Pubs** | Ad blocking and ad networks: blocked per hour, active lists, ranking of ad hosts, visitors | Ad-Guard switch |
+| **Réseau** | Frames the SOC page *Réseau en direct* — one single source for live network data | see [[Admin-Panels-Gallery]] |
+| **Tor** | Tor circuit, exit country, VPN clients, bridges, hidden services | see below |
+| **Sentinelle** | Fleet verdict, detections by threat type, timeline, learned C2 hosts | ignore a C2 host |
+| **Config** | Default level, options, certificate fingerprints (never private keys), policies, linked services, exports | none (read-only) |
+
+### Clients — level, reset, forget
+
+| Action | Effect | API |
+|--------|--------|-----|
+| **Level R0–R3** (per client) | Forces the client's level in the store | `POST /admin/clients/{h}/level` |
+| **RAZ des statistiques** (one client, or all) | Wipes events, consents, reports, social graph and score. **The client row is kept**, so the client stays in the list, level included | `POST /admin/clients/{h}/reset`, `POST /admin/clients/reset-all` |
+| **Oublier** (one client) | Removes the row **and** its events, consents, reports and social graph. The client reappears with its activity if it reconnects | `POST /admin/clients/{h}/forget` |
+| **Oublier les inactifs (30 j)** | Same, for clients not seen for 30 days | `POST /admin/clients/forget` `{"inactive_days": 30}` |
+| **Oublier tous les clients** | Empties the list; **the chosen R level is lost** | `POST /admin/clients/forget` `{"inactive_days": 0}` |
+
+> **RAZ is not "forget".** After a reset the list is unchanged and only the
+> statistics are empty ("N clients reset and kept"). Use *forget* to shrink the
+> list. Network access never depends on this table. Any other value for
+> `inactive_days` is refused (422) and nothing is deleted.
+
+### Filtres MITM and splice whitelist
+
+![Filtres MITM](images/aurora/toolbox-filtres-bureau.webp)
+
+- **Filters** — enable/disable or delete a rule. A rule shipped with the package
+  is *disabled* rather than deleted (it cannot be removed).
+- **Splice whitelist** — hosts passed through without TLS interception (e.g. an
+  app that pins its certificate). *Add* a host to exempt it; *Re-soumettre*
+  puts it back under MITM analysis. Effect is immediate.
+- **Auto-learned proposals** — hosts the engine suggests for the whitelist:
+  *promote* adds them, *ignore* dismisses them.
+
+Known limits stated on the page: no per-filter counter.
+
+### Cartographie sociale
+
+![Cartographie sociale](images/aurora/toolbox-social-bureau.webp)
+
+The relation graph shows trackers and networks by volume; the API does not say
+which device talks to which tracker (the edge table is not exposed). The only
+action is **Quarantine** on an exposed device: all its traffic is cut for 6 h
+(`POST /admin/quarantine/{ip}`), after a confirmation.
+
+### Pubs and Ad-Guard
+
+![Pubs](images/aurora/toolbox-pubs-bureau.webp)
+
+Most ads are killed at DNS, before the MITM engine, so the "204" counter only
+measures what gets past DNS. The single write action is the **Ad-Guard switch**
+(DNS sinkhole plus cosmetic filtering at R3), independent of the R levels:
+turning it off removes ad blocking for all clients. See [[DNS-Filtrage]].
+
+### Tor
+
+![Tor](images/aurora/toolbox-tor-bureau.webp)
+
+Sends client traffic out through Tor **without losing inspection** (ad blocking,
+banner, safe browsing). It is fail-closed: no clear-text fallback.
+
+| Action | What it does |
+|--------|--------------|
+| **Activer / Désactiver** (preset `anonymous`, `stealth` with bridges, `minimal` SOCKS) | Flips the Tor mode flag; the tunnel is armed a few seconds later by the reconciler |
+| **Nouvelle identité** | Requests a new circuit (new exit IP) |
+| **Vérifier l'IP de sortie** | Leak probe through the SOCKS port |
+| **Pays de sortie** | Replaces the whole list of exit countries (ISO codes); *clear* means any country |
+| **Clients Tor-VPN** | Selective routing of ports 80/443 for chosen clients (add/remove) |
+| **Ponts obfs4** | Anti-censorship bridges (add/remove a bridge line) |
+| **Émancipation** | Publishes the admin interface as a `.onion` hidden service; lists hidden services and the `.onion` DNS state |
+
+Tor actions are audited server-side. The validity of the CA and the current exit
+country are not provided by the API and are not shown.
+
+### Sentinelle
+
+![Sentinelle](images/aurora/toolbox-sentinelle-bureau.webp)
+
+Spyware, command-and-control (C2) channels and malware seen in the devices'
+traffic: fleet verdict (clean / suspicious / compromised), threat-type breakdown,
+timeline and recent detections. The one action is **Ignorer** on a learned C2
+host (adds it to the allow list, after confirmation).
+
+### Config
+
+Read-only: options in force, certificate fingerprints, quarantine and R-level
+policies, linked modules, and export links. The raw configuration is served by
+the admin API (session required).
+
 ## Endpoints (public, anonymous)
 
 | Method | Path | Description |
@@ -142,3 +250,6 @@ heavy PDF (or a retry storm) can never wedge the portal.
 - [[Anti-Track]] — the tracker blocking / poisoning / anonymisation engine
 - [[Browser-Extension]] — desktop social-graph cartography
 - [[Architecture]] — where the ToolBox sits in the six-module stack
+- [[DNS-Filtrage]] — Ad-Guard, the DNS sinkhole behind the *Pubs* tab
+- [[NAC]] — network access control and zones
+- [[Admin-Panels-Gallery]] — the common Aurora panel style and the SOC views

@@ -7,163 +7,147 @@
 
 # Installation Guide
 
-[Francais](Installation-FR) | [中文](Installation-ZH)
+[Francais](Installation-FR) | [Deutsch](Installation-DE) | [中文](Installation-ZH)
 
-## Quick Install (APT)
+🔴 **BOOT** — deployment and provisioning
+
+**What it is for.** Pick the right way to put SecuBox on a machine: a live USB stick to try it, a headless installer to dedicate a PC, a ready-made image for a board, a virtual machine, or the APT repository on an existing Debian. SecuBox runs on **Debian 13 (Trixie)** since alpha 9 (see [[Trixie]]).
+
+> **Pre-release.** The current line is `v3.0.0-alpha.12` (October 2026). Run it on a test box, not on the link your household depends on.
+
+## Which path?
+
+| I want to... | Take | Page |
+|---|---|---|
+| Try SecuBox on a PC without touching its disk | Live image `secubox-live-amd64-trixie.img.gz` on a USB stick | [[Live-USB]] |
+| Dedicate an x86-64 PC, no screen, no keyboard | Installer `secubox-installer-amd64-trixie` (writes to the **first disk**) | below |
+| Run it in a VM (lab, demo) | `create-vbox-vm.sh`, or a VM image | [[Live-USB-VirtualBox]], [[Live-USB-QEMU]] |
+| Use a board (Raspberry Pi, MOCHAbin, ESPRESSObin) | Board image | [[ARM-Installation]] |
+| Add SecuBox to an existing Debian 13 | APT repository | below |
+| Ship boxes that set themselves up | Prepared image + Auto-Load | [[Auto-Load]] |
+
+## Release assets (alpha.12)
+
+Image names follow `secubox-<profile>-<board>-<suite>`. Always check the release page for what a given release ships.
+
+| Target | Asset |
+|---|---|
+| x86-64 live USB (UEFI and BIOS) | `secubox-live-amd64-trixie.img.gz` |
+| x86-64 headless installer | `secubox-installer-amd64-trixie.iso.gz` and `.img.gz` |
+| VM x64 (VirtualBox, QEMU) | `secubox-full-vm-x64-trixie.img.gz` and `secubox-isp-vm-x64-trixie.img.gz` (split in `.part00`, `.part01`) |
+| Raspberry Pi 4 / 400 | `secubox-full-rpi-arm64-trixie.img.gz`, `secubox-isp-rpi-arm64-trixie.img.gz` |
+| MOCHAbin | `secubox-lite-mochabin-trixie.img.gz`, `secubox-isp-mochabin-trixie.img.gz` (split) |
+| ESPRESSObin v7 | `secubox-lite-espressobin-v7-trixie.img.xz` (microSD) |
+| Helper scripts | `create-vbox-vm.sh`, `create-qemu-arm64-vm.sh` |
+| Checksums | `SHA256SUMS` |
+
+Large images are cut into parts of at most 1900 MB. Join them, then decompress:
 
 ```bash
-# Add SecuBox repository
-curl -fsSL https://apt.secubox.in/install.sh | sudo bash
-
-# Install full suite
-sudo apt install secubox-full
-
-# Or minimal installation
-sudo apt install secubox-lite
+cat secubox-full-vm-x64-trixie.img.gz.part* > secubox-full-vm-x64-trixie.img.gz
+gunzip secubox-full-vm-x64-trixie.img.gz
 ```
 
-## Manual APT Setup
+### Verify before flashing
 
 ```bash
-# Import GPG key
-curl -fsSL https://apt.secubox.in/gpg.key | gpg --dearmor -o /etc/apt/keyrings/secubox.gpg
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
-# Add repository
-echo "deb [signed-by=/etc/apt/keyrings/secubox.gpg] https://apt.secubox.in bookworm main" \
+## Flash an image with `dd`
+
+Works for any `.img.gz` (live, board images). Replace `/dev/sdX` by your USB stick or SD card, **after** checking with `lsblk`: everything on that device is erased.
+
+```bash
+lsblk
+zcat secubox-live-amd64-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+sync
+```
+
+On Windows, extract the `.img` and write it with a tool such as Rufus or balenaEtcher. An `.img.xz` is read with `xzcat` instead of `zcat`. Details for the live stick: [[Live-USB]].
+
+## Headless installer (x86-64)
+
+`secubox-installer-amd64-trixie` boots, then installs SecuBox on the **first suitable disk** with no screen and no keyboard. Write the `.img.gz` to a USB stick with `dd` (above), or use the `.iso.gz` image file.
+
+> **It erases that disk.** The installer picks the first internal, non-removable disk in this order: `/dev/nvme0n1`, `/dev/sda`, `/dev/vda`, `/dev/xvda`, skipping the disk it booted from. With no terminal attached it waits 5 seconds and goes on without asking. Disconnect any disk you want to keep before booting it.
+
+1. Boot the stick in UEFI or BIOS mode.
+2. In the GRUB menu choose **SecuBox Install (Headless Auto-Install)**. The other entries are the live system (default, 10 s timeout), no persistence, to RAM, safe mode and debug shells.
+3. The machine partitions the disk (EFI, root, data), copies the system and reboots. Remove the stick when it restarts.
+4. Reach the web UI (see "First boot").
+
+An interactive run (with a confirmation prompt) is also possible from the live system: `sudo secubox-installer`. The live image has a disk installer too (boot entry "Install SecuBox to Disk", which lists the disks and lets you choose).
+
+## Virtual machine
+
+The fastest path, from a clone of the repository:
+
+```bash
+git clone https://github.com/CyberMind-FR/secubox-deb.git
+cd secubox-deb
+./image/create-vbox-vm.sh --download        # latest release, creates and boots the VM
+```
+
+Useful options: `--download <tag>` (for example `v3.0.0-alpha.12`), `--name`, `--memory` (default 4096 MB), `--cpus` (default 4), `--bridge <host interface>` (bridged instead of NAT), `--headless`, `--no-start`, `--force`. In NAT mode the host forwards `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) and `8080 -> 80` (HTTP).
+
+VirtualBox only runs amd64 images; ARM64 images go through QEMU (`create-qemu-arm64-vm.sh`, see [[QEMU-ARM64]]). Step-by-step pages: [[Live-USB-VirtualBox]], [[Live-USB-QEMU]], [[VirtualBox-Setup]].
+
+## APT repository (existing Debian 13)
+
+```bash
+curl -fsSL https://apt.secubox.in/install.sh | sudo bash
+sudo apt install secubox-lite      # or secubox-isp, secubox-full
+```
+
+Manual setup: put the repository key in a keyring and declare the `trixie` suite (arm64 and amd64 are published):
+
+```bash
+curl -fsSL https://apt.secubox.in/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/secubox-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/secubox-archive-keyring.gpg] https://apt.secubox.in trixie main" \
   | sudo tee /etc/apt/sources.list.d/secubox.list
-
-# Update and install
 sudo apt update
 sudo apt install secubox-full
 ```
 
-## System Image Installation
+The `bookworm` suite no longer evolves.
 
-### Download Images
+## Profiles
 
-| Board | Image |
-|-------|-------|
-| MOCHAbin | `secubox-mochabin-bookworm.img.gz` |
-| ESPRESSObin v7 | `secubox-espressobin-v7-bookworm.img.gz` |
-| ESPRESSObin Ultra | `secubox-espressobin-ultra-bookworm.img.gz` |
-| VM x64 | `secubox-vm-x64-bookworm.img.gz` |
+| Metapackage | For | Typical machine |
+|---|---|---|
+| `secubox-lite` | protection only: firewall, WAF, DPI, ad blocking, filtering, threat detection, WireGuard | ESPRESSObin, 2 GB |
+| `secubox-isp` | lite + routing, QoS, certificates, Tor, mesh, supervision, simple hosting | Raspberry Pi 400, MOCHAbin, x86 PC, 4 GB and up |
+| `secubox-full` | isp + every module of the reference box | MOCHAbin, x86 PC, 8 GB and up |
 
-### Flash to SD Card / eMMC
+Full composition: [[Profils]]. On an ESPRESSObin, `secubox-install-emmc` copies the running system from the microSD to the eMMC and refuses clearly if it does not fit.
 
-```bash
-# Download
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-mochabin-bookworm.img.gz
+## First boot
 
-# Flash to SD card
-gunzip -c secubox-mochabin-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
-sync
-```
+1. Open `https://<box address>/` (for a VirtualBox NAT VM: `https://localhost:9443`). The certificate is self-signed: check that the name or address is the one of the machine you just installed before accepting it.
+2. Log in as `admin`. The bootstrap password is `secubox`, unless a `/boot/admin_password` file was supplied before the first boot; the account is marked to force a change at first login. Choose a long, unique passphrase.
+3. A new box starts the **first-boot wizard** (name, clock, administrator, network, profile, mesh, updates): [[First-Boot-Premier-Pas]].
+4. Set the time zone and host name, replace the bootstrap certificate before any network exposure, and take a first snapshot.
 
-### VirtualBox Setup
-
-```bash
-# Decompress
-gunzip secubox-vm-x64-bookworm.img.gz
-
-# Convert to VDI
-VBoxManage convertfromraw secubox-vm-x64-bookworm.img secubox.vdi --format VDI
-
-# Create VM
-VBoxManage createvm --name SecuBox --ostype Debian_64 --register
-VBoxManage modifyvm SecuBox --memory 2048 --cpus 2 --nic1 nat --firmware efi
-VBoxManage storagectl SecuBox --name SATA --add sata
-VBoxManage storageattach SecuBox --storagectl SATA --port 0 --device 0 --type hdd --medium secubox.vdi
-
-# Start
-VBoxManage startvm SecuBox
-```
-
-### QEMU Setup
-
-```bash
-gunzip secubox-vm-x64-bookworm.img.gz
-qemu-system-x86_64 \
-  -drive file=secubox-vm-x64-bookworm.img,format=raw \
-  -enable-kvm \
-  -m 2048 \
-  -smp 2 \
-  -bios /usr/share/ovmf/OVMF.fd
-```
-
-## Package Selection
-
-### Metapackages
-
-| Package | Description |
-|---------|-------------|
-| `secubox-full` | All modules (recommended for MOCHAbin/VM) |
-| `secubox-lite` | Core modules (for ESPRESSObin) |
-
-### Individual Packages
-
-**Core:**
-- `secubox-core` - Shared libraries, auth framework
-- `secubox-hub` - Central dashboard
-- `secubox-portal` - Web authentication
-
-**Security:**
-- `secubox-waf` - Web Application Firewall
-- `secubox-auth` - OAuth2, captive portal
-- `secubox-nac` - Network Access Control
-
-**Networking:**
-- `secubox-wireguard` - VPN dashboard
-- `secubox-haproxy` - Load balancer
-- `secubox-dpi` - Deep Packet Inspection
-- `secubox-qos` - Bandwidth management
-- `secubox-netmodes` - Network modes
-
-**Applications:**
-- `secubox-mail` - Email server
-- `secubox-dns` - DNS server
-
-## Post-Installation
-
-### First Boot
-
-1. Access Web UI: `https://<IP>:8443`
-2. Login: admin / admin
-3. Change password immediately
-4. Configure network settings
-5. Enable required modules
-
-### Security Hardening
-
-```bash
-# Change default passwords
-passwd root
-passwd secubox
-
-# Update system
-apt update && apt upgrade
-
-# Enable firewall
-systemctl enable --now nftables
-```
+If you lose access on the console: `sudo secubox-passwd` resets the portal account.
 
 ## Requirements
 
-### Hardware
-
 | Spec | Minimum | Recommended |
-|------|---------|-------------|
-| RAM | 1 GB | 2+ GB |
-| Storage | 4 GB | 16+ GB |
-| CPU | ARM64/x86_64 | 2+ cores |
+|---|---|---|
+| RAM | 2 GB (`lite`) | 4 GB (`isp`), 8 GB (`full`) |
+| Storage | 32 GB for a PC or VM | 80 GB SSD/NVMe |
+| CPU | ARM64 or x86-64, 2 cores | 4 cores |
+| Firmware (PC) | UEFI or BIOS | UEFI |
+| Base | Debian 13 (Trixie), systemd, Python 3.13 | |
 
-### Software
+## See also
 
-- Debian 12 (bookworm)
-- systemd
-- Python 3.11+
-
-## See Also
-
-- [[Live-USB]] - Try without installing
-- [[Configuration]] - System setup
-- [[Modules]] - Module details
+- [[Live-USB]] - try without installing
+- [[Trixie]] - the Debian 13 base and the 12 to 13 upgrade
+- [[Auto-Load]] - boxes that set themselves up
+- [[First-Boot-Premier-Pas]] - the first-boot wizard
+- [[Netboot-Install]] - install over the network
+- [[ARM-Installation]] - boards and U-Boot
+- [[Configuration]] - system setup
+- [[Troubleshooting]]

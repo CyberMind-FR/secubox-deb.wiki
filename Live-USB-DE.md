@@ -7,6 +7,9 @@
 
 # Live USB Anleitung
 
+
+> **Hinweis.** Diese Seite ist noch nicht an die aktuelle Version (Debian 13 Trixie, `v3.0.0-alpha.12`) angepasst. Maßgeblich sind die englische Seite [Live-USB](Live-USB) und die französische [Live-USB-FR](Live-USB-FR).
+
 [English](Live-USB) | [Français](Live-USB-FR) | [中文](Live-USB-ZH)
 
 Booten Sie SecuBox direkt von einem USB-Laufwerk mit allen vorinstallierten Paketen.

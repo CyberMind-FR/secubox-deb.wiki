@@ -7,6 +7,9 @@
 
 # 安装指南
 
+
+> **注意。** 本页尚未更新到当前版本（Debian 13 Trixie，`v3.0.0-alpha.12`）。请以英文页 [Installation](Installation) 和法文页 [Installation-FR](Installation-FR) 为准。
+
 [English](Installation) | [Francais](Installation-FR)
 
 ## 快速安装（APT）

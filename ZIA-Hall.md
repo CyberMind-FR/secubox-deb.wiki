@@ -192,4 +192,4 @@ contrôle d'accès fin (rôles/ACL), audit et logs locaux.
 
 ---
 
-Voir aussi : [[Cartes-du-Hall]] · [[MODULES-FR]] · [[Architecture]]
+Voir aussi : [[Cartes-du-Hall]] · [[SBX-OS-FR]] · [[MODULES-FR]] · [[Architecture]]

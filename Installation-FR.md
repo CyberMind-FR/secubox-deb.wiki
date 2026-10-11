@@ -7,163 +7,147 @@
 
 # Guide d'Installation
 
-[English](Installation) | [中文](Installation-ZH)
+[English](Installation) | [Deutsch](Installation-DE) | [中文](Installation-ZH)
 
-## Installation Rapide (APT)
+🔴 **BOOT** — déploiement et provisionnement
+
+**À quoi ça sert.** Choisir la bonne façon de mettre SecuBox sur une machine : une clé USB live pour l'essayer, un installateur sans écran pour dédier un PC, une image prête pour une carte, une machine virtuelle, ou le dépôt APT sur un Debian existant. SecuBox tourne sur **Debian 13 (Trixie)** depuis l'alpha 9 (voir [[Trixie]]).
+
+> **Préversion.** La ligne actuelle est `v3.0.0-alpha.12` (octobre 2026). À essayer sur une box de test, pas sur la connexion dont dépend la maison.
+
+## Quel chemin ?
+
+| Je veux... | Je prends | Page |
+|---|---|---|
+| Essayer SecuBox sur un PC sans toucher à son disque | Image live `secubox-live-amd64-trixie.img.gz` sur une clé USB | [[Live-USB-FR]] |
+| Dédier un PC x86-64, sans écran ni clavier | Installateur `secubox-installer-amd64-trixie` (écrit sur le **premier disque**) | ci-dessous |
+| Le faire tourner en VM (labo, démo) | `create-vbox-vm.sh`, ou une image VM | [[Live-USB-VirtualBox]], [[Live-USB-QEMU]] |
+| Utiliser une carte (Raspberry Pi, MOCHAbin, ESPRESSObin) | Image de carte | [[ARM-Installation-FR]] |
+| Ajouter SecuBox à un Debian 13 existant | Dépôt APT | ci-dessous |
+| Livrer des boxes qui se mettent en service seules | Image préparée + Auto-Load | [[Auto-Load-FR]] |
+
+## Fichiers de la release (alpha.12)
+
+Les noms d'image suivent `secubox-<profil>-<carte>-<suite>`. Vérifiez toujours la page de la release pour ce qu'elle livre.
+
+| Cible | Fichier |
+|---|---|
+| Clé live x86-64 (UEFI et BIOS) | `secubox-live-amd64-trixie.img.gz` |
+| Installateur x86-64 sans écran | `secubox-installer-amd64-trixie.iso.gz` et `.img.gz` |
+| VM x64 (VirtualBox, QEMU) | `secubox-full-vm-x64-trixie.img.gz` et `secubox-isp-vm-x64-trixie.img.gz` (coupés en `.part00`, `.part01`) |
+| Raspberry Pi 4 / 400 | `secubox-full-rpi-arm64-trixie.img.gz`, `secubox-isp-rpi-arm64-trixie.img.gz` |
+| MOCHAbin | `secubox-lite-mochabin-trixie.img.gz`, `secubox-isp-mochabin-trixie.img.gz` (coupés) |
+| ESPRESSObin v7 | `secubox-lite-espressobin-v7-trixie.img.xz` (microSD) |
+| Scripts d'aide | `create-vbox-vm.sh`, `create-qemu-arm64-vm.sh` |
+| Sommes de contrôle | `SHA256SUMS` |
+
+Les grosses images sont coupées en morceaux de 1900 Mo au plus. Les réunir, puis décompresser :
 
 ```bash
-# Ajouter le depot SecuBox
-curl -fsSL https://apt.secubox.in/install.sh | sudo bash
-
-# Installer la suite complete
-sudo apt install secubox-full
-
-# Ou installation minimale
-sudo apt install secubox-lite
+cat secubox-full-vm-x64-trixie.img.gz.part* > secubox-full-vm-x64-trixie.img.gz
+gunzip secubox-full-vm-x64-trixie.img.gz
 ```
 
-## Configuration Manuelle APT
+### Vérifier avant de flasher
 
 ```bash
-# Importer la cle GPG
-curl -fsSL https://apt.secubox.in/gpg.key | gpg --dearmor -o /etc/apt/keyrings/secubox.gpg
+sha256sum -c SHA256SUMS --ignore-missing
+```
 
-# Ajouter le depot
-echo "deb [signed-by=/etc/apt/keyrings/secubox.gpg] https://apt.secubox.in bookworm main" \
+## Flasher une image avec `dd`
+
+Vaut pour toute image `.img.gz` (live, cartes). Remplacez `/dev/sdX` par votre clé USB ou carte SD, **après** vérification avec `lsblk` : tout ce qui se trouve sur ce périphérique est effacé.
+
+```bash
+lsblk
+zcat secubox-live-amd64-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+sync
+```
+
+Sous Windows, extraire l'`.img` et l'écrire avec un outil comme Rufus ou balenaEtcher. Une image `.img.xz` se lit avec `xzcat` au lieu de `zcat`. Détails pour la clé live : [[Live-USB-FR]].
+
+## Installateur sans écran (x86-64)
+
+`secubox-installer-amd64-trixie` démarre, puis installe SecuBox sur le **premier disque adapté**, sans écran ni clavier. Écrivez l'`.img.gz` sur une clé USB avec `dd` (ci-dessus), ou utilisez le fichier d'image `.iso.gz`.
+
+> **Il efface ce disque.** L'installateur choisit le premier disque interne non amovible dans cet ordre : `/dev/nvme0n1`, `/dev/sda`, `/dev/vda`, `/dev/xvda`, en écartant le disque sur lequel il a démarré. Sans terminal attaché, il attend 5 secondes puis continue sans rien demander. Débranchez tout disque à conserver avant de le démarrer.
+
+1. Démarrer la clé en mode UEFI ou BIOS.
+2. Dans le menu GRUB, choisir **SecuBox Install (Headless Auto-Install)**. Les autres entrées sont le système live (par défaut, délai de 10 s), sans persistance, en RAM, mode sans échec et shells de débogage.
+3. La machine partitionne le disque (EFI, racine, données), copie le système et redémarre. Retirez la clé au redémarrage.
+4. Joindre l'interface web (voir « Premier démarrage »).
+
+Un passage interactif (avec confirmation) est aussi possible depuis le système live : `sudo secubox-installer`. L'image live a aussi un installateur de disque (entrée « Install SecuBox to Disk », qui liste les disques et laisse choisir).
+
+## Machine virtuelle
+
+Le plus rapide, depuis un clone du dépôt :
+
+```bash
+git clone https://github.com/CyberMind-FR/secubox-deb.git
+cd secubox-deb
+./image/create-vbox-vm.sh --download        # dernière release, crée et démarre la VM
+```
+
+Options utiles : `--download <tag>` (par exemple `v3.0.0-alpha.12`), `--name`, `--memory` (4096 Mo par défaut), `--cpus` (4 par défaut), `--bridge <interface de l'hôte>` (pont au lieu du NAT), `--headless`, `--no-start`, `--force`. En NAT, l'hôte redirige `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) et `8080 -> 80` (HTTP).
+
+VirtualBox ne lance que des images amd64 ; les images ARM64 passent par QEMU (`create-qemu-arm64-vm.sh`, voir [[QEMU-ARM64]]). Pages pas à pas : [[Live-USB-VirtualBox]], [[Live-USB-QEMU]], [[VirtualBox-Setup]].
+
+## Dépôt APT (Debian 13 existant)
+
+```bash
+curl -fsSL https://apt.secubox.in/install.sh | sudo bash
+sudo apt install secubox-lite      # ou secubox-isp, secubox-full
+```
+
+Installation manuelle : poser la clé du dépôt dans un trousseau et déclarer la suite `trixie` (arm64 et amd64 sont publiés) :
+
+```bash
+curl -fsSL https://apt.secubox.in/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/secubox-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/secubox-archive-keyring.gpg] https://apt.secubox.in trixie main" \
   | sudo tee /etc/apt/sources.list.d/secubox.list
-
-# Mettre a jour et installer
 sudo apt update
 sudo apt install secubox-full
 ```
 
-## Installation Image Systeme
+La suite `bookworm` n'évolue plus.
 
-### Telecharger les Images
+## Profils
 
-| Carte | Image |
-|-------|-------|
-| MOCHAbin | `secubox-mochabin-bookworm.img.gz` |
-| ESPRESSObin v7 | `secubox-espressobin-v7-bookworm.img.gz` |
-| ESPRESSObin Ultra | `secubox-espressobin-ultra-bookworm.img.gz` |
-| VM x64 | `secubox-vm-x64-bookworm.img.gz` |
+| Méta-paquet | Pour | Machine type |
+|---|---|---|
+| `secubox-lite` | protection seule : pare-feu, WAF, DPI, blocage des publicités, filtrage, détection des menaces, WireGuard | ESPRESSObin, 2 Go |
+| `secubox-isp` | lite + routage, QoS, certificats, Tor, maillage, supervision, hébergement simple | Raspberry Pi 400, MOCHAbin, PC x86, 4 Go et plus |
+| `secubox-full` | isp + tous les modules de la box de référence | MOCHAbin, PC x86, 8 Go et plus |
 
-### Flasher sur Carte SD / eMMC
+Composition complète : [[Profils]]. Sur une ESPRESSObin, `secubox-install-emmc` copie le système en marche de la microSD vers l'eMMC et refuse clairement si cela ne tient pas.
 
-```bash
-# Telecharger
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-mochabin-bookworm.img.gz
+## Premier démarrage
 
-# Flasher sur carte SD
-gunzip -c secubox-mochabin-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
-sync
-```
+1. Ouvrir `https://<adresse de la box>/` (pour une VM VirtualBox en NAT : `https://localhost:9443`). Le certificat est auto-signé : vérifiez que le nom ou l'adresse est bien celui de la machine que vous venez d'installer avant de l'accepter.
+2. Se connecter en `admin`. Le mot de passe d'amorçage est `secubox`, sauf si un fichier `/boot/admin_password` a été fourni avant le premier démarrage ; le compte est marqué pour imposer un changement à la première connexion. Choisissez une phrase de passe longue et unique.
+3. Une box neuve lance l'**assistant du premier démarrage** (nom, horloge, administrateur, réseau, profil, maillage, mises à jour) : [[First-Boot-Premier-Pas-FR]].
+4. Régler le fuseau et le nom de la machine, remplacer le certificat d'amorçage avant toute exposition au réseau, et prendre un premier instantané.
 
-### Configuration VirtualBox
+Accès perdu sur la console : `sudo secubox-passwd` réinitialise le compte du portail.
 
-```bash
-# Decompresser
-gunzip secubox-vm-x64-bookworm.img.gz
+## Configuration requise
 
-# Convertir en VDI
-VBoxManage convertfromraw secubox-vm-x64-bookworm.img secubox.vdi --format VDI
+| Spec | Minimum | Recommandé |
+|---|---|---|
+| RAM | 2 Go (`lite`) | 4 Go (`isp`), 8 Go (`full`) |
+| Stockage | 32 Go pour un PC ou une VM | 80 Go SSD/NVMe |
+| CPU | ARM64 ou x86-64, 2 cœurs | 4 cœurs |
+| Firmware (PC) | UEFI ou BIOS | UEFI |
+| Base | Debian 13 (Trixie), systemd, Python 3.13 | |
 
-# Creer la VM
-VBoxManage createvm --name SecuBox --ostype Debian_64 --register
-VBoxManage modifyvm SecuBox --memory 2048 --cpus 2 --nic1 nat --firmware efi
-VBoxManage storagectl SecuBox --name SATA --add sata
-VBoxManage storageattach SecuBox --storagectl SATA --port 0 --device 0 --type hdd --medium secubox.vdi
+## Voir aussi
 
-# Demarrer
-VBoxManage startvm SecuBox
-```
-
-### Configuration QEMU
-
-```bash
-gunzip secubox-vm-x64-bookworm.img.gz
-qemu-system-x86_64 \
-  -drive file=secubox-vm-x64-bookworm.img,format=raw \
-  -enable-kvm \
-  -m 2048 \
-  -smp 2 \
-  -bios /usr/share/ovmf/OVMF.fd
-```
-
-## Selection des Paquets
-
-### Metapaquets
-
-| Paquet | Description |
-|--------|-------------|
-| `secubox-full` | Tous les modules (recommande pour MOCHAbin/VM) |
-| `secubox-lite` | Modules essentiels (pour ESPRESSObin) |
-
-### Paquets Individuels
-
-**Coeur :**
-- `secubox-core` - Bibliotheques partagees, framework auth
-- `secubox-hub` - Tableau de bord central
-- `secubox-portal` - Authentification web
-
-**Securite :**
-- `secubox-waf` - Pare-feu applicatif web
-- `secubox-auth` - OAuth2, portail captif
-- `secubox-nac` - Controle d'acces reseau
-
-**Reseau :**
-- `secubox-wireguard` - Tableau de bord VPN
-- `secubox-haproxy` - Repartiteur de charge
-- `secubox-dpi` - Inspection approfondie des paquets
-- `secubox-qos` - Gestion de bande passante
-- `secubox-netmodes` - Modes reseau
-
-**Applications :**
-- `secubox-mail` - Serveur email
-- `secubox-dns` - Serveur DNS
-
-## Post-Installation
-
-### Premier Demarrage
-
-1. Acceder a l'interface Web : `https://<IP>:8443`
-2. Connexion : admin / admin
-3. Changer le mot de passe immediatement
-4. Configurer les parametres reseau
-5. Activer les modules requis
-
-### Renforcement Securite
-
-```bash
-# Changer les mots de passe par defaut
-passwd root
-passwd secubox
-
-# Mettre a jour le systeme
-apt update && apt upgrade
-
-# Activer le pare-feu
-systemctl enable --now nftables
-```
-
-## Configuration Requise
-
-### Materiel
-
-| Spec | Minimum | Recommande |
-|------|---------|------------|
-| RAM | 1 Go | 2+ Go |
-| Stockage | 4 Go | 16+ Go |
-| CPU | ARM64/x86_64 | 2+ coeurs |
-
-### Logiciel
-
-- Debian 12 (bookworm)
-- systemd
-- Python 3.11+
-
-## Voir Aussi
-
-- [[Live-USB-FR]] - Essayer sans installer
-- [[Configuration-FR]] - Configuration systeme
-- [[Modules-FR]] - Details des modules
+- [[Live-USB-FR]] - essayer sans installer
+- [[Trixie]] - la base Debian 13 et la mise à jour 12 vers 13
+- [[Auto-Load-FR]] - des boxes qui se mettent en service seules
+- [[First-Boot-Premier-Pas-FR]] - l'assistant du premier démarrage
+- [[Netboot-Install]] - installer par le réseau
+- [[ARM-Installation-FR]] - cartes et U-Boot
+- [[Configuration-FR]] - réglages du système
+- [[Troubleshooting-FR]]

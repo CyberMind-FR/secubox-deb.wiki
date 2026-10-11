@@ -5,9 +5,11 @@
   See LICENCE-CMSD-1.0.md for terms.
 -->
 
-# Netboot Install — MOCHAbin from gk2
+# Netboot Install — MOCHAbin from a netboot host
 
-Network-boot a second MOCHAbin (c3box) from gk2's netboot rig and perform a
+> **Status of this page.** The procedure below was validated on 2026-06-27 with a Debian 12 image (`secubox-mochabin-bookworm`). SecuBox is now built on **Debian 13 (Trixie)** ([[Trixie]]); release images are named `secubox-<profile>-mochabin-trixie.img.gz` (large ones are split in parts to join with `cat`, see [[Installation]]). The steps (TFTP kernel and initrd, signed image, verification, `dd` to eMMC, `boot.scr`) are unchanged; replace the image name. Network boot **without** this manual work (a prepared image that provisions itself) is [[Auto-Load]]; its network-boot variant (phase B) is not delivered because the factory U-Boot of the MOCHAbin has no `wget`.
+
+Network-boot a second MOCHAbin from the netboot host's rig and perform a
 fully automated, cryptographically verified SecuBox Debian install to eMMC.
 
 Validated 2026-06-27 (factory U-Boot 2020.10, custom kernel 6.12.85 #5secubox,
@@ -19,18 +21,18 @@ image `secubox-mochabin-bookworm` CI run 27426515472).
 
 | Item | Detail |
 |------|--------|
-| Cable | Straight copper RJ45 from gk2 **lan1** to c3box **mvpp2-2** (the single copper port, not the 4-port switch) |
-| Signing key | `secubox-netboot.key` on gk2 (matches `netboot-image.pub` embedded in the installer FIT) |
+| Cable | Straight copper RJ45 from netboot host **lan1** to the target board **mvpp2-2** (the single copper port, not the 4-port switch) |
+| Signing key | `secubox-netboot.key` on the netboot host (matches `netboot-image.pub` embedded in the installer FIT) |
 | Image | `secubox-mochabin-bookworm` artifact from CI (latest successful build-packages + build-image run) |
-| gk2 services | dnsmasq DHCP on `192.168.77.0/24`, TFTP root `/srv/tftp`, nginx `:8099` serving signed image |
-| Serial console | USB-UART to c3box debug header (115200 8N1) to catch factory U-Boot |
+| Netboot host services | dnsmasq DHCP on `198.51.100.0/24`, TFTP root `/srv/tftp`, nginx `:8099` serving signed image |
+| Serial console | USB-UART to the target board debug header (115200 8N1) to catch factory U-Boot |
 
 > **Port note**: Only `mvpp2-2` (the single copper RJ45) is reachable by the factory U-Boot.
 > The 4 switch ports require the MV88E6XXX DSA driver which is absent at early boot.
 
 ---
 
-## Step 1 — Publish the signed image on gk2
+## Step 1 — Publish the signed image on the netboot host
 
 ```bash
 # Sign the image
@@ -48,9 +50,9 @@ openssl rsa -in /etc/secubox/netboot/secubox-netboot.key -pubout \
 
 ---
 
-## Step 2 — Catch the factory U-Boot on c3box
+## Step 2 — Catch the factory U-Boot on the target board
 
-Power-cycle c3box. On the serial console you have **2 seconds** (`bootdelay=2`).
+Power-cycle the target board. On the serial console you have **2 seconds** (`bootdelay=2`).
 
 > **Important**: press **Enter** to interrupt autoboot — NOT Ctrl-C.
 
@@ -67,9 +69,9 @@ Marvell>>
 # Set TFTP block size for fast transfer
 setenv tftpblocksize 1468
 
-# Set the TFTP server (gk2 lan1 address)
-setenv serverip 192.168.77.1
-setenv ipaddr 192.168.77.100
+# Set the TFTP server (netboot host lan1 address)
+setenv serverip 198.51.100.1
+setenv ipaddr 198.51.100.100
 
 # Save (optional — env is NOT in SPI mtd2 on this board, lost on power cycle)
 # saveenv
@@ -94,16 +96,16 @@ booti 0x0a000000 0x10000000 0x09000000
 ```
 
 The installer rescue shell appears. The 49 MB signed FIT is fetched automatically
-from `http://192.168.77.1:8099/` during installer init.
+from `http://198.51.100.1:8099/` during installer init.
 
 ---
 
 ## Step 5 — Automated verified install from the rescue shell
 
 ```bash
-# Download image to RAM (c3box has 8 GB — fits comfortably)
-wget http://192.168.77.1:8099/sbx.img.gz -O /tmp/sbx.img.gz
-wget http://192.168.77.1:8099/sbx.img.gz.sig -O /tmp/sbx.img.gz.sig
+# Download image to RAM (the target board has 8 GB — fits comfortably)
+wget http://198.51.100.1:8099/sbx.img.gz -O /tmp/sbx.img.gz
+wget http://198.51.100.1:8099/sbx.img.gz.sig -O /tmp/sbx.img.gz.sig
 
 # Verify signature against the embedded public key
 openssl dgst -sha256 -verify /etc/secubox/installer/netboot-image.pub \

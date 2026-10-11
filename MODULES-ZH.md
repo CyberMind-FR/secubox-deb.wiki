@@ -9,9 +9,11 @@
 
 *完整的模块文档*
 
-**模块总数:** 125
+**模块总数:** 115
 
 [🇬🇧 English](MODULES-EN.md) | [🇫🇷 Français](MODULES-FR.md) | [🇩🇪 Deutsch](MODULES-DE.md) | [🇨🇳 中文](MODULES-ZH.md)
+
+**详细 Wiki 页面（英文/法文）：** [[SOC]] · [[NAC]] · [[Metrics]] · [[Certificates]] · [[Portal]] · [[SBX-OS]] · [[Aurora-Design]] · [[Auto-Load]] · [[First-Boot-Premier-Pas]] · [[Profils]]
 
 ---
 
@@ -71,7 +73,6 @@
 | 🔐 **Login Portal** | Access | JWT认证门户 |
 | 👥 **User Management** | Access | 统一身份管理 |
 | 🪪 **Identity Provider** | Access | SAML/OIDC身份提供者 |
-| 📦 **Services Portal** | Services | C3Box服务门户 |
 | 🦊 **Gitea** | Services | Git服务器(LXC) |
 | ☁️ **Nextcloud** | Services | 文件同步(LXC) |
 | 🦙 **Ollama** | AI | 本地LLM服务器 |
@@ -549,19 +550,11 @@ Usenet/NNTP客户端
 
 #### 🔬 Deep Packet Inspection
 
-使用netifyd/nDPId的DPI
+使用nDPId/sbxdpi的DPI
 
 **功能:** 协议检测, 应用识别, 流量分析, 统计
 
 ![Deep Packet Inspection](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dpi.png)
-
-#### 🔬 Netifyd DPI
-
-Netifyd深度包检测
-
-**功能:** 应用检测, 协议分析, 流量统计, API
-
-![Netifyd DPI](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netifyd.png)
 
 #### 🔬 nDPId
 
@@ -835,19 +828,11 @@ RSS/Atom订阅聚合器
 
 ### Security
 
-#### 🛡️ CrowdSec
-
-具有行为分析的协作式安全引擎
-
-**功能:** 决策管理, 告警, Bouncer, 集合, 社区黑名单
-
-![CrowdSec](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/crowdsec.png)
-
 #### 🔥 Web Application Firewall
 
 具有300+条OWASP安全规则的WAF
 
-**功能:** OWASP规则, 自定义规则, CrowdSec集成, 请求日志
+**功能:** OWASP规则, 自定义规则, 请求日志
 
 ![Web Application Firewall](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/waf.png)
 
@@ -982,7 +967,7 @@ ACME / TLS 证书管理器
 
 #### 🕸️ ThreatMesh
 
-主权威胁情报网格（替代 CrowdSec CAPI）
+主权威胁情报网格
 
 **功能:** P2P 情报共享, 主权源, 置信度门控, 黑名单同步
 
@@ -999,14 +984,6 @@ ACME / TLS 证书管理器
 ---
 
 ### Services
-
-#### 📦 Services Portal
-
-C3Box服务门户
-
-**功能:** 服务链接, 状态概览, 快速访问, 分类
-
-![Services Portal](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/c3box.png)
 
 #### 🦊 Gitea
 

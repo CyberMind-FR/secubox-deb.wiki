@@ -7,6 +7,9 @@
 
 # Live USB 指南
 
+
+> **注意。** 本页尚未更新到当前版本（Debian 13 Trixie，`v3.0.0-alpha.12`）。请以英文页 [Live-USB](Live-USB) 和法文页 [Live-USB-FR](Live-USB-FR) 为准。
+
 [English](Live-USB) | [Francais](Live-USB-FR)
 
 直接从 USB 启动 SecuBox，所有软件包已预装。

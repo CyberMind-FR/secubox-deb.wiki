@@ -7,53 +7,82 @@
 
 # Debian 13 (Trixie)
 
-**Debian 13 (Trixie) est la base de SecuBox à partir de l'alpha 9.** Les paquets sont construits en `~trixie1` et publiés dans la suite `trixie` de `apt.secubox.in`. La suite `bookworm` n'évolue plus.
+[Français](Trixie-FR)
 
-## Ce qui change
+🟢 **ROOT** — Debian system
+
+**What it is for.** Know what the Debian 13 (Trixie) base changes for SecuBox, what the current release ships, how to upgrade a Debian 12 box in place, and which traps were met.
+
+**Debian 13 (Trixie) is the base of SecuBox from alpha 9.** Packages are built as `~trixie1` and published in the `trixie` suite of `apt.secubox.in`, for **arm64 and amd64**. The `bookworm` suite no longer evolves.
+
+## What the current release ships
+
+The `v3.0.0-alpha.12` line (October 2026, pre-release) is entirely Trixie:
+
+| Target | Image |
+|---|---|
+| x86-64 live USB (UEFI and BIOS) | `secubox-live-amd64-trixie.img.gz` |
+| x86-64 headless installer (**erases the first disk**) | `secubox-installer-amd64-trixie.iso.gz` / `.img.gz` |
+| VM x64 (VirtualBox, QEMU) | `secubox-full-vm-x64-trixie.img.gz`, `secubox-isp-vm-x64-trixie.img.gz` |
+| Raspberry Pi 4 / 400 | `secubox-full-rpi-arm64-trixie.img.gz`, `secubox-isp-rpi-arm64-trixie.img.gz` |
+| MOCHAbin | `secubox-lite-mochabin-trixie.img.gz`, `secubox-isp-mochabin-trixie.img.gz` |
+| ESPRESSObin v7 | `secubox-lite-espressobin-v7-trixie.img.xz` |
+
+How to use them: [[Installation]], [[Live-USB]].
+
+## What changes
 
 | | bookworm (12) | trixie (13) |
 |---|---|---|
-| Noyau | 6.6 LTS | 6.12 |
+| Kernel | 6.6 LTS | 6.12 |
 | Python | 3.11 | 3.13 |
 | nginx | 1.22 | 1.26 |
 | HAProxy | 2.6 | 3.0 |
 | Unbound | 1.17 | 1.26 |
 | LXC | 5.0 | 6.0 |
 
-## Mise à jour en place (testée sur deux machines)
+## In-place upgrade (tested on two machines)
 
-La mise à jour d'une box Debian 12 vers Debian 13 a été faite et validée sur un PC amd64 et sur une MOCHAbin (environ 10 et 45 minutes, sans retrait de paquet SecuBox). Déroulé :
+A Debian 12 box was upgraded to Debian 13 and validated on an amd64 PC and on a MOCHAbin (about 10 and 45 minutes, no SecuBox package removed). Steps:
 
-1. Sauvegarder l'état de référence (services actifs, ports en écoute, conteneurs, `/etc/apt`).
-2. Pointer les sources apt vers `trixie`, `trixie-updates` et `trixie-security`.
-3. Bloquer par une préférence apt les paquets non voulus : `exim4*` (le courrier est dans un conteneur) et, sur la MOCHAbin, les noyaux Debian.
-4. Simuler (`apt-get -s full-upgrade`), puis `apt upgrade --without-new-pkgs` et `apt full-upgrade`, dans une unité systemd détachée, avec le cache apt sur un volume de données si la racine est petite.
-5. Installer `python3-python-multipart`, recréer les environnements virtuels Python restants, redémarrer, puis comparer à l'état de référence.
+1. Save the reference state (active services, listening ports, containers, `/etc/apt`).
+2. Point the apt sources to `trixie`, `trixie-updates` and `trixie-security`.
+3. Block unwanted packages with an apt preference: `exim4*` (mail lives in a container) and, on the MOCHAbin, the Debian kernels.
+4. Simulate (`apt-get -s full-upgrade`), then `apt upgrade --without-new-pkgs` and `apt full-upgrade`, in a detached systemd unit, with the apt cache on a data volume if the root is small.
+5. Install `python3-python-multipart`, recreate the remaining Python virtual environments, reboot, then compare with the reference state.
 
-## Pièges rencontrés
+## Traps met
 
-| Symptôme | Cause | Remède |
+| Symptom | Cause | Remedy |
 |---|---|---|
-| Plusieurs modules en boucle de redémarrage | `python-multipart` installé par pip pour Python 3.11 | `python3-python-multipart` (et non `python3-multipart`, une autre bibliothèque) |
-| Un module à environnement virtuel ne démarre plus | Venv construit pour Python 3.11 | Recréer le venv (le paquet billets le fait maintenant tout seul) |
-| `nftables` échoue, le maillage aussi | Les interfaces deviennent `end0` et `end1` | `net.ifnames=0` sur la ligne de commande du noyau |
-| 421 sur tous les sites publics en navigateur | HAProxy 3.0 négocie HTTP/2 ; la réécriture d'URI utilisait `%[url]` | `%[pathq]` (corrigé dans `secubox-haproxy` 1.8.26) |
-| `systemctl is-active` échoue pendant la mise à jour | `systemd` se met à jour lui-même | Suivre un message de fin dans le journal, pas l'état de l'unité |
-| Le surfer renvoie 502 sur un `.onion` | Il forçait https | http pour les `.onion` (corrigé dans `secubox-surf` 1.0.30) |
-| Le DNS du LAN reste coupé ~4 min après un redémarrage | Unbound charge des centaines de milliers de zones et dépassait les 90 s de démarrage | Délai de démarrage de 600 s (`secubox-dns-lan` 0.1.1) |
-| Un module échoue au premier démarrage puis repart seul | Le `chmod` du socket attendait 15 s ; sous la charge du démarrage c'était trop court | Attente de 120 s ; `uvicorn` force le socket en 666, le `chmod 660` reste indispensable |
-| Un conteneur reste arrêté après un redémarrage | `lxc.service` est masqué sur certaines machines (autostart inopérant) | VoiceStudio démarre son conteneur lui-même en mode permanent (0.5.4) |
-| La radio écarte toutes les pistes (403) | Un fichier de cookies refusé par YouTube | `ytsas` retente sans cookies pour les vidéos publiques (0.2.13) |
+| Several modules in a restart loop | `python-multipart` installed by pip for Python 3.11 | `python3-python-multipart` (not `python3-multipart`, a different library) |
+| A virtual-environment module no longer starts | Venv built for Python 3.11 | Recreate the venv (the billets package now does it by itself) |
+| `nftables` fails, and the mesh too | Interfaces become `end0` and `end1` | `net.ifnames=0` on the kernel command line |
+| 421 on every public site in a browser | HAProxy 3.0 negotiates HTTP/2; the URI rewrite used `%[url]` | `%[pathq]` (fixed in `secubox-haproxy` 1.8.26) |
+| `systemctl is-active` fails during the upgrade | `systemd` upgrades itself | Follow an end message in the journal, not the unit state |
+| The surfer answers 502 on a `.onion` | It forced https | http for `.onion` (fixed in `secubox-surf` 1.0.30) |
+| LAN DNS stays down ~4 min after a reboot | Unbound loads hundreds of thousands of zones and exceeded the 90 s start timeout | 600 s start timeout (`secubox-dns-lan` 0.1.1) |
+| A module fails at first start then recovers alone | The socket `chmod` waited 15 s; under boot load that was too short | Wait 120 s; `uvicorn` forces the socket to 666, the `chmod 660` stays essential |
+| A container stays stopped after a reboot | `lxc.service` is masked on some machines (autostart inoperative) | VoiceStudio starts its container itself in permanent mode (0.5.4) |
+| The radio rejects every track (403) | A cookies file refused by YouTube | `ytsas` retries without cookies for public videos (0.2.13) |
 
-## MOCHAbin : noyau
+## MOCHAbin: kernel
 
-La MOCHAbin démarre maintenant sur le **noyau Debian standard 6.12**, avec un fragment de configuration SecuBox (`board/mochabin/kernel/config-6.12-stock-wan.fragment`) qui intègre au noyau ce dont le port WAN (eth2) a besoin : contrôleur I2C, cages SFP, PHYLINK, MVPP2, PHY Marvell, et le commutateur DSA avec son pont. La carte démarre par `extlinux`, pas par `boot.scr`, et le noyau précédent construit par SecuBox n'est plus conservé.
+The MOCHAbin now boots on the **standard Debian 6.12 kernel**, with a SecuBox configuration fragment (`board/mochabin/kernel/config-6.12-stock-wan.fragment`) that builds into the kernel what the WAN port (eth2) needs: I2C controller, SFP cages, PHYLINK, MVPP2, Marvell PHY, and the DSA switch with its bridge. The board boots through `extlinux`, not `boot.scr`, and the previous SecuBox-built kernel is no longer kept.
 
-Pourquoi le commutateur DSA doit être dans le noyau : chargé en module, il arrivait après l'ouverture de eth2 par le réseau ; le pilote réseau rebasculait alors ses tampons, rouvrait tous les ports, et le PHY de eth2 ne remontait plus jamais (aucune liaison). Intégré, il est prêt avant le démarrage des services et la liaison monte en quelques secondes. `NET_DSA` dépend aussi de `HSR` : un HSR resté en module le plafonnait à module, il est donc intégré lui aussi.
+Why the DSA switch must be built in: loaded as a module, it arrived after the network opened eth2; the network driver then switched its buffers again, reopened all ports, and the eth2 PHY never came back up (no link). Built in, it is ready before services start and the link comes up in seconds. `NET_DSA` also depends on `HSR`: an HSR left as a module capped it at module, so it is built in too.
 
-Remplacer un noyau de **même version** : `/boot` est en vfat et `dpkg` n'y fait pas de lien de sauvegarde. Retirer d'abord `System.map-<version>` et `config-<version>`, puis installer, puis régénérer l'initrd.
+Replacing a kernel of the **same version**: `/boot` is vfat and `dpkg` makes no backup link there. Remove `System.map-<version>` and `config-<version>` first, then install, then regenerate the initrd.
 
-## Suite
+## Next
 
-Les conteneurs applicatifs restent en bookworm et passent à Trixie un par un.
-Suivi : [#1294](https://github.com/CyberMind-FR/secubox-deb/issues/1294) et [#1997](https://github.com/CyberMind-FR/secubox-deb/issues/1997).
+Application containers stay on bookworm and move to Trixie one by one.
+Tracking: [#1294](https://github.com/CyberMind-FR/secubox-deb/issues/1294) and [#1997](https://github.com/CyberMind-FR/secubox-deb/issues/1997).
+
+## See also
+
+- [[Installation]] - choose an installation path
+- [[Live-USB]] - the Trixie live stick
+- [[ARM-Installation]] - ARM boards and U-Boot
+- [[Profils]] - lite, isp, full
+- [[Troubleshooting]]

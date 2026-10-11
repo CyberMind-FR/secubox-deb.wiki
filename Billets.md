@@ -7,7 +7,7 @@
 
 # Billets 📮
 
-**[EN](Billets)** | **🟣 MIND** | 🔐 self-hosted
+**[EN](Billets)** | [FR](Billets-FR) | **🟣 MIND** | 🔐 self-hosted
 
 > Publie court, embarque, republie — *un micro-blog passerelle inter-médias,
 > hébergé chez toi.*
@@ -75,6 +75,63 @@ affiché une seule fois** (journalisé, rate-limité).
 
 ---
 
+## 🎞️ The immersive feed (0.9 → 0.11)
+
+The public feed is a **living, immersive** stream: each billet is a card, and a card with media opens into a full "scene" (theatre) with subtitles-style comments overlaid.
+
+| Behaviour | Detail |
+|---|---|
+| Sorted by activity | a published or **commented** billet rises to the top (`bumped_at`: publication or last *approved* comment; it never goes back). RSS/JSON feeds keep publication order |
+| Auto refresh | `GET /feed/maj?depuis=<mark>` returns the cards that moved since the client's last mark; the page polls every 15 s and on tab return, adds new cards on top without reloading, keeps the reader's scroll position, never removes a billet being read |
+| Animations | a new billet drops in with a halo and a "new" badge, a bumped one slides from its old place with a "commented" badge; `prefers-reduced-motion` is respected |
+| Resume | opening a permalink resumes exactly where you were (position kept on page leave, tab hidden, every 4 s while playing) |
+| Settings kept | the "subtitles" and "CRT" toggles are remembered |
+| Comments | published as soon as sent (CSRF, honeypot, signed form token and rate limit still apply); a visitor with a SecuBox session has the session name **replace** whatever they typed; up to 8 000 characters |
+
+## 📎 Embeds, link cards and local thumbnails
+
+| Source | Behaviour |
+|---|---|
+| **PeerTube** (the box's own instance) | loads immediately, nothing leaves the box |
+| **YouTube** | sovereign mode: the iframe is armed but **not loaded**; the click is the consent. Before it, the reader sees a **local snapshot**. URLs are rewritten to `youtube-nocookie.com`, the banner reads "YouTube · click to load". Thumbnails are relayed by the box (`/yt-vignette?v=<id>`), only for videos a billet references |
+| **oEmbed** (Vimeo, Mastodon, Bluesky…) | resolved SSRF-guarded, HTML sanitised, `frame-src` allow-list |
+| **Link card** | for a URL with no working oEmbed: a **local** HTML card built from OpenGraph (title, description, https image), never an iframe or remote HTML |
+| **Images** | re-encoded, 480 px thumbnail, zoomable in the billet view and in the body text (one lightbox, Esc and arrow keys) |
+| **Hosted videos** (mp4, webm) | a thumbnail extracted by `ffmpeg` at 1 s (fallback: first frame) is stored as `<id>_t.jpg`; the feed and the Hall card show a preview instead of a placeholder. Without `ffmpeg`, or if extraction fails: no thumbnail, no error. Backfill: `python -m api.manage backfill-posters` |
+
+### Hosted video played in the scene
+
+A billet whose attachment is a video shows its thumbnail with a ▶; a click plays it **full frame on a black background** in the scene. Its position is the **real** `currentTime` and follows play and pause.
+
+### Comments anchored to a moment
+
+A comment can be tied to an instant of the media:
+
+- **hosted video**: the real playback position;
+- **YouTube**: the real position, read through the player's `postMessage` API (current time, play/pause), both on the billet page and in the feed theatre;
+- **otherwise**: an estimate ("base + elapsed time"), **capped at 3 hours**, then "unknown": the line is sent **without** an instant rather than with a false one, and nothing is saved locally when the instant is unknown.
+
+## ⏳ Ephemeral billets and MetaNews
+
+MetaNews turns forming topics into short-lived billets.
+
+- **Door**: `POST /service/ephemere`, on the module's Unix socket only. The caller presents a service token (HS256) whose `sub` is `metanews`; a request carrying `X-Real-IP` or `X-Forwarded-For` has come through nginx and is refused with 403. Bad or missing token: 401 with no detail.
+- **Limits**: `ttl_s` required, from 30 s to 1 h (never a durable billet); create only, no edit or delete; a ceiling of **60 per hour** on the billets side, whatever the caller does.
+- **MetaNews side**: a topic covered by **at least 2 sources** and updated recently goes into the feed for **5 minutes** by default, then disappears. At most **6 topics per rolling hour**, a one-hour grace delay per topic, most important first, old news never replayed. A billets outage stops the round without marking the topic and never stops polling.
+- **Content**: the body lists up to **5 sources as links** (https only, de-duplicated); the most recent main article is sent as `embed_url`, so billets builds the preview, and the topic's image (https `vignette_url`) is fetched locally as the thumbnail, because news sites refuse page-capture robots.
+- **Life cycle**: an expired billet leaves the feed, `/feed/suite`, `/feed/maj` and RSS/JSON at the deadline; its permalink answers `410 Gone` ("this ephemeral billet has expired"); a sweep archives it (kept 24 h for audit) then deletes it. Each ephemeral card shows a countdown (⏳ m:ss, red and blinking the last minute) computed from the seconds left at render time, so the device clock does not matter.
+
+## 🧵 Publishing from the BBS
+
+The BBS can publish a thread as a billet. Billets knows nothing about the BBS (the BBS calls billets, never the reverse), and:
+
+- a **local** thread is refused: make it public explicitly first, since publishing puts it on the internet;
+- publication runs under the **operator's SecuBox session**, not under an identity of the BBS;
+- local messages of a public thread are not forwarded; images are re-encoded (EXIF stripped);
+- republishing **updates** the existing billet instead of creating another one; unpublishing removes it.
+
+---
+
 ## 🟢 Prise en main (ROOT)
 
 ```bash
@@ -113,4 +170,5 @@ systemctl restart secubox-billets
 
 - [[MODULES-EN]] · [[Architecture]] · [[API-Reference]]
 - [[ToolBox]] 👁️ (WAF transparent qui route le vhost)
+- [[SBX-OS]] · [[Cartes-du-Hall]] (the Billets card) · [[Messagerie]]
 - `.claude/WEBUI-PANEL-GUIDELINES.md` — look & feel des panneaux admin

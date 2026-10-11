@@ -13,6 +13,8 @@
 
 [🇬🇧 English](MODULES-EN.md) | [🇫🇷 Français](MODULES-FR.md) | [🇩🇪 Deutsch](MODULES-DE.md) | [🇨🇳 中文](MODULES-ZH.md)
 
+**Detaillierte Wiki-Seiten (englisch/französisch):** [[SOC]] · [[NAC]] · [[Metrics]] · [[Certificates]] · [[Portal]] · [[SBX-OS]] · [[Aurora-Design]] · [[Auto-Load]] · [[First-Boot-Premier-Pas]] · [[Profils]]
+
 ---
 
 ## Übersicht
@@ -71,7 +73,6 @@
 | 🔐 **Login Portal** | Access | Authentifizierungsportal mit JWT |
 | 👥 **User Management** | Access | Einheitliche Identitätsverwaltung |
 | 🪪 **Identity Provider** | Access | SAML/OIDC-Identitätsanbieter |
-| 📦 **Services Portal** | Services | C3Box-Dienstportal |
 | 🦊 **Gitea** | Services | Git-Server (LXC) |
 | ☁️ **Nextcloud** | Services | Dateisynchronisierung (LXC) |
 | 🦙 **Ollama** | AI | Lokaler LLM-Server |
@@ -549,19 +550,11 @@ Moderner Podcast-Manager
 
 #### 🔬 Deep Packet Inspection
 
-DPI mit netifyd/nDPId
+DPI mit nDPId/sbxdpi
 
 **Funktionen:** Protokollerkennung, App-Identifizierung, Flussanalyse, Statistiken
 
 ![Deep Packet Inspection](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dpi.png)
-
-#### 🔬 Netifyd DPI
-
-Netifyd Deep Packet Inspection
-
-**Funktionen:** Anwendungserkennung, Protokollanalyse, Flussstatistiken, API
-
-![Netifyd DPI](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netifyd.png)
 
 #### 🔬 nDPId
 
@@ -835,19 +828,11 @@ RSS/Atom-Feed-Aggregator
 
 ### Security
 
-#### 🛡️ CrowdSec
-
-Kollaborative Sicherheits-Engine mit Verhaltensanalyse
-
-**Funktionen:** Entscheidungsverwaltung, Warnungen, Bouncers, Sammlungen, Community-Blocklisten
-
-![CrowdSec](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/crowdsec.png)
-
 #### 🔥 Web Application Firewall
 
 WAF mit 300+ OWASP-Sicherheitsregeln
 
-**Funktionen:** OWASP-Regeln, Eigene Regeln, CrowdSec-Integration, Anforderungsprotokollierung
+**Funktionen:** OWASP-Regeln, Eigene Regeln, Anforderungsprotokollierung
 
 ![Web Application Firewall](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/waf.png)
 
@@ -982,7 +967,7 @@ Passiver Rogue-BTS-Sensor (MIND-Schicht)
 
 #### 🕸️ ThreatMesh
 
-Souveränes Threat-Intel-Mesh (CrowdSec-CAPI-Ersatz)
+Souveränes Threat-Intel-Mesh
 
 **Funktionen:** P2P-Intel-Sharing, Souveräner Feed, Vertrauens-Gating, Blocklist-Sync
 
@@ -999,14 +984,6 @@ Captive-AP + einvernehmlicher MITM-Datenschutz-Analysator
 ---
 
 ### Services
-
-#### 📦 Services Portal
-
-C3Box-Dienstportal
-
-**Funktionen:** Service-Links, Statusübersicht, Schnellzugriff, Kategorien
-
-![Services Portal](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/c3box.png)
 
 #### 🦊 Gitea
 

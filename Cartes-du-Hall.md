@@ -39,6 +39,43 @@ La **source unique** de l'aide des cartes est `packages/secubox-webos/api/aide_c
 | 🔬 **DPI · Trafic** | Trafic **vivant** classé par nDPI 5.x (protocoles / applications / talkers / risques), tranché à la barre à bullets. Sans PII. |
 | 🎚️ **Lyrion** | Client Squeezebox/LMS : now-playing, transport, volume, power. 📡 **diffuse** l'audio du parc vers un lecteur ; 🎧 écoute un lecteur web dans le navigateur. |
 
+## Cartes ajoutées (2026-09 → 2026-10)
+
+| Carte | En une ligne |
+|---|---|
+| 🧬 **Actor Intelligence** | Pays d'origine, activité sur 24 h, mode réel d'application des décisions du WAF (passif, simulation, actif). |
+| 📡 **Radar des acteurs** | Acteurs placés selon la confiance (horizontal) et le risque (vertical). |
+| 🔐 **Coffre** | État du coffre (lecture seule, administrateur). |
+| 🛡️ **IPv6 Guardian** | État IPv6 du réseau : appareils, services annoncés, verdict. |
+| 📜 **Activité** | Fil d'activité de la personne. |
+| 📅 **Éphéméride** | La carte du jour, avec un panneau de réglages. |
+| 📺 **Freebox TV** | Chaînes et lecture HLS. |
+| 🎞️ **Flux YouTube** | Listes du compte de la personne (historique, abonnements, à regarder plus tard, propositions). |
+| 🏠 **Zigbee** | Appareils de la maison, allumer/éteindre. |
+| 🎙️ **Voix** | Studio vocal de l'usager. |
+| 🌐 **Mes sites** | Mosaïque des sites Metablogizer. |
+
+## La règle des six catégories
+
+Le registre du Hall range chaque module dans l'une des **six catégories** (couleurs de la charte) : **Muraille** (`wall`), **Esprit** (`mind`), **Maillage** (`mesh`), **Accès** (`auth`), **Racine** (`root`), **Amorce** (`boot`). Dans chaque catégorie, les services sont triés alphabétiquement ; la vue système et le menu suivent le même tri. Voir [[MODULES-FR]].
+
+## Relais du Hall : le contrat
+
+Le Hall n'expose pas l'API de la box : il relaie **exactement** ce que ses cartes lisent, sur sa propre origine (la CSP impose `connect-src 'self'`).
+
+* Un relais de lecture est une `location` exacte (`=`) ou une expression ancrée (`^…$`) qui énumère les chemins, avec `limit_except GET { deny all; }` ; jamais un préfixe.
+* Les en-têtes d'identité (`X-Sbx-User*`, `X-Sbx-Vue`…) ne sont jamais transmis tels que le client les envoie.
+* Les relais qui donnent une donnée de sécurité ou personnelle passent par `auth_request /__sbx_verifie_secubox` (session SecuBox vérifiée) avant d'atteindre le module.
+
+| Relais (GET) | Session exigée |
+|---|---|
+| `/api/v1/actor/(actors, actors/<id>, campaigns, overview, radar, mesures)` | oui |
+| `/api/v1/waf/enforcement/mode` (mode des décisions, le reste du pare-feu n'est pas relayé) | oui |
+| `/api/v1/ad-guard/adblock-tv/gardien` | oui |
+| `/api/v1/ipv6guard/(status, appareils)` (`/health` reste publique) | oui |
+| `/api/v1/ytsas/flux` et ses vignettes | oui |
+| `/api/v1/actor/stats`, `/api/v1/dpi/(stats, usage, suggestions, countries, clients)`, `/api/v1/waf/cookies` | lecture seule, sans `auth_request` (pour `actor/stats`, le relais impose la vue réduite `X-Sbx-Vue: reduite`) |
+
 ## Slices & nouveautés (2026-08)
 
 Plusieurs cartes se **tranchent** désormais à une **barre à bullets doubles** en
@@ -94,4 +131,4 @@ mosaïque.
 
 ---
 
-Voir aussi : [[MODULES-FR]] · [[Architecture]] · [[WAF-FR]]
+Voir aussi : [[MODULES-FR]] · [[Architecture]] · [[WAF-FR]] · [[SBX-OS-FR]] · [[Metrics-FR]] · [[ZIA-Hall]]
