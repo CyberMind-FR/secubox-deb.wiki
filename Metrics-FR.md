@@ -55,6 +55,8 @@ Périodes : `jour` (1 jour), `semaine` (7), `mois` (30). Les domaines d'un même
 
 Les deux pages dessinent la même carte en points que la page WAF du Hall : une grille de 120 × 60 cases de 3 degrés, une bulle par pays. La carte « Origine des attaques » de l'index reste à « — » tant que l'API metrics ne fournit pas de pays d'attaque.
 
+Les pays des visiteurs sur 7 jours alimentent aussi la carte des « entrées » de la page [[Interceptor-FR]], dessinée avec la même carte en points (`secubox-interceptor` 2.1.0). Source absente : la carte reste vide et affiche « — ».
+
 ## Rapport PDF de fréquentation
 
 Au style Aurora : fond sombre, tuiles (visites, visiteurs, requêtes, erreurs, bande passante), histogramme jour par jour, donut des statuts, carte du monde, barres des sites, navigateurs, référents, pays et détail par vhost.
@@ -98,4 +100,4 @@ Les routes de lecture sont gardées par `require_lecture` ; les actions comme le
 
 ## Voir aussi
 
-[[WAF-FR]] · [[ThreatMesh-FR]] · [[Messagerie]] · [[Cartes-du-Hall]] · [[MODULES-FR]]
+[[WAF-FR]] · [[Interceptor-FR]] · [[ThreatMesh-FR]] · [[Messagerie]] · [[Cartes-du-Hall]] · [[MODULES-FR]]

@@ -57,6 +57,8 @@ Periods are `jour` (1 day), `semaine` (7) and `mois` (30). Related domains of on
 
 Both pages draw the same dot map as the WAF page of the Hall: a 120 × 60 grid of 3-degree cells and one bubble per country. The overview map « Origin of attacks » stays at « — » as long as the metrics API supplies no attack country.
 
+The visitor countries over 7 days also feed the "inputs" map of the [[Interceptor]] page, drawn with the same dot map (`secubox-interceptor` 2.1.0). If the source is missing, that map stays empty and shows "—".
+
 ## PDF attendance report
 
 Built in the Aurora style: dark background, tiles (visits, visitors, requests, errors, bandwidth), day-by-day histogram, status donut, world map, site bars, browsers, referrers, countries and per-vhost detail.
@@ -100,4 +102,4 @@ Read routes are guarded by `require_lecture`; actions such as the report use `re
 
 ## See also
 
-[[WAF]] · [[ThreatMesh]] · [[Messagerie]] · [[Cartes-du-Hall]] · [[MODULES-EN]]
+[[WAF]] · [[Interceptor]] · [[ThreatMesh]] · [[Messagerie]] · [[Cartes-du-Hall]] · [[MODULES-EN]]

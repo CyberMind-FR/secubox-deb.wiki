@@ -333,7 +333,7 @@ DNS-basierter Bedrohungsschutz
 
 **Funktionen:** Malware-Blockierung, Phishing-Schutz, Analysen, Whitelist
 
-![DNS Guard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dns-guard.png)
+![DNS Guard](images/aurora/dns-guard-bureau.webp)
 
 #### 🌐 DNS Provider
 
@@ -349,7 +349,7 @@ AdGuard Home DNS-Blockierung
 
 **Funktionen:** Werbungsblockierung, Tracking-Schutz, Jugendschutz, Statistiken
 
-![AdGuard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/ad-guard.png)
+![AdGuard](images/aurora/ad-guard-bureau.webp)
 
 ---
 
@@ -369,7 +369,7 @@ SOC mit Weltuhr, Bedrohungskarte, Tickets
 
 **Funktionen:** Weltuhr, Bedrohungskarte, Ticketsystem, P2P-Intel, Warnungen
 
-![Security Operations Center](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/soc.png)
+![Security Operations Center](images/aurora/soc-guardian-bureau.webp)
 
 
 #### 📈 System Metrics
@@ -378,7 +378,7 @@ Echtzeit-Systemmetriken-Dashboard
 
 **Funktionen:** CPU/Speicher, Netzwerkstatistiken, Disk-I/O, Verlaufsdaten
 
-![System Metrics](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/metrics.png)
+![System Metrics](images/aurora/metrics-index-bureau.webp)
 
 #### ⚙️ Admin Panel
 
@@ -554,7 +554,7 @@ DPI mit nDPId/sbxdpi
 
 **Funktionen:** Protokollerkennung, App-Identifizierung, Flussanalyse, Statistiken
 
-![Deep Packet Inspection](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dpi.png)
+![Deep Packet Inspection](images/aurora/dpi-vue-bureau.webp)
 
 #### 🔬 nDPId
 
@@ -562,7 +562,7 @@ nDPI-Daemon für Verkehrsanalyse
 
 **Funktionen:** Protokollerkennung, Flussverfolgung, JSON-API, Echtzeit
 
-![nDPId](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/ndpid.png)
+![nDPId](images/aurora/ndpid-flux-bureau.webp)
 
 #### 📱 Device Intelligence
 
@@ -630,7 +630,7 @@ Netzwerktopologie-Konfiguration
 
 **Funktionen:** Router-Modus, Bridge-Modus, AP-Modus, VLAN
 
-![Network Modes](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netmodes.png)
+![Network Modes](images/aurora/netmodes-bureau.webp)
 
 #### 📊 QoS Manager
 
@@ -662,7 +662,7 @@ Content-Delivery-Cache
 
 **Funktionen:** Cache-Verwaltung, Bereinigung, Statistiken, Edge-Regeln
 
-![CDN Cache](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/cdn.png)
+![CDN Cache](images/aurora/cdn-bureau.webp)
 
 #### 🏗️ Virtual Hosts
 
@@ -702,7 +702,7 @@ Netzwerk-Anomalieerkennung
 
 **Funktionen:** Verkehrs-Baselines, Anomalie-Warnungen, ML-Erkennung, Visualisierung
 
-![Network Anomaly](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/network-anomaly.png)
+![Network Anomaly](images/aurora/network-anomaly-bureau.webp)
 
 #### 📶 Modem Manager
 
@@ -834,7 +834,7 @@ WAF mit 300+ OWASP-Sicherheitsregeln
 
 **Funktionen:** OWASP-Regeln, Eigene Regeln, Anforderungsprotokollierung
 
-![Web Application Firewall](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/waf.png)
+![Web Application Firewall](images/aurora/waf-vue-bureau.webp)
 
 #### 🔥 Vortex Firewall
 
@@ -874,7 +874,7 @@ Client-Guardian und NAC mit Quarantäne
 
 **Funktionen:** Gerätesteuerung, MAC-Filterung, Quarantäne, VLAN-Zuweisung
 
-![Network Access Control](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/nac.png)
+![Network Access Control](images/aurora/nac-bureau.webp)
 
 #### 🚫 IP Block Manager
 
@@ -898,7 +898,7 @@ Netzwerkverkehrs-Interception und -Analyse
 
 **Funktionen:** Paketerfassung, Protokollanalyse, Sitzungsverfolgung, Forensik
 
-![Traffic Interceptor](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/interceptor.png)
+![Traffic Interceptor](images/aurora/interceptor-bureau.webp)
 
 #### 🍪 Cookie Manager
 
@@ -914,7 +914,7 @@ Einheitliche Bedrohungsvisualisierung
 
 **Funktionen:** Bedrohungsfeeds, Angriffszeitachse, Schweregrade, Korrelation
 
-![Threat Dashboard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/threats.png)
+![Threat Dashboard](images/aurora/threats-bureau.webp)
 
 
 #### 🔴 CVE Triage
@@ -979,7 +979,7 @@ Captive-AP + einvernehmlicher MITM-Datenschutz-Analysator
 
 **Funktionen:** Captive Portal, R0-R4-Stufen, Tracker-Aufdeckung, Tor-Ausgang
 
-![ToolBoX (Cabine)](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/toolbox.png)
+![ToolBoX (Cabine)](images/aurora/toolbox-apercu-bureau.webp)
 
 ---
 
@@ -1051,7 +1051,7 @@ APT-Mirror-Verwaltung
 
 **Funktionen:** Mirror-Sync, Bandbreite, Planung, Cache
 
-![Mirror Manager](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/mirror.png)
+![Mirror Manager](images/aurora/cdn-bureau.webp)
 
 #### 📀 System Cloner
 
@@ -1103,7 +1103,7 @@ Modernes VPN mit Kernel-Integration
 
 **Funktionen:** Peer-Verwaltung, QR-Codes, Verkehrsstatistiken, Multi-Tunnel
 
-![WireGuard VPN](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/wireguard.png)
+![WireGuard VPN](images/aurora/wireguard-bureau.webp)
 
 #### 🕸️ Mesh Network
 

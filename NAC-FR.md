@@ -77,13 +77,37 @@ Règles :
 
 Preuves réellement branchées aujourd'hui : le **nom** de l'appareil, les
 **domaines DNS de connectivité** (lecture seule, dans la base d'ad-guard, jamais
-un autre domaine) et l'empreinte OpenWrt/SecuBox. La classe vendeur DHCP, le
-User-Agent et le mDNS sont compris par le détecteur mais **pas encore
-alimentés** : quand le DHCP est servi par la box internet, le NAC ne voit pas
-l'option 60, et aucun User-Agent par appareil n'est encore remonté.
+un autre domaine), l'empreinte OpenWrt/SecuBox et, depuis la 3.9.0, les **types
+de service Bonjour/mDNS** (voir ci-dessous). La classe vendeur DHCP et le
+User-Agent sont compris par le détecteur mais **pas encore alimentés** : quand
+le DHCP est servi par la box internet, le NAC ne voit pas l'option 60, et aucun
+User-Agent par appareil n'est encore remonté.
 
 Les conteneurs LXC portent un indicateur `conteneur` ; `?exclure_conteneurs=true`
 les masque.
+
+### Noms et services par Bonjour/mDNS
+
+Depuis `secubox-nac` 3.9.0, une passe `avahi-browse` mise en cache (120 s)
+renseigne ce que les baux DHCP ne disent pas :
+
+- le **nom** d'un appareil sans bail (un bail l'emporte toujours) et le **nom
+  annoncé** (par exemple une télévision du salon) ;
+- des **pastilles de services** (impression, AirPlay, Chromecast, partage…),
+  renvoyées sous `services` par `GET /clients` et recherchables depuis la page ;
+- les types de service nourrissent aussi la détection du type fin de l'appareil.
+
+Bonjour absent ou en échec : la découverte continue sans. Depuis la 3.9.1,
+l'appel utilise `avahi-browse -k` ; sans cela les types de service étaient
+traduits en texte et aucun service n'était reconnu.
+
+### Conteneurs LXC nommés
+
+Les conteneurs de nos propres modules sont connus par leur nom, même sans DNS ni
+bail. Un petit service root, `secubox-nac-lxc-names` (minuterie de 5 minutes),
+écrit un inventaire `conteneurs.json` (adresse → nom), car les dossiers des
+conteneurs sont fermés au compte du NAC ; le NAC l'utilise pour les appareils
+sans nom. Fichier absent ou illisible : aucun nom, jamais d'erreur.
 
 ---
 
@@ -121,13 +145,30 @@ que le NAC en a décidé.
 
 | Bloc | Contenu |
 |------|---------|
-| Tuiles | appareils, connectés, inconnus, en quarantaine, autorisés, part d'OS identifiés (définition de chaque tuile en infobulle) |
-| Cartes d'appareils | recherche (nom, IP, fabricant, OS), filtres (état, OS, connecté ou non), tri (dernière vue, nom, IP) |
+| Tuiles | appareils, connectés, inconnus, en quarantaine, autorisés, part d'OS identifiés (définition de chaque tuile en infobulle). Depuis la 3.6.1, les tuiles sont des **boutons de filtre** (Connectés, Inconnus, En quarantaine, Autorisés, OS identifiés ; *Appareils* remet tout à zéro) et la tuile active suit les listes déroulantes |
+| Cartes d'appareils | recherche (nom, IP, fabricant, OS, service), filtres (état, OS, connecté ou non), tri (dernière vue, nom, IP) ; chaque carte montre le filtre web de l'appareil (profil de filtrage de contenus, requêtes bloquées et classées sur 7 jours, ou « géré par ad-guard », en lecture seule) |
+| Clients réels | depuis la 3.7.0, l'appareil du NAC, ses identités Toolbox et son activité DPI sont réunis sur des preuves (clé d'appareil = condensat de la MAC ; sinon même adresse de tunnel annoncée, signalée comme déduite ; sinon l'identité seule) : camembert global des usages, histogramme des clients actifs par type d'usage, une fiche par client |
+| Conteneurs LXC | les conteneurs du pont `br-lxc` ont leur propre panneau et ne figurent plus dans la liste des appareils, les tuiles, les répartitions ni les nouveaux appareils ; l'action de quarantaine reste réservée aux appareils |
 | Graphiques | répartition par OS (avec la preuve), par état, zones, nouveaux appareils sur 24 h |
+| Comportement des zones | le comportement réel de chaque zone, tiré des règles nft effectives (voir ci-dessous) |
 | Lecture seule | politique d'admission, historique récent |
 
-Actions : **Quarantaine** et **Lever**, chacune avec une confirmation intégrée à
-la page. L'API fournit la zone NAC, pas un numéro de VLAN, et la page le dit.
+Actions : affecter un appareil à une zone (LAN, IoT, Invités, Quarantaine),
+**Autoriser**, **Bloquer**, **Quarantaine** et **Lever**, chacune avec une
+confirmation intégrée à la page. L'API fournit la zone NAC, pas un numéro de
+VLAN, et la page le dit.
+
+### Comportement des zones
+
+`GET /zone_behaviors` (administrateur) rend ce que chaque zone fait réellement :
+isolement du LAN, DNS et DHCP de la box, quarantaine, bloqué. Rien n'est déclaré
+qui ne soit appliqué : chaque ligne reprend une règle du fichier nft livré (un
+test le vérifie). Ce que le NAC ne fait **pas** (puits DNS de quarantaine, page
+de parking, zone de repli, Tor ou VPN par zone) est listé à part, marqué
+indisponible. Tor et VPN existent, mais comme un choix du Toolbox **par client**
+(niveaux R0 à R3, tunnel WireGuard), pas comme une propriété d'une zone NAC ;
+l'analyse (DPI, DNS, Actor Intelligence) observe le trafic quelle que soit la
+zone.
 Ajouter `?demo=1` donne une vue de démonstration (un bandeau l'annonce, les
 actions sont inertes) et `?embed=1` permet d'intégrer la page dans une autre.
 
@@ -156,4 +197,5 @@ Gardes : `require_jwt` (administrateur) pour agir, accès en lecture pour le sta
 - [[DNS-Filtrage]] — ad-guard, dont les preuves DNS nourrissent la détection d'OS
 - [[Device-Categories]] — taxonomie des appareils
 - [[Admin-Panels-Gallery-FR]] — le style commun Aurora des panneaux
+- [[Webfilter-FR]] — le filtre de contenus dont le profil figure sur chaque carte d'appareil
 - [[Architecture]] — la pile à six modules

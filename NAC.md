@@ -74,13 +74,36 @@ Rules:
 - A conclusion whose proof has disappeared is withdrawn at the next cycle.
 
 Evidence actually wired today: the device **name**, the **connectivity DNS
-domains** (read-only, from the ad-guard database, never any other domain) and
-the OpenWrt/SecuBox fingerprint. DHCP vendor class, User-Agent and mDNS are
-understood by the detector but **not yet fed**: when the DHCP server is the
-internet box, the NAC does not see option 60, and no per-device User-Agent is
-reported yet.
+domains** (read-only, from the ad-guard database, never any other domain), the
+OpenWrt/SecuBox fingerprint and, since 3.9.0, the **Bonjour/mDNS service types**
+(see below). DHCP vendor class and User-Agent are understood by the detector but
+**not yet fed**: when the DHCP server is the internet box, the NAC does not see
+option 60, and no per-device User-Agent is reported yet.
 
 LXC containers carry a `conteneur` flag; `?exclure_conteneurs=true` hides them.
+
+### Names and services through Bonjour/mDNS
+
+Since `secubox-nac` 3.9.0, a cached `avahi-browse` pass (120 s) fills in what the
+DHCP leases do not say:
+
+- the **name** of a device that has no lease (a lease always wins) and the
+  **announced name** (for example a living-room TV);
+- **service badges** (printing, AirPlay, Chromecast, sharing…), returned as
+  `services` by `GET /clients` and searchable from the page;
+- the service types also feed the detection of the fine device type.
+
+If Bonjour is absent or fails, discovery goes on without it. Since 3.9.1 the call
+uses `avahi-browse -k`; without it the service types were translated into text and
+no service was recognised.
+
+### Named LXC containers
+
+The containers of our own modules are known by name even without DNS or lease.
+A narrow root service, `secubox-nac-lxc-names` (5-minute timer), writes an
+inventory `conteneurs.json` (address → name) because the container folders are
+closed to the NAC account; the NAC uses it for devices that have no name. A
+missing or unreadable file means no name, never an error.
 
 ---
 
@@ -117,13 +140,28 @@ NAC decided.
 
 | Block | Content |
 |-------|---------|
-| Tiles | devices, connected, unknown, quarantined, allowed, share of identified OS (each tile has its definition in a tooltip) |
-| Device cards | search (name, IP, vendor, OS), filters (state, OS, connected or not), sort (last seen, name, IP) |
+| Tiles | devices, connected, unknown, quarantined, allowed, share of identified OS (each tile has its definition in a tooltip). Since 3.6.1 the tiles are **filter buttons** (Connected, Unknown, Quarantined, Allowed, Identified OS; *Devices* resets everything) and the active tile follows the drop-down lists |
+| Device cards | search (name, IP, vendor, OS, service), filters (state, OS, connected or not), sort (last seen, name, IP); each card shows the device's web filter (content-filtering profile, requests blocked and classified over 7 days, or "managed by ad-guard", read-only) |
+| Real clients | since 3.7.0, the NAC device, its Toolbox identities and its DPI activity are joined on evidence (device key = hash of the MAC; otherwise the same announced tunnel address, flagged as deduced; otherwise the identity alone): global usage pie, histogram of active clients by usage type, one sheet per client |
+| LXC containers | the containers on the `br-lxc` bridge have their own panel and no longer appear in the device list, the tiles, the splits or the new devices; the quarantine action stays reserved to devices |
 | Charts | split by OS (with the evidence), split by state, zones, new devices in 24 h |
+| Zone behaviour | the real behaviour of each zone, drawn from the actual nft rules (see below) |
 | Read-only | admission policy, recent history |
 
-Actions: **Quarantine** and **Release**, each with an in-page confirmation. The
-API exposes the NAC zone, not a VLAN number, and the page says so. Add
+Actions: assign a device to a zone (LAN, IoT, Guests, Quarantine), **Allow**,
+**Block**, **Quarantine** and **Release**, each with an in-page confirmation. The
+API exposes the NAC zone, not a VLAN number, and the page says so.
+
+### Zone behaviour
+
+`GET /zone_behaviors` (administrator) returns what each zone really does:
+isolation of the LAN, the box's own DNS and DHCP, quarantine, blocked. Nothing is
+declared that is not applied: each line repeats a rule of the shipped nft file
+(a test checks it). What the NAC does **not** do (DNS sinkhole for quarantine,
+parking page, fallback zone, Tor or VPN per zone) is listed apart and marked
+unavailable. Tor and VPN do exist, but as a per-client Toolbox choice (levels R0
+to R3, WireGuard tunnel), not as a property of a NAC zone; the analysis (DPI,
+DNS, Actor Intelligence) observes the traffic whatever the zone. Add
 `?demo=1` for a demonstration view (a banner says so, actions are inert) and
 `?embed=1` to embed the page in another one.
 
@@ -152,4 +190,5 @@ Guards: `require_jwt` (administrator) to act, read access for the status.
 - [[DNS-Filtrage]] — ad-guard, whose DNS evidence feeds OS detection
 - [[Device-Categories]] — device taxonomy
 - [[Admin-Panels-Gallery]] — the common Aurora panel style
+- [[Webfilter]] — the content filter whose profile each device card shows
 - [[Architecture]] — the six-module stack

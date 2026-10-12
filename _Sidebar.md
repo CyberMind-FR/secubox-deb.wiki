@@ -17,6 +17,8 @@
 * [[Hardware-Matrix]]
 * [[Roadmap]]
 * [[Profils]]
+* [[Modules-by-Profile]] 📦 lite / isp / full : ce qu'embarque chaque profil | [FR](Modules-by-Profile-FR)
+* [[Modules-by-Family]] 🗂️ les modules par famille | [FR](Modules-by-Family-FR)
 * [[DNS-Filtrage]]
 
 ### Soutenir
@@ -63,12 +65,16 @@
 * [[SOC]] 🎯 vues rassemblées | [FR](SOC-FR)
 * [[Actor-Intelligence]] 🕵️ acteurs, échelle de réponse | [FR](Actor-Intelligence-FR)
 * [[NAC]] 🔐 contrôle d'accès réseau | [FR](NAC-FR)
+* [[Webfilter]] 🧹 filtrage DNS par catégories et par appareil | [FR](Webfilter-FR)
+* [[Interceptor]] 🎯 supervision de l'inspection (sbxmitm, sbxwaf, nDPI) | [FR](Interceptor-FR)
+* [[Network-Modes]] 🌐 modes réseau, WAN, interfaces | [FR](Network-Modes-FR)
+* [[Caches-and-Mirrors]] 💾 caches de la box et dépôt APT local | [FR](Caches-and-Mirrors-FR)
 * [[Portal]] 🚪 portail de session | [FR](Portal-FR)
 * [[Certificates]] 📜 certificats | [FR](Certificates-FR)
 * [[Metrics]] 📊 mesures, sites, cartes, rapport PDF | [FR](Metrics-FR)
 * [[SBX-OS]] 🧩 le Hall en application | [FR](SBX-OS-FR)
 * [[Aurora-Design]] 🎨 design system admin | [FR](Aurora-Design-FR)
-* [[Admin-Panels-Gallery]] 🖼️ galerie des 28 pages | [FR](Admin-Panels-Gallery-FR)
+* [[Admin-Panels-Gallery]] 🖼️ galerie des 37 pages | [FR](Admin-Panels-Gallery-FR)
 * [[ThreatMesh]] 🛰️ blocklist souveraine (feeds + mesh, sans CAPI) | [FR](ThreatMesh-FR)
 * [[Modules|MODULES-EN]] 🇬🇧
 * [[MODULES-FR]] 🇫🇷

@@ -55,6 +55,11 @@ La **source unique** de l'aide des cartes est `packages/secubox-webos/api/aide_c
 | 🎙️ **Voix** | Studio vocal de l'usager. |
 | 🌐 **Mes sites** | Mosaïque des sites Metablogizer. |
 
+## États de la vue d'ensemble et ressources du Hall
+
+- **États** (`secubox-webos` 1.9.10) : la vue d'ensemble affichait « à l'arrêt » des modules qui répondent. Ceux montés en processus par l'agrégateur n'ont ni unité ni socket propres (HAProxy, DNS Guard, Hardening, Exposure, IP Blocklist, Interceptor). L'état tient désormais compte de la liste des modules montés (`/health` de l'agrégateur), lue hors de la boucle d'événements ; R-Level, page du Toolbox, suit l'état du Toolbox. Une unité réellement en échec reste une alarme, et si l'agrégateur est injoignable rien n'est déclaré en service à tort.
+- **Hall servi à l'adresse IP** (1.9.8 et 1.9.9) : sous `/hall/` à l'adresse IP (live amd64, première installation), le Hall appelait `/fonts/`, `/domaine.js`, `/lexie.js`, `/hall-logo.svg` et `/medaillons/` en chemins absolus, que le serveur par défaut servait par son repli `index.html` : polices rejetées, `SBX_DOMAINE` non défini. Ces ressources sont servies depuis le dossier du Hall, et la route est livrée aussi dans le répertoire que le serveur de l'adresse IP et d'administration inclut réellement.
+
 ## La règle des six catégories
 
 Le registre du Hall range chaque module dans l'une des **six catégories** (couleurs de la charte) : **Muraille** (`wall`), **Esprit** (`mind`), **Maillage** (`mesh`), **Accès** (`auth`), **Racine** (`root`), **Amorce** (`boot`). Dans chaque catégorie, les services sont triés alphabétiquement ; la vue système et le menu suivent le même tri. Voir [[MODULES-FR]].

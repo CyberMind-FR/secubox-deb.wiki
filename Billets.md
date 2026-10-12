@@ -132,6 +132,11 @@ The BBS can publish a thread as a billet. Billets knows nothing about the BBS (t
 
 ---
 
+## 🪟 Aurora portal and admin look (0.12.0)
+
+- **Operator portal `/billets/`**: redone in the Aurora style, in French, on the **real statistics** of the box's blog (`stats.json`): tiles, latest billets, reactions and administration links. If the blog cannot be reached, the page shows "—" and says so. Links are only set for `http(s)` (never `javascript:`). `?demo=1` and `?embed=1` are available.
+- **Blog administration dressed in Aurora**: dashboard, moderation, editing, login and password reset use a shared stylesheet (`billets-admin.css`), with the same classes, templates and routes as before; a system font stack replaces the remote font. The **public feed keeps its own identity**.
+
 ## 🟢 Prise en main (ROOT)
 
 ```bash
@@ -171,4 +176,4 @@ systemctl restart secubox-billets
 - [[MODULES-EN]] · [[Architecture]] · [[API-Reference]]
 - [[ToolBox]] 👁️ (WAF transparent qui route le vhost)
 - [[SBX-OS]] · [[Cartes-du-Hall]] (the Billets card) · [[Messagerie]]
-- `.claude/WEBUI-PANEL-GUIDELINES.md` — look & feel des panneaux admin
+- `WEBUI-PANEL-GUIDELINES.md` (main repository) — look & feel of the admin panels

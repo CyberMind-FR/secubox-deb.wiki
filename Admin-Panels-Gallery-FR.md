@@ -7,7 +7,7 @@
 
 # Galerie des pages d'administration
 
-[EN](Admin-Panels-Gallery) | [**FR**](Admin-Panels-Gallery-FR) | **Aurora** | galerie des 28 pages d'administration refondues
+[EN](Admin-Panels-Gallery) | [**FR**](Admin-Panels-Gallery-FR) | **Aurora** | galerie des 37 pages d'administration refondues
 
 > **Captures en DÉMONSTRATION.** Chaque image ci-dessous a été prise avec `?demo=1` : les données sont fictives et la page affiche elle-même un bandeau orange qui le dit. Aucune capture authentifiée d'une box réelle n'est publiée (adresses, noms d'appareils, empreintes). Les pages réelles affichent « — » quand une mesure manque.
 
@@ -45,6 +45,15 @@ Une entrée par page d'administration refondue dans le style commun **Aurora** :
 - Toolbox — Config
 - Actor Intelligence — Renseignement
 - Guardian (filtrage DNS)
+- NAC — Appareils et zones
+- Filtre web
+- Ad Guard
+- DNS Guard
+- Anomalies réseau
+- WireGuard
+- Interceptor
+- Modes réseau
+- Caches de la box
 
 ## WAF — Vue d'ensemble (le modèle)
 
@@ -326,6 +335,96 @@ Tableau de bord du filtrage DNS : tuiles, requêtes 24 h, types bloqués, appare
 |---|---|
 | ![Guardian (filtrage DNS) — bureau](images/aurora/guardian-bureau.webp) | ![Guardian (filtrage DNS) — mobile](images/aurora/guardian-mobile.webp) |
 
+## NAC — Appareils et zones
+
+`packages/secubox-nac/www/nac/index.html`
+
+Tuiles filtres (état, zone, connexion), appareils réels agrégés (NAC, DPI, DNS, Toolbox), comportement des zones, noms et services Bonjour.
+
+| Bureau | Mobile |
+|---|---|
+| ![NAC — Appareils et zones — bureau](images/aurora/nac-bureau.webp) | ![NAC — Appareils et zones — mobile](images/aurora/nac-mobile.webp) |
+
+## Filtre web
+
+`packages/secubox-webfilter/www/webfilter/index.html`
+
+Observation par catégorie, profils, exceptions par appareil, domaines toujours bloqués, application différée.
+
+| Bureau | Mobile |
+|---|---|
+| ![Filtre web — bureau](images/aurora/webfilter-bureau.webp) | ![Filtre web — mobile](images/aurora/webfilter-mobile.webp) |
+
+## Ad Guard
+
+`packages/secubox-ad-guard/www/ad-guard/index.html`
+
+Filtrage DNS : tuiles, requêtes, familles de domaines, blocage différé, confirmations intégrées.
+
+| Bureau | Mobile |
+|---|---|
+| ![Ad Guard — bureau](images/aurora/ad-guard-bureau.webp) | ![Ad Guard — mobile](images/aurora/ad-guard-mobile.webp) |
+
+## DNS Guard
+
+`packages/secubox-dns-guard/www/dns-guard/index.html`
+
+Garde DNS : anomalies, résolveur, état et actions.
+
+| Bureau | Mobile |
+|---|---|
+| ![DNS Guard — bureau](images/aurora/dns-guard-bureau.webp) | ![DNS Guard — mobile](images/aurora/dns-guard-mobile.webp) |
+
+## Anomalies réseau
+
+`packages/secubox-dns-guard/composants/network-anomaly/www/network-anomaly/index.html`
+
+Débits mesurés, lignes de base automatiques, classement des anomalies et détail.
+
+| Bureau | Mobile |
+|---|---|
+| ![Anomalies réseau — bureau](images/aurora/network-anomaly-bureau.webp) | ![Anomalies réseau — mobile](images/aurora/network-anomaly-mobile.webp) |
+
+## WireGuard
+
+`packages/secubox-wireguard/www/wireguard/index.html`
+
+Tunnels dépliables, pairs, trafic par tunnel, ajout de pair, confirmation avant de descendre un tunnel d'administration.
+
+| Bureau | Mobile |
+|---|---|
+| ![WireGuard — bureau](images/aurora/wireguard-bureau.webp) | ![WireGuard — mobile](images/aurora/wireguard-mobile.webp) |
+
+## Interceptor
+
+`packages/secubox-interceptor/www/interceptor/index.html`
+
+Supervision de l'inspection : moteurs sbxmitm et sbxwaf, activité, classes nDPI, cartes des entrées et sorties, exclusions.
+
+| Bureau | Mobile |
+|---|---|
+| ![Interceptor — bureau](images/aurora/interceptor-bureau.webp) | ![Interceptor — mobile](images/aurora/interceptor-mobile.webp) |
+
+## Modes réseau
+
+`packages/secubox-netmodes/www/netmodes/index.html`
+
+Mode jamais inventé (« inconnu »), interfaces, sortie Internet lue dans la route par défaut, détection matérielle, application confirmée.
+
+| Bureau | Mobile |
+|---|---|
+| ![Modes réseau — bureau](images/aurora/netmodes-bureau.webp) | ![Modes réseau — mobile](images/aurora/netmodes-mobile.webp) |
+
+## Caches de la box
+
+`packages/secubox-cdn/www/cdn/index.html`
+
+Taille, fichiers et activité de chaque cache réel de /var/cache/secubox ; dossier fermé = tiret ; politiques non appliquées signalées.
+
+| Bureau | Mobile |
+|---|---|
+| ![Caches de la box — bureau](images/aurora/cdn-bureau.webp) | ![Caches de la box — mobile](images/aurora/cdn-mobile.webp) |
+
 ## Voir aussi
 
 - [[Aurora-Design-FR]] — le design system derrière ces pages
@@ -333,3 +432,4 @@ Tableau de bord du filtrage DNS : tuiles, requêtes 24 h, types bloqués, appare
 - [[ToolBox]] — les pages du Toolbox
 - [[DPI-Vivant]] — DPI en direct
 - [[Profils]] — quel profil embarque quelles pages
+- [[Webfilter-FR]] · [[Interceptor-FR]] · [[Network-Modes-FR]] · [[Caches-and-Mirrors-FR]] — les pages ajoutées dans ce lot

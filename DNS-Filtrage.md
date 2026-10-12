@@ -27,6 +27,12 @@ Retire les publicités et les traceurs au niveau DNS, **par appareil** (télévi
 - **Capteur DNS d'Actor Intelligence** : une minuterie de 60 s ne dépose un signalement vers actord que pour un domaine **malveillant ou anormal**, jamais pour une requête ordinaire. Règles : domaine de la liste de l'opérateur, DGA, tunnel DNS, dérive d'un domaine connu, et **détournement** d'un domaine normal vers un réseau inattendu (référence apprise en silence pendant 3 jours). L'appareil est la source ; seul le domaine enregistré est conservé.
 - **Seule porte root** : `secubox-adguard-tv` (`apply` / `disable` / `status`), qui revalide l'état et exécute `unbound-checkconf` avant de garder le changement.
 
+### Le panneau Aurora `/ad-guard/`
+
+![Ad Guard](images/aurora/ad-guard-bureau.webp)
+
+Depuis `secubox-ad-guard` 1.12.0, la page est refaite au profil Aurora : tuiles, onglets en pastilles, familles de blocage en pastilles de filtre, libellés en français. Toutes les actions et le balisage sont conservés. Les fenêtres `confirm()`, `prompt()` et `alert()`, ignorées par le navigateur du Hall, sont remplacées par des dialogues intégrés à la page ; les noms de domaine, motifs et noms d'appareil venus de l'API sont échappés avant insertion. La page offre une démonstration (`?demo=1`), `?embed=1` et annonce sa hauteur à l'hôte.
+
 ### Guardian : le tableau de bord du réseau domestique
 
 ![Guardian](images/aurora/guardian-bureau.webp)
@@ -51,6 +57,8 @@ Le panneau `/dns-guard/` (page « Garde DNS ») montre :
 
 Actions du puits, chacune avec confirmation intégrée : **Synchroniser** (recompile les listes et réécrit Unbound, environ une minute), **Activer / Désactiver**, **activer ou couper une source de filtres**, **ajouter ou retirer un domaine en liste blanche** (jamais bloqué), **exempter ou rétablir un client** (il contourne le puits). Le bouton « Block » de l'ancienne page, qui visait une route inexistante, n'a pas été repris.
 
+Depuis la 1.4.0, la page est refaite au profil Aurora (`secubox-dns-guard` 1.4.x) ; les actions du puits sont reprises à l'identique, avec confirmation intégrée.
+
 Les compteurs viennent des mesures DNS d'ad-guard et de l'état du puits : le blocage réel vit dans Unbound. Le puits ne distingue pas malware et phishing, ces deux champs restent donc vides.
 
 ## network-anomaly : la normale du réseau
@@ -67,6 +75,8 @@ Composant de dns-guard (mêmes URL, mêmes unités). Chaque mesure du réseau es
 
 La gravité est `medium` au-delà du seuil, `high` au-delà de 1,5 fois le seuil, `critical` au-delà de 2 fois.
 
+- **Lignes de base automatiques** (1.4.2) : le passage planifié les construit lui-même avant la détection (30 échantillons au moins) et les rafraîchit toutes les heures ; l'API relit le fichier écrit par ce processus. Avant, seul un appel manuel les construisait, et sans elles la détection ne pouvait jamais alerter.
+- **Des débits, pas des compteurs** (1.4.3) : les octets d'interface et les requêtes DNS totales sont des compteurs cumulatifs, qui dépassent en permanence une ligne de base. Ils deviennent des débits (octets/s, requêtes/s) avant stockage et détection ; une remise à zéro du compteur ou un trou de mesure ne donne pas de débit. La page affiche les débits (Kio/s…). Les anciens historiques de compteurs et leurs lignes de base sont retirés au premier passage.
 - **Collecteur** : `secubox-network-anomaly-collecte.timer` lance un passage **chaque minute** (mesure, historique, alertes). Avant la 1.3.1, rien ne se déclenchait sans appel manuel : la page restait vide et les lignes de base ne se construisaient jamais. Un échec est écrit sur stderr et sort en erreur.
 - **Panneau** `/network-anomaly/` : état du collecteur, histogramme des anomalies sur 24 h, répartition par type et gravité, classement par score avec détail, tableau des **lignes de base** (moyenne, écart-type, min, max).
 - **Action conservée** : *Acquitter* une anomalie (marquée traitée dans le journal des alertes, sans retour arrière). Routes : `GET /alerts`, `POST /alerts/{id}/acknowledge`, `GET /baselines`, `POST /baselines/update`.
@@ -79,7 +89,8 @@ Classe les requêtes DNS par catégorie : **adulte**, **jeux d'argent**, **phish
 - **Profils** : par catégorie, `observe` ou `block`, plus une liste d'autorisations.
 - **Appareils** : rattachés à un profil par adresse MAC, avec exceptions. Les appareils gérés par ad-guard sont exclus en v1.
 - **Application** : la configuration est écrite par l'API, puis appliquée par un contrôleur root déclenché par fichier (jamais par sudo). Unbound est rechargé, ce qui coupe le DNS une dizaine de secondes ; un retour arrière automatique rétablit l'ancien fichier octet pour octet si le contrôle échoue. Les changements de listes sont rechargés une fois par nuit vers 4 h.
-- Panneau : `/webfilter/` (onglets Observation, Profils, Appareils, Appliquer).
+- **Domaines toujours bloqués** (0.4.0) : un profil et un appareil peuvent porter une liste `bloque`, refusée même quand la catégorie qui la liste est en `observe`.
+- Panneau : `/webfilter/` (Aurora depuis la 0.3.0). Page dédiée : [[Webfilter-FR]].
 
 ## dns-lan : noms du réseau local
 
@@ -87,4 +98,4 @@ Fournit à Unbound les noms et zones du réseau local à partir d'un fichier de 
 
 ## Voir aussi
 
-[[Profils]], [[WAF]], [[NAC]], [[ToolBox]] (l'interrupteur Ad-Guard de l'onglet Pubs), [[Admin-Panels-Gallery-FR]].
+[[Profils]], [[Webfilter-FR]], [[WAF]], [[NAC]], [[ToolBox]] (l'interrupteur Ad-Guard de l'onglet Pubs), [[Admin-Panels-Gallery-FR]].

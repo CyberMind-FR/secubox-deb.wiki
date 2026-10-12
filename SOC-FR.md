@@ -99,6 +99,10 @@ rapports. Son webui a été refait au style Aurora (lecture seule, `?embed=1`,
 
 ![Threats](images/aurora/threats-bureau.webp)
 
+**Bannir 30 jours** (`secubox-threats` 1.5.0) : la page propose un bouton par adresse **publique** des alertes et des indicateurs IP, avec une confirmation intégrée à la page (jamais `confirm()`). Il appelle le `POST /api/v1/waf/ban` existant (durée `30d`), validé par `wafctl`, qui refuse toujours les adresses privées et locales ; un refus du serveur ou une session manquante sont dits tels quels et le bouton reste utilisable. Aucune adresse privée n'est proposée. C'est la seule écriture de la page.
+
+La page [[Interceptor-FR]] la complète avec des cartes des destinations de sortie et de l'origine des visiteurs.
+
 ## Voir aussi
 
-[[WAF-FR]] · [[Actor-Intelligence-FR]] · [[DPI-Vivant]] · [[Profils]] · [[Cartes-du-Hall]] · [SOC](SOC)
+[[WAF-FR]] · [[Interceptor-FR]] · [[Actor-Intelligence-FR]] · [[DPI-Vivant]] · [[Profils]] · [[Cartes-du-Hall]] · [SOC](SOC)

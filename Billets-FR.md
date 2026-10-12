@@ -82,6 +82,11 @@ Le BBS peut publier un fil en billet. Billets ignore que le BBS existe (le BBS a
 - les messages locaux d'un fil public ne sont pas transmis ; les images sont ré-encodées (EXIF retiré) ;
 - republier **met à jour** le billet existant au lieu d'en créer un autre ; dépublier le retire.
 
+## Portail Aurora et administration habillée (0.12.0)
+
+- **Portail opérateur `/billets/`** : refait au profil Aurora, en français, sur les **statistiques réelles** du blog de la box (`stats.json`) : tuiles, derniers billets, réactions et liens d'administration. Blog injoignable : la page affiche « — » et le dit. Les liens ne sont posés qu'en `http(s)` (jamais `javascript:`). `?demo=1` et `?embed=1` sont disponibles.
+- **Administration du blog habillée en Aurora** : tableau de bord, modération, édition, connexion et réinitialisation du mot de passe partagent une feuille de style (`billets-admin.css`), avec les mêmes classes, gabarits et routes qu'avant ; une pile de polices système remplace la police distante. Le **fil public garde sa propre identité**.
+
 ## Prise en main
 
 ```bash
@@ -106,4 +111,4 @@ systemctl restart secubox-billets
 
 ## Voir aussi
 
-[[MODULES-FR]] · [[Architecture]] · [[API-Reference-FR]] · [[ToolBox]] · [[SBX-OS-FR]] · [[Cartes-du-Hall]] · [[Messagerie]]
+[[MODULES-FR]] · [[Architecture]] · [[API-Reference-FR]] · [[ToolBox]] · [[SBX-OS-FR]] · [[Cartes-du-Hall]] · [[Messagerie]] · [[Admin-Panels-Gallery-FR]]

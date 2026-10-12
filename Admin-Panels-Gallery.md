@@ -7,7 +7,7 @@
 
 # Admin Panels Gallery
 
-[**EN**](Admin-Panels-Gallery) | [FR](Admin-Panels-Gallery-FR) | **Aurora** | gallery of the 28 redesigned administration pages
+[**EN**](Admin-Panels-Gallery) | [FR](Admin-Panels-Gallery-FR) | **Aurora** | gallery of the 37 redesigned administration pages
 
 > **DEMONSTRATION screenshots.** Every image below was captured with `?demo=1`: the data is fictitious and the page itself shows an orange banner saying so. No authenticated capture of a real box is published (addresses, device names, fingerprints). Real pages show "—" where a measurement is missing.
 
@@ -45,6 +45,15 @@ One entry per administration page redesigned in the common **Aurora** style: wha
 - Toolbox — Config
 - Actor Intelligence
 - Guardian (DNS filtering)
+- NAC — Devices and zones
+- Web filter
+- Ad Guard
+- DNS Guard
+- Network anomalies
+- WireGuard
+- Interceptor
+- Network modes
+- Box caches
 
 ## WAF — Overview (the model)
 
@@ -326,6 +335,96 @@ DNS filtering dashboard: tiles, 24 h queries, blocked types, devices.
 |---|---|
 | ![Guardian (DNS filtering) — desktop](images/aurora/guardian-bureau.webp) | ![Guardian (DNS filtering) — mobile](images/aurora/guardian-mobile.webp) |
 
+## NAC — Devices and zones
+
+`packages/secubox-nac/www/nac/index.html`
+
+Filter tiles (state, zone, connection), real devices aggregated (NAC, DPI, DNS, Toolbox), zone behaviour, Bonjour names and services.
+
+| Desktop | Mobile |
+|---|---|
+| ![NAC — Devices and zones — desktop](images/aurora/nac-bureau.webp) | ![NAC — Devices and zones — mobile](images/aurora/nac-mobile.webp) |
+
+## Web filter
+
+`packages/secubox-webfilter/www/webfilter/index.html`
+
+Observation by category, profiles, per-device exceptions, always-blocked domains, deferred application.
+
+| Desktop | Mobile |
+|---|---|
+| ![Web filter — desktop](images/aurora/webfilter-bureau.webp) | ![Web filter — mobile](images/aurora/webfilter-mobile.webp) |
+
+## Ad Guard
+
+`packages/secubox-ad-guard/www/ad-guard/index.html`
+
+DNS filtering: tiles, queries, domain families, deferred blocking, inline confirmations.
+
+| Desktop | Mobile |
+|---|---|
+| ![Ad Guard — desktop](images/aurora/ad-guard-bureau.webp) | ![Ad Guard — mobile](images/aurora/ad-guard-mobile.webp) |
+
+## DNS Guard
+
+`packages/secubox-dns-guard/www/dns-guard/index.html`
+
+DNS guard: anomalies, resolver, state and actions.
+
+| Desktop | Mobile |
+|---|---|
+| ![DNS Guard — desktop](images/aurora/dns-guard-bureau.webp) | ![DNS Guard — mobile](images/aurora/dns-guard-mobile.webp) |
+
+## Network anomalies
+
+`packages/secubox-dns-guard/composants/network-anomaly/www/network-anomaly/index.html`
+
+Measured rates, automatic baselines, anomaly ranking and detail.
+
+| Desktop | Mobile |
+|---|---|
+| ![Network anomalies — desktop](images/aurora/network-anomaly-bureau.webp) | ![Network anomalies — mobile](images/aurora/network-anomaly-mobile.webp) |
+
+## WireGuard
+
+`packages/secubox-wireguard/www/wireguard/index.html`
+
+Collapsible tunnels, peers, traffic per tunnel, peer creation, confirmation before taking an administration tunnel down.
+
+| Desktop | Mobile |
+|---|---|
+| ![WireGuard — desktop](images/aurora/wireguard-bureau.webp) | ![WireGuard — mobile](images/aurora/wireguard-mobile.webp) |
+
+## Interceptor
+
+`packages/secubox-interceptor/www/interceptor/index.html`
+
+Inspection supervision: sbxmitm and sbxwaf engines, activity, nDPI classes, input and output maps, exclusions.
+
+| Desktop | Mobile |
+|---|---|
+| ![Interceptor — desktop](images/aurora/interceptor-bureau.webp) | ![Interceptor — mobile](images/aurora/interceptor-mobile.webp) |
+
+## Network modes
+
+`packages/secubox-netmodes/www/netmodes/index.html`
+
+Mode never invented ("unknown"), interfaces, Internet exit read from the default route, hardware detection, confirmed application.
+
+| Desktop | Mobile |
+|---|---|
+| ![Network modes — desktop](images/aurora/netmodes-bureau.webp) | ![Network modes — mobile](images/aurora/netmodes-mobile.webp) |
+
+## Box caches
+
+`packages/secubox-cdn/www/cdn/index.html`
+
+Size, files and activity of each real cache under /var/cache/secubox; closed folder = dash; unapplied policies flagged.
+
+| Desktop | Mobile |
+|---|---|
+| ![Box caches — desktop](images/aurora/cdn-bureau.webp) | ![Box caches — mobile](images/aurora/cdn-mobile.webp) |
+
 ## See also
 
 - [[Aurora-Design]] — the design system behind these pages
@@ -333,3 +432,4 @@ DNS filtering dashboard: tiles, 24 h queries, blocked types, devices.
 - [[ToolBox]] — the Toolbox pages
 - [[DPI-Vivant]] — live DPI
 - [[Profils]] — which profile ships which pages
+- [[Webfilter]] · [[Interceptor]] · [[Network-Modes]] · [[Caches-and-Mirrors]] — the pages added in this batch

@@ -94,6 +94,10 @@ former AI-insights component. It is a module of its own, beside the SOC.
 
 ![Threats](images/aurora/threats-bureau.webp)
 
+**Ban for 30 days** (`secubox-threats` 1.5.0): the page shows one button per **public** address of the alerts and of the IP indicators, with an in-page confirmation (never `confirm()`). It calls the existing `POST /api/v1/waf/ban` (duration `30d`), validated by `wafctl`, which still refuses private and local addresses; a server refusal or a missing session is reported as is and the button stays usable. No private address is ever offered. This is the only write of the page.
+
+The [[Interceptor]] page complements it with maps of where traffic goes out to and where visitors come from.
+
 ## See also
 
-[[WAF]] · [[Actor-Intelligence]] · [[DPI-Vivant]] · [[Profils]] · [[Cartes-du-Hall]] · [SOC-FR](SOC-FR)
+[[WAF]] · [[Interceptor]] · [[Actor-Intelligence]] · [[DPI-Vivant]] · [[Profils]] · [[Cartes-du-Hall]] · [SOC-FR](SOC-FR)

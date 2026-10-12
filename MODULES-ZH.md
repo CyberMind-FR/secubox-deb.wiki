@@ -333,7 +333,7 @@ Mesh网络域名解析
 
 **功能:** 恶意软件拦截, 钓鱼防护, 分析, 白名单
 
-![DNS Guard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dns-guard.png)
+![DNS Guard](images/aurora/dns-guard-bureau.webp)
 
 #### 🌐 DNS Provider
 
@@ -349,7 +349,7 @@ AdGuard Home DNS拦截
 
 **功能:** 广告拦截, 追踪保护, 家长控制, 统计
 
-![AdGuard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/ad-guard.png)
+![AdGuard](images/aurora/ad-guard-bureau.webp)
 
 ---
 
@@ -369,7 +369,7 @@ AdGuard Home DNS拦截
 
 **功能:** 世界时钟, 威胁地图, 工单系统, P2P情报, 告警
 
-![Security Operations Center](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/soc.png)
+![Security Operations Center](images/aurora/soc-guardian-bureau.webp)
 
 
 #### 📈 System Metrics
@@ -378,7 +378,7 @@ AdGuard Home DNS拦截
 
 **功能:** CPU/内存, 网络统计, 磁盘I/O, 历史数据
 
-![System Metrics](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/metrics.png)
+![System Metrics](images/aurora/metrics-index-bureau.webp)
 
 #### ⚙️ Admin Panel
 
@@ -554,7 +554,7 @@ Usenet/NNTP客户端
 
 **功能:** 协议检测, 应用识别, 流量分析, 统计
 
-![Deep Packet Inspection](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/dpi.png)
+![Deep Packet Inspection](images/aurora/dpi-vue-bureau.webp)
 
 #### 🔬 nDPId
 
@@ -562,7 +562,7 @@ Usenet/NNTP客户端
 
 **功能:** 协议检测, 流量跟踪, JSON API, 实时
 
-![nDPId](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/ndpid.png)
+![nDPId](images/aurora/ndpid-flux-bureau.webp)
 
 #### 📱 Device Intelligence
 
@@ -630,7 +630,7 @@ Usenet/NNTP客户端
 
 **功能:** 路由模式, 桥接模式, AP模式, VLAN
 
-![Network Modes](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/netmodes.png)
+![Network Modes](images/aurora/netmodes-bureau.webp)
 
 #### 📊 QoS Manager
 
@@ -662,7 +662,7 @@ TC/CAKE流量整形
 
 **功能:** 缓存管理, 清除, 统计, 边缘规则
 
-![CDN Cache](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/cdn.png)
+![CDN Cache](images/aurora/cdn-bureau.webp)
 
 #### 🏗️ Virtual Hosts
 
@@ -702,7 +702,7 @@ Nginx虚拟主机管理
 
 **功能:** 流量基线, 异常告警, ML检测, 可视化
 
-![Network Anomaly](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/network-anomaly.png)
+![Network Anomaly](images/aurora/network-anomaly-bureau.webp)
 
 #### 📶 Modem Manager
 
@@ -834,7 +834,7 @@ RSS/Atom订阅聚合器
 
 **功能:** OWASP规则, 自定义规则, 请求日志
 
-![Web Application Firewall](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/waf.png)
+![Web Application Firewall](images/aurora/waf-vue-bureau.webp)
 
 #### 🔥 Vortex Firewall
 
@@ -874,7 +874,7 @@ RSS/Atom订阅聚合器
 
 **功能:** 设备控制, MAC过滤, 隔离, VLAN分配
 
-![Network Access Control](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/nac.png)
+![Network Access Control](images/aurora/nac-bureau.webp)
 
 #### 🚫 IP Block Manager
 
@@ -898,7 +898,7 @@ MAC地址访问控制
 
 **功能:** 数据包捕获, 协议分析, 会话跟踪, 取证
 
-![Traffic Interceptor](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/interceptor.png)
+![Traffic Interceptor](images/aurora/interceptor-bureau.webp)
 
 #### 🍪 Cookie Manager
 
@@ -914,7 +914,7 @@ Cookie和会话安全管理
 
 **功能:** 威胁源, 攻击时间线, 严重级别, 关联
 
-![Threat Dashboard](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/threats.png)
+![Threat Dashboard](images/aurora/threats-bureau.webp)
 
 
 #### 🔴 CVE Triage
@@ -979,7 +979,7 @@ ACME / TLS 证书管理器
 
 **功能:** 强制门户, R0-R4 等级, 追踪器暴露, Tor 出口
 
-![ToolBoX (Cabine)](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/toolbox.png)
+![ToolBoX (Cabine)](images/aurora/toolbox-apercu-bureau.webp)
 
 ---
 
@@ -1051,7 +1051,7 @@ APT镜像管理
 
 **功能:** 镜像同步, 带宽, 计划, 缓存
 
-![Mirror Manager](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/mirror.png)
+![Mirror Manager](images/aurora/cdn-bureau.webp)
 
 #### 📀 System Cloner
 
@@ -1103,7 +1103,7 @@ APT镜像管理
 
 **功能:** 节点管理, 二维码, 流量统计, 多隧道
 
-![WireGuard VPN](https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/screenshots/vm/wireguard.png)
+![WireGuard VPN](images/aurora/wireguard-bureau.webp)
 
 #### 🕸️ Mesh Network
 
