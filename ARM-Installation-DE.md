@@ -205,6 +205,7 @@ Wenn das Image auf der SD-Karte statt USB ist:
 - **RAM**: 4GB (kann größere Images halten)
 - **Netzwerk**: Mehrere 10GbE + GbE Ports
 - **SATA**: Kann auch auf SATA-Laufwerk installieren
+- **Tow-Boot / Wiederherstellung**: [[MOCHAbin-Tow-Boot-Install]] · [[MOCHAbin-Recovery]] (EN/FR)
 
 ```bash
 # MOCHAbin: Auf SATA statt eMMC flashen

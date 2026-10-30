@@ -42,6 +42,8 @@
 * [[Installation]] | [FR](Installation-FR) | [DE](Installation-DE) | [中文](Installation-ZH)
 * [[ARM-Installation]] | [FR](ARM-Installation-FR) | [DE](ARM-Installation-DE) | [中文](ARM-Installation-ZH)
 * [[Netboot-Install]] 🔧 MOCHAbin netboot + signed install
+* [[MOCHAbin-Tow-Boot-Install]] ⚡ MOCHAbin première installation Tow-Boot | [FR](MOCHAbin-Tow-Boot-Install-FR)
+* [[MOCHAbin-Recovery]] 🔧 MOCHAbin récupération UART, cavaliers | [FR](MOCHAbin-Recovery-FR)
 * [[ESPRESSObin]] | [FR](ESPRESSObin-FR) | [DE](ESPRESSObin-DE) | [中文](ESPRESSObin-ZH)
 * [[Eye-Remote]] 📡
 * [[Android-ToolBox]] 📱 one-tap R3

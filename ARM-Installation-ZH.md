@@ -205,6 +205,7 @@ Saving Environment to SPI Flash... done
 - **内存**：4GB（可以容纳更大的镜像）
 - **网络**：多个 10GbE + GbE 端口
 - **SATA**：也可以安装到 SATA 驱动器
+- **Tow-Boot / 恢复**：[[MOCHAbin-Tow-Boot-Install]] · [[MOCHAbin-Recovery]]（EN/FR）
 
 ```bash
 # MOCHAbin: Flash to SATA instead of eMMC
