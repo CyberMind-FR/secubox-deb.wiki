@@ -118,7 +118,6 @@ Chaque module expose une API FastAPI sur socket Unix :
 
 ```
 /run/secubox/hub.sock      → /api/v1/hub/*
-/run/secubox/crowdsec.sock → /api/v1/crowdsec/*
 /run/secubox/wireguard.sock → /api/v1/wireguard/*
 ...
 ```

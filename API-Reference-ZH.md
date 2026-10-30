@@ -113,28 +113,6 @@ curl https://localhost/api/v1/hub/status \
 
 ## 安全模块
 
-### CrowdSec API (`/api/v1/crowdsec/`)
-
-入侵检测与防御。
-
-| 端点 | 方法 | 认证 | 描述 |
-|------|------|------|------|
-| `/components` | GET | 否 | 系统组件 |
-| `/decisions` | GET | 是 | 活动决策（封禁） |
-| `/alerts` | GET | 是 | 安全告警 |
-| `/bouncers` | GET | 是 | Bouncer 状态 |
-| `/ban` | POST | 是 | 封禁 IP 地址 |
-| `/unban` | POST | 是 | 解封 IP 地址 |
-| `/nftables` | GET | 是 | nftables 统计 |
-
-#### 封禁 IP 示例
-```bash
-curl -X POST https://localhost/api/v1/crowdsec/ban \
-  -H 'Authorization: Bearer <token>' \
-  -H 'Content-Type: application/json' \
-  -d '{"ip":"192.168.1.100","duration":"24h","reason":"手动"}'
-```
-
 ### WAF API (`/api/v1/waf/`)
 
 Web 应用防火墙，300+ 规则。

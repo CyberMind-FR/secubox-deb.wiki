@@ -97,25 +97,6 @@ secubox-netdiag
    ip addr show eth0
    ```
 
-### CrowdSec ne bloque pas
-
-**Solutions :**
-
-   ```bash
-   systemctl status crowdsec
-   cscli metrics
-   ```
-
-2. Verifier les bouncers :
-   ```bash
-   cscli bouncers list
-   ```
-
-3. Verifier les decisions :
-   ```bash
-   cscli decisions list
-   ```
-
 ### WireGuard ne se connecte pas
 
 **Solutions :**

@@ -19,7 +19,6 @@ SecuBox uses TOML configuration files located in `/etc/secubox/`.
 /etc/secubox/
 ├── secubox.toml          # Main configuration
 ├── modules/              # Per-module configs
-│   ├── crowdsec.toml
 │   ├── wireguard.toml
 │   ├── dpi.toml
 │   └── ...
@@ -51,7 +50,6 @@ dhcp_range_end = "192.168.1.200"
 [security]
 firewall_enabled = true
 default_policy = "drop"
-crowdsec_enabled = true
 waf_enabled = true
 
 [services]
@@ -64,24 +62,6 @@ ssh_port = 22
 ## Module Configuration
 
 Each module has its own configuration file in `/etc/secubox/modules/`.
-
-### Example: CrowdSec
-
-```toml
-# /etc/secubox/modules/crowdsec.toml
-[crowdsec]
-enabled = true
-api_url = "http://127.0.0.1:8080"
-log_level = "info"
-
-[bouncers]
-firewall = true
-nginx = true
-
-[scenarios]
-ssh_bruteforce = true
-http_bad_user_agent = true
-```
 
 ### Example: WireGuard
 

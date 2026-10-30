@@ -97,25 +97,6 @@ secubox-netdiag
    ip addr show eth0
    ```
 
-### CrowdSec 未阻止攻击
-
-**解决方案:**
-
-   ```bash
-   systemctl status crowdsec
-   cscli metrics
-   ```
-
-2. 检查 bouncer:
-   ```bash
-   cscli bouncers list
-   ```
-
-3. 检查决策:
-   ```bash
-   cscli decisions list
-   ```
-
 ### WireGuard 无法连接
 
 **解决方案:**

@@ -132,7 +132,6 @@ Pre-configured SecuBox environment for:
 ├── var/
 │   └── lib/
 │       └── secubox/         # Application state
-│           ├── crowdsec/
 │           ├── haproxy/
 │           ├── wireguard/
 │           └── dpi/

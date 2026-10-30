@@ -14,9 +14,9 @@
 ![ThreatMesh — votre réseau de vigilance de quartier pour l'internet](images/threatmesh-poster-fr.png)
 
 ThreatMesh est la couche SecuBox qui **bloque automatiquement les adresses
-internet malveillantes connues** — née après que l'API centrale de CrowdSec
-(CAPI) a blacklisté l'IP de notre box puis fait payer le déblocage. Elle
-remplace cette dépendance centrale par des **listes publiques auto-sourcées**
+internet malveillantes connues** — conçue pour qu'aucun fournisseur central ne
+puisse blacklister l'IP de votre box ni faire payer le déblocage. Elle
+repose sur des **listes publiques auto-sourcées**
 plus un **partage d'astuces pair-à-pair** entre vos propres box. Vous possédez
 toute la chaîne, de bout en bout.
 
@@ -64,9 +64,6 @@ refuse tout ce qui y figure.
 | **Payer** pour être débanni | **Gratuit, pour toujours** |
 | Vous dépendez d'eux | **Vous possédez toute la chaîne** |
 
-Le moteur de détection hors-ligne de CrowdSec (LAPI) est conservé — seul le flux
-central toxique (CAPI) est abandonné.
-
 ---
 
 ## 🔍 Sous le capot
@@ -82,7 +79,7 @@ central toxique (CAPI) est abandonné.
 Les feeds publics agrégés contiennent beaucoup d'entrées bruyantes à source
 unique. ThreatMesh **n'applique le blocage** que si une IP est **corroborée par
 ≥ 2 sources** *ou* provient d'un **feed curé de haute confiance** (poids ≥ 80).
-Le reste reste *visible mais non bloqué*. Les décisions locales de CrowdSec et le
+Le reste reste *visible mais non bloqué*. Les décisions locales et le
 DNS-guard sont toujours appliqués.
 
 Réglage via variables d'env sur `secubox-blacklist-sync` :

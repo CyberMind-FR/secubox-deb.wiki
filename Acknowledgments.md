@@ -148,7 +148,6 @@ Projets libres sur lesquels SecuBox-Deb s'appuie.
 
 Debian Project          — Base OS, packaging system
 Marvell / GlobalScale   — Armada SoCs, device trees mainline
-CrowdSec                — Community-driven security engine
 Suricata                — IDS/IPS engine
 nftables                — Modern Linux firewall
 FastAPI                 — Python web framework

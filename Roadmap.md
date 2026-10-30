@@ -29,7 +29,7 @@
 | 🛡️ Pare-feu et WAF | nftables en `DEFAULT DROP`, `sbxwaf` (WAF en Go) devant tout le trafic web, HAProxy TLS 1.3 en frontal, bannissement natif nftables, empreintes d'outils et campagnes de scanners |
 | 🧹 DNS | Unbound ; **ad-guard** (publicités et traceurs, par appareil, TV et streamers) ; **webfilter** (catégories adulte, jeux d'argent, phishing/malware, profils et appareils, observation par défaut) ; `dns-lan` (noms du réseau local) ; DNS Guard |
 | 🔐 Accès | WireGuard avec enrôlement par QR, authentification avec 2FA administrateur, NAC |
-| 🕵️ Détection | DPI (nDPI 6.x), sentinelle, apprentissage C2, anti-rootkit, CrowdSec en mode souverain |
+| 🕵️ Détection | DPI (nDPI 6.x), sentinelle, apprentissage C2, anti-rootkit, bans automatiques et threatmesh entre box |
 | 🧅 Réseau privé | Tor (passerelle transparente `.onion`), maillage `wg-mesh`, annuaire Gondwana à trois nœuds, fédération P2P |
 | 🧰 Toolbox | Niveaux d'interception par appareil (off, passif, actif, réel) avec le moteur Go `sbxmitm` |
 | ☁️ Services souverains | Nextcloud, messagerie (Maildir, Sieve, ClamAV), Gitea, Jellyfin, PeerTube, Podcaster, radio, BBS, billets, publication de sites (metablogizer), Zigbee, Meshtastic, YouTube SAS — chacun dans son conteneur LXC |

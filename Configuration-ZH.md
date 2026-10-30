@@ -19,7 +19,6 @@ SecuBox 使用位于 `/etc/secubox/` 目录下的 TOML 配置文件。
 /etc/secubox/
 ├── secubox.toml          # 主配置文件
 ├── modules/              # 各模块配置
-│   ├── crowdsec.toml
 │   ├── wireguard.toml
 │   ├── dpi.toml
 │   └── ...
@@ -51,7 +50,6 @@ dhcp_range_end = "192.168.1.200"
 [security]
 firewall_enabled = true
 default_policy = "drop"
-crowdsec_enabled = true
 waf_enabled = true
 
 [services]
@@ -64,24 +62,6 @@ ssh_port = 22
 ## 模块配置
 
 每个模块在 `/etc/secubox/modules/` 目录下都有自己的配置文件。
-
-### 示例：CrowdSec
-
-```toml
-# /etc/secubox/modules/crowdsec.toml
-[crowdsec]
-enabled = true
-api_url = "http://127.0.0.1:8080"
-log_level = "info"
-
-[bouncers]
-firewall = true
-nginx = true
-
-[scenarios]
-ssh_bruteforce = true
-http_bad_user_agent = true
-```
 
 ### 示例：WireGuard
 

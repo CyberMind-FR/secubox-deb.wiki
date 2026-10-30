@@ -113,28 +113,6 @@ Administration et diagnostics système.
 
 ## Modules Sécurité
 
-### API CrowdSec (`/api/v1/crowdsec/`)
-
-Détection et prévention d'intrusions.
-
-| Endpoint | Méthode | Auth | Description |
-|----------|---------|------|-------------|
-| `/components` | GET | Non | Composants système |
-| `/decisions` | GET | Oui | Décisions actives (bans) |
-| `/alerts` | GET | Oui | Alertes sécurité |
-| `/bouncers` | GET | Oui | Statut bouncers |
-| `/ban` | POST | Oui | Bannir adresse IP |
-| `/unban` | POST | Oui | Débannir adresse IP |
-| `/nftables` | GET | Oui | Statistiques nftables |
-
-#### Exemple Bannir IP
-```bash
-curl -X POST https://localhost/api/v1/crowdsec/ban \
-  -H 'Authorization: Bearer <token>' \
-  -H 'Content-Type: application/json' \
-  -d '{"ip":"192.168.1.100","duration":"24h","reason":"manuel"}'
-```
-
 ### API WAF (`/api/v1/waf/`)
 
 Pare-feu applicatif web avec 300+ règles.

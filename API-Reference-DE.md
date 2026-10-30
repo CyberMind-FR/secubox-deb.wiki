@@ -135,22 +135,6 @@ Systemadministration und Diagnose.
 
 ## Sicherheits-Module
 
-### CrowdSec API (`/api/v1/crowdsec/`)
-
-Intrusion Detection und Prevention.
-
-| Endpunkt | Methode | Auth | Beschreibung |
-|----------|---------|------|--------------|
-| `/metrics` | GET | Ja | Verarbeitete Ereignisse, Entscheidungen |
-| `/decisions` | GET | Ja | Aktive Sperrentscheidungen |
-| `/alerts` | GET | Ja | Aktuelle Sicherheitswarnungen |
-| `/bouncers` | GET | Ja | Registrierte Bouncers |
-| `/machines` | GET | Ja | Registrierte Maschinen |
-| `/collections` | GET | Ja | Installierte Sammlungen |
-| `/scenarios` | GET | Ja | Aktive Szenarien |
-| `/ban` | POST | Ja | IP manuell sperren |
-| `/unban` | POST | Ja | IP entsperren |
-
 ### WAF API (`/api/v1/waf/`)
 
 Web Application Firewall.

@@ -14,8 +14,8 @@
 ![ThreatMesh — your own neighborhood watch for the internet](images/threatmesh-poster.png)
 
 ThreatMesh is the SecuBox layer that automatically **blocks known-bad internet
-addresses** on its own — built after CrowdSec's central API (CAPI) IP-blocklisted
-our box and paywalled the un-blocking. It replaces that central dependency with
+addresses** on its own — built so that no central provider can IP-blocklist
+your box or paywall the un-blocking. It relies on
 **self-sourced public lists** plus **peer-to-peer tip sharing** between your own
 boxes. You own the whole thing end to end.
 
@@ -59,9 +59,6 @@ Think of your SecuBox as a **house with a smart doorman**. The doorman keeps one
 | **Pay** to get un-banned | **Free, forever** |
 | You depend on them | **You own the whole pipeline** |
 
-CrowdSec's offline detection engine (LAPI) is kept — only the toxic central feed
-(CAPI) is dropped.
-
 ---
 
 ## 🔍 Under the hood
@@ -77,7 +74,7 @@ CrowdSec's offline detection engine (LAPI) is kept — only the toxic central fe
 Aggregated public feeds carry many noisy single-source entries. ThreatMesh
 **only enforces** an IP that is **corroborated by ≥ 2 sources** *or* comes from a
 **curated high-trust feed** (weight ≥ 80). The rest stay *visible but not
-blocked*. CrowdSec local decisions + DNS-guard are always enforced.
+blocked*. Local decisions + DNS-guard are always enforced.
 
 Tune via env on `secubox-blacklist-sync`:
 
