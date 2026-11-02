@@ -32,7 +32,7 @@ SecuBox-Deb fonctionne sur du matériel que vous possédez ou achetez directemen
 
 | Carte | SoC | RAM | Réseau | Prix | Statut | Notes |
 |-------|-----|-----|--------|------|--------|-------|
-| [**MOCHAbin**](https://globalscaletechnologies.com/product/mochabin/) | Armada 7040 | 4 GB | 4× GbE + 10GbE SFP+ | ~350 € | ![Tested](https://img.shields.io/badge/-tested-0A5840?style=flat-square) | Cible principale Full |
+| [**MOCHAbin**](https://globalscaletechnologies.com/product/mochabin/) | Armada 7040 | 4 GB | 4× GbE + 10GbE SFP+ | ~350 € | ![Tested](https://img.shields.io/badge/-tested-0A5840?style=flat-square) | Cible principale Full ; mode routeur (pont `br-lan`, DHCP, DNS, isolement de port) |
 | [**MOCHAbin**](https://globalscaletechnologies.com/product/mochabin/) | Armada 7040 | 8 GB | 4× GbE + 10GbE SFP+ | ~450 € | ![Tested](https://img.shields.io/badge/-tested-0A5840?style=flat-square) | Full profile, DPI |
 | [**ESPRESSObin v7**](https://globalscaletechnologies.com/product/espressobin-v7/) | Armada 3720 | 1 GB | 3× GbE (Topaz) | ~50 € | ![Tested](https://img.shields.io/badge/-tested-0A5840?style=flat-square) | Cible Lite entry |
 | [**ESPRESSObin v7**](https://globalscaletechnologies.com/product/espressobin-v7/) | Armada 3720 | 2 GB | 3× GbE (Topaz) | ~70 € | ![Tested](https://img.shields.io/badge/-tested-0A5840?style=flat-square) | Cible Lite, DDR4 |
@@ -45,7 +45,7 @@ SecuBox-Deb fonctionne sur du matériel que vous possédez ou achetez directemen
 
 | Carte | SoC | RAM | Réseau | Prix | Statut | Notes |
 |-------|-----|-----|--------|------|--------|-------|
-| [**Raspberry Pi 400**](https://www.raspberrypi.com/products/raspberry-pi-400/) | BCM2711 | 4 GB | 1× GbE | ~80 € | ![Community](https://img.shields.io/badge/-community-104A88?style=flat-square) | USB-Eth recommandé |
+| [**Raspberry Pi 400**](https://www.raspberrypi.com/products/raspberry-pi-400/) | BCM2711 | 4 GB | 1× GbE | ~80 € | ![Tested](https://img.shields.io/badge/-tested-0A5840?style=flat-square) | En service depuis le 27/10/2026 : nœud du maillage, publié par une MOCHAbin. USB-Eth recommandé pour un rôle de passerelle |
 | [**Raspberry Pi 4 Model B**](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | BCM2711 | 4 GB | 1× GbE | ~60 € | ![Community](https://img.shields.io/badge/-community-104A88?style=flat-square) | Validé en 4 GB (premier pas au doigt, Hall) ; écran officiel 7" DSI + tactile : paquet optionnel `secubox-rpi-dsi` |
 | [**Raspberry Pi 5**](https://www.raspberrypi.com/products/raspberry-pi-5/) | BCM2712 | **8 GB** | 1× GbE | ~90 € | ![Wishlist](https://img.shields.io/badge/-wishlist-6B6963?style=flat-square) | **À préférer** pour une nouvelle box RPi : 8 GB conseillés (4 GB = minimum fonctionnel) |
 | [**NanoPi R6S**](https://www.friendlyelec.com/index.php?route=product/product&product_id=289) | RK3588S | 8 GB | 2× 2.5GbE | ~140 € | ![Experimental](https://img.shields.io/badge/-experimental-C04E24?style=flat-square) | En test |
