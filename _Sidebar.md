@@ -16,6 +16,7 @@
 * [[Trixie]] | [FR](Trixie-FR)
 * [[Hardware-Matrix]]
 * [[RPi-Ecran-DSI-7]]
+* [[MirrorNet-Infrastructure-Distribuee]]
 * [[Roadmap]]
 * [[Profils]]
 * [[Modules-by-Profile]] 📦 lite / isp / full : ce qu'embarque chaque profil | [FR](Modules-by-Profile-FR)
