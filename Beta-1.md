@@ -39,7 +39,15 @@ Clé mobile amd64 en machine virtuelle, avec kiosque et 2 Go de mémoire :
 | Chromium (kiosque) | environ 950 Mo, somme surestimée par la mémoire partagée |
 | Écriture sur la persistance | 210 Mo |
 
-La comparaison avec `lite` et avec une version sans kiosque reste à faire.
+Le même système, sans redémarrer, avec le kiosque puis sans :
+
+| Mesure | Avec kiosque | Sans kiosque |
+|---|---|---|
+| Mémoire et swap utilisés | environ 1 720 à 2 050 Mo | environ 1 450 à 1 760 Mo |
+| Charge processeur (1 min) | 1,4 à 1,7 | 0,1 à 0,2 |
+| Services actifs | 46 | 43 |
+
+Retirer le kiosque libère donc environ 270 à 290 Mo et surtout le processeur. Le temps de démarrage sans kiosque et la comparaison avec `lite` restent à mesurer.
 
 ## Autres images
 
@@ -50,4 +58,5 @@ Chaque carte (MOCHAbin, VM x64 et arm64, Raspberry Pi 4/400, ESPRESSObin v7 et U
 - **Pas encore essayé :** Freebox réelle, IPv6, vraie clé USB sur un autre PC, TV Privacy sur un vrai téléviseur, installation d'un profil au premier démarrage.
 - **Clé en Wi-Fi ou derrière un répéteur :** la clé ne règle pas la Freebox et le signale. Branchez-la en filaire.
 - **Clé arrachée sans extinction :** le DNS de la box reste réglé sur la clé. Remettez-le à la main dans l'interface de la box.
+- **Tableau de bord :** les pages Dashboard, Vue d'ensemble et Santé peuvent afficher des états différents, et le mode réseau, l'espace disque et la barre d'état sont inexacts ou mal placés. Le blocage n'est pas concerné.
 - **Mot de passe :** changez le mot de passe par défaut dès la première connexion.
