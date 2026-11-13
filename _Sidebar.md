@@ -80,6 +80,7 @@
 * [[Aurora-Design]] 🎨 design system admin | [FR](Aurora-Design-FR)
 * [[Admin-Panels-Gallery]] 🖼️ galerie des 37 pages | [FR](Admin-Panels-Gallery-FR)
 * [[ThreatMesh]] 🛰️ blocklist souveraine (feeds + mesh, sans CAPI) | [FR](ThreatMesh-FR)
+* [Analyse défense : WAF, DNS, maillage](Analyse-Defense-FR) 🧭 relevé 2026-11-13 et évolution waf-ng / ThreatMesh
 * [[Modules|MODULES-EN]] 🇬🇧
 * [[MODULES-FR]] 🇫🇷
 * [[MODULES-DE]] 🇩🇪
