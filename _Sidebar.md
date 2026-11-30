@@ -18,6 +18,7 @@
 * [[RPi-Ecran-DSI-7]]
 * [[MirrorNet-Infrastructure-Distribuee]]
 * [[Roadmap]]
+* [Méthode de développement](Methode-Developpement-FR) 🧭 terrain d'abord, gk2 avant le parc
 * [[Profils]]
 * [[Modules-by-Profile]] 📦 lite / isp / full : ce qu'embarque chaque profil | [FR](Modules-by-Profile-FR)
 * [[Modules-by-Family]] 🗂️ les modules par famille | [FR](Modules-by-Family-FR)
