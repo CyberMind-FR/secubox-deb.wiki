@@ -18,9 +18,9 @@ cd secubox-deb
 
 # Download or build image
 # Option A: Download release
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
-gunzip secubox-live-amd64-bookworm.img.gz
-mv secubox-live-amd64-bookworm.img output/
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-trixie.img.gz
+gunzip secubox-live-amd64-trixie.img.gz
+mv secubox-live-amd64-trixie.img output/
 
 # Option B: Build locally
 sudo bash image/build-live-usb.sh
@@ -89,7 +89,7 @@ qemu-system-x86_64 \
     -m 4096 \
     -cpu host \
     -smp 4 \
-    -drive file=output/secubox-live-amd64-bookworm.img,format=raw \
+    -drive file=output/secubox-live-amd64-trixie.img,format=raw \
     -bios /usr/share/ovmf/OVMF.fd \
     -vga virtio \
     -display gtk \

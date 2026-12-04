@@ -16,7 +16,7 @@
 
 ## 下载
 
-**最新版本：** [secubox-live-amd64-bookworm.img.gz](https://github.com/CyberMind-FR/secubox-deb/releases/latest)
+**最新版本：** [secubox-live-amd64-trixie.img.gz](https://github.com/CyberMind-FR/secubox-deb/releases/latest)
 
 ## 功能特性
 
@@ -36,7 +36,7 @@
 lsblk
 
 # 写入（将 /dev/sdX 替换为你的设备！）
-zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+zcat secubox-live-amd64-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
 sync
 ```
 

@@ -129,7 +129,8 @@ L'interrupteur DIP à 5 positions contrôle la source de boot et la vitesse CPU.
 
 ```bash
 # Sur votre PC
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Formater la clé en FAT32 ou ext4
 sudo mkfs.vfat /dev/sdb1
@@ -138,7 +139,7 @@ sudo mkfs.ext4 /dev/sdb1
 
 # Copier l'image
 sudo mount /dev/sdb1 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo umount /mnt
 ```
 
@@ -157,10 +158,10 @@ scanning usb for storage devices... 1 Storage Device(s) found
             Capacity: 29510.4 MB = 28.8 GB
 
 => ls usb 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 
 => setenv loadaddr 0x1000000
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 314543223 bytes read in 3422 ms (87.7 MiB/s)
 
 => gzwrite mmc 1 $loadaddr $filesize
@@ -174,10 +175,10 @@ writing to mmc 1...
 ```
 => mmc dev 0
 => ls mmc 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 
 => setenv loadaddr 0x1000000
-=> load mmc 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load mmc 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 => gzwrite mmc 1 $loadaddr $filesize
 ```
 
@@ -189,7 +190,7 @@ Si vous avez un serveur TFTP :
 => setenv serverip 192.168.1.100
 => setenv ipaddr 192.168.1.50
 => setenv loadaddr 0x1000000
-=> tftpboot $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> tftpboot $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 => gzwrite mmc 1 $loadaddr $filesize
 ```
 
@@ -198,7 +199,7 @@ Si vous avez un serveur TFTP :
 Pour les fichiers `.img` non compressés (plus lent, nécessite une clé USB plus grande) :
 
 ```
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img
 => mmc dev 1
 => mmc write $loadaddr 0 $filesize
 ```

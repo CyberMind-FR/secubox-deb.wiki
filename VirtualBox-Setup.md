@@ -45,10 +45,11 @@ Then open `https://127.0.0.1:9443` and log in with `admin` / `secubox` (change i
 From GitHub Releases:
 ```bash
 # Latest release
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vm-x64-bookworm.vdi.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-vm-x64-trixie.img.gz
 
 # Decompress
-gunzip secubox-vm-x64-bookworm.vdi.gz
+gunzip secubox-minimal-vm-x64-trixie.img.gz
+VBoxManage convertfromraw secubox-minimal-vm-x64-trixie.img secubox-minimal-vm-x64-trixie.vdi --format VDI
 ```
 
 ### 2. Create VirtualBox VM
@@ -81,7 +82,7 @@ VBoxManage storageattach "SecuBox" \
   --port 0 \
   --device 0 \
   --type hdd \
-  --medium secubox-vm-x64-bookworm.vdi
+  --medium secubox-minimal-vm-x64-trixie.vdi
 
 # Start VM
 VBoxManage startvm "SecuBox" --type gui

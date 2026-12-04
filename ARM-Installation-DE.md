@@ -66,13 +66,14 @@ Formatieren Sie ein USB-Laufwerk mit einer FAT32- oder ext4-Partition und kopier
 
 ```bash
 # Image herunterladen
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 
 # USB-Laufwerk mounten (angenommen /dev/sdb1)
 sudo mount /dev/sdb1 /mnt
 
 # Image kopieren
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 
 # Unmounten
 sudo umount /mnt
@@ -85,7 +86,7 @@ Bei Verwendung eines SecuBox Live USB kopieren Sie das Image auf die Persistenz-
 ```bash
 # Die Persistenz-Partition ist bereits ext4
 sudo mount /dev/sdX4 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo umount /mnt
 ```
 
@@ -124,13 +125,13 @@ scanning usb for storage devices... 1 Storage Device(s) found
 Für FAT32-Partition (Partition 1):
 ```
 => ls usb 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 ```
 
 Für ext4-Partition (Partition 4 auf Live USB):
 ```
 => ls usb 0:4
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 ```
 
 ### 5. Auf eMMC flashen
@@ -141,10 +142,10 @@ Für ext4-Partition (Partition 4 auf Live USB):
 
 # Image von USB laden
 # Für FAT32 (Partition 1):
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Für ext4 (Partition 4):
-=> load usb 0:4 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:4 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Auf eMMC schreiben mit automatischer Dekomprimierung
 => gzwrite mmc 1 $loadaddr $filesize
@@ -172,7 +173,7 @@ Wenn das Image auf der SD-Karte statt USB ist:
 => mmc dev 0                    # SD-Karte auswählen
 => ls mmc 0:1                   # Dateien auflisten
 => setenv loadaddr 0x1000000
-=> load mmc 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load mmc 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 => gzwrite mmc 1 $loadaddr $filesize    # Auf eMMC schreiben
 ```
 

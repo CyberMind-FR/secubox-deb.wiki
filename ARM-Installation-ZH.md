@@ -66,13 +66,14 @@ minicom -D /dev/ttyUSB0 -b 115200
 
 ```bash
 # Download the image
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Mount USB drive (assuming /dev/sdb1)
 sudo mount /dev/sdb1 /mnt
 
 # Copy image
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 
 # Unmount
 sudo umount /mnt
@@ -85,7 +86,7 @@ sudo umount /mnt
 ```bash
 # The persistence partition is already ext4
 sudo mount /dev/sdX4 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo umount /mnt
 ```
 
@@ -124,13 +125,13 @@ scanning usb for storage devices... 1 Storage Device(s) found
 对于 FAT32 分区（分区 1）：
 ```
 => ls usb 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 ```
 
 对于 ext4 分区（Live USB 上的分区 4）：
 ```
 => ls usb 0:4
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 ```
 
 ### 5. 刷写到 eMMC
@@ -141,10 +142,10 @@ scanning usb for storage devices... 1 Storage Device(s) found
 
 # Load image from USB
 # For FAT32 (partition 1):
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 
 # For ext4 (partition 4):
-=> load usb 0:4 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:4 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Write to eMMC with automatic decompression
 => gzwrite mmc 1 $loadaddr $filesize
@@ -172,7 +173,7 @@ Saving Environment to SPI Flash... done
 => mmc dev 0                    # Select SD card
 => ls mmc 0:1                   # List files
 => setenv loadaddr 0x1000000
-=> load mmc 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load mmc 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 => gzwrite mmc 1 $loadaddr $filesize    # Write to eMMC
 ```
 

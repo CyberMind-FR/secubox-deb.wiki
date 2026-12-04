@@ -16,7 +16,7 @@ Booten Sie SecuBox direkt von einem USB-Laufwerk mit allen vorinstallierten Pake
 
 ## Download
 
-**Neueste Version:** [secubox-live-amd64-bookworm.img.gz](https://github.com/CyberMind-FR/secubox-deb/releases/latest)
+**Neueste Version:** [secubox-live-amd64-trixie.img.gz](https://github.com/CyberMind-FR/secubox-deb/releases/latest)
 
 ## Funktionen
 
@@ -36,7 +36,7 @@ Booten Sie SecuBox direkt von einem USB-Laufwerk mit allen vorinstallierten Pake
 lsblk
 
 # Flashen (ersetzen Sie /dev/sdX durch Ihr Gerät!)
-zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+zcat secubox-live-amd64-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
 sync
 ```
 

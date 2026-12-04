@@ -29,7 +29,7 @@ cd secubox-deb
 bash image/create-vbox-vm.sh --download
 
 # …or pin a specific pre-release:
-bash image/create-vbox-vm.sh --download v3.0.0-alpha.4
+bash image/create-vbox-vm.sh --download v3.0.0-beta.2
 ```
 
 That's it. The script converts the image to VDI, creates an EFI VM named
@@ -43,7 +43,7 @@ Useful flags (see `--help`): `--headless`, `-m/--memory MB`, `-c/--cpus N`,
 
 ```bash
 # Pass an explicit .img / .img.gz / .vdi (skips the download):
-bash image/create-vbox-vm.sh output/secubox-live-amd64-bookworm.img
+bash image/create-vbox-vm.sh output/secubox-live-amd64-trixie.img
 # With no argument it picks the newest secubox-live-amd64-*.img* in output/.
 ```
 
@@ -70,11 +70,11 @@ If you prefer to drive `VBoxManage` yourself:
 
 ```bash
 # 1) Get + extract the image
-gh release download v3.0.0-alpha.4 -p 'secubox-live-amd64-bookworm.img.gz'
-gunzip secubox-live-amd64-bookworm.img.gz
+gh release download v3.0.0-beta.2 -p 'secubox-live-amd64-trixie.img.gz'
+gunzip secubox-live-amd64-trixie.img.gz
 
 # 2) Convert to VDI
-VBoxManage convertfromraw secubox-live-amd64-bookworm.img secubox-live.vdi --format VDI
+VBoxManage convertfromraw secubox-live-amd64-trixie.img secubox-live.vdi --format VDI
 
 # 3) Create + configure (EFI, NAT port-forwards)
 VM="SecuBox-Live"
@@ -125,7 +125,7 @@ systemctl status 'secubox-*' --no-pager | head
 ```bash
 VBoxManage controlvm "SecuBox-Live" poweroff 2>/dev/null || true
 VBoxManage unregistervm "SecuBox-Live" --delete
-rm -f secubox-live.vdi secubox-live-amd64-bookworm.img
+rm -f secubox-live.vdi secubox-live-amd64-trixie.img
 ```
 
 ## See also

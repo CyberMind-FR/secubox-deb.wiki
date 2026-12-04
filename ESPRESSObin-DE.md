@@ -137,7 +137,8 @@ Vorkompilierte U-Boot-Skripte automatisieren den Boot- und Flash-Prozess.
 
 ```bash
 # Skripte und Image herunterladen
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 wget https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/board/espressobin-v7/boot-usb.scr
 wget https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/board/espressobin-v7/flash-emmc.scr
 
@@ -146,7 +147,7 @@ sudo mkfs.vfat -F 32 /dev/sdb1
 
 # Dateien kopieren
 sudo mount /dev/sdb1 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo cp boot-usb.scr /mnt/boot.scr
 sudo cp flash-emmc.scr /mnt/
 sudo umount /mnt
@@ -192,7 +193,8 @@ USB-Laufwerk entfernen. SecuBox bootet von eMMC.
 
 ```bash
 # Auf Ihrem PC
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 
 # USB als FAT32 oder ext4 formatieren
 sudo mkfs.vfat /dev/sdb1
@@ -201,7 +203,7 @@ sudo mkfs.ext4 /dev/sdb1
 
 # Image kopieren
 sudo mount /dev/sdb1 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo umount /mnt
 ```
 
@@ -220,10 +222,10 @@ scanning usb for storage devices... 1 Storage Device(s) found
             Capacity: 29510.4 MB = 28.8 GB
 
 => ls usb 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 
 => setenv loadaddr 0x1000000
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 314543223 bytes read in 3422 ms (87.7 MiB/s)
 
 => gzwrite mmc 1 $loadaddr $filesize

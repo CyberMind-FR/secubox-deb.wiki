@@ -137,7 +137,8 @@ Pre-compiled U-Boot scripts automate the boot and flash process.
 
 ```bash
 # Download scripts and image
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 wget https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/board/espressobin-v7/boot-usb.scr
 wget https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/board/espressobin-v7/flash-emmc.scr
 
@@ -146,7 +147,7 @@ sudo mkfs.vfat -F 32 /dev/sdb1
 
 # Copy files
 sudo mount /dev/sdb1 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo cp boot-usb.scr /mnt/boot.scr
 sudo cp flash-emmc.scr /mnt/
 sudo umount /mnt
@@ -192,7 +193,8 @@ Remove USB drive. SecuBox will boot from eMMC.
 
 ```bash
 # On your PC
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Format USB as FAT32 or ext4
 sudo mkfs.vfat /dev/sdb1
@@ -201,7 +203,7 @@ sudo mkfs.ext4 /dev/sdb1
 
 # Copy image
 sudo mount /dev/sdb1 /mnt
-sudo cp secubox-espressobin-v7-bookworm.img.gz /mnt/
+sudo cp secubox-minimal-espressobin-v7-trixie.img.gz /mnt/
 sudo umount /mnt
 ```
 
@@ -220,10 +222,10 @@ scanning usb for storage devices... 1 Storage Device(s) found
             Capacity: 29510.4 MB = 28.8 GB
 
 => ls usb 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 
 => setenv loadaddr 0x1000000
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 314543223 bytes read in 3422 ms (87.7 MiB/s)
 
 => gzwrite mmc 1 $loadaddr $filesize
@@ -237,10 +239,10 @@ writing to mmc 1...
 ```
 => mmc dev 0
 => ls mmc 0:1
-       314543223 secubox-espressobin-v7-bookworm.img.gz
+       314543223 secubox-minimal-espressobin-v7-trixie.img.gz
 
 => setenv loadaddr 0x1000000
-=> load mmc 0:1 $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> load mmc 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 => gzwrite mmc 1 $loadaddr $filesize
 ```
 
@@ -252,7 +254,7 @@ If you have a TFTP server:
 => setenv serverip 192.168.1.100
 => setenv ipaddr 192.168.1.50
 => setenv loadaddr 0x1000000
-=> tftpboot $loadaddr secubox-espressobin-v7-bookworm.img.gz
+=> tftpboot $loadaddr secubox-minimal-espressobin-v7-trixie.img.gz
 => gzwrite mmc 1 $loadaddr $filesize
 ```
 
@@ -261,7 +263,7 @@ If you have a TFTP server:
 For uncompressed `.img` files (slower, requires larger USB):
 
 ```
-=> load usb 0:1 $loadaddr secubox-espressobin-v7-bookworm.img
+=> load usb 0:1 $loadaddr secubox-minimal-espressobin-v7-trixie.img
 => mmc dev 1
 => mmc write $loadaddr 0 $filesize
 ```

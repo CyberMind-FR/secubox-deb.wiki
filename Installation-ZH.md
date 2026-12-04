@@ -47,7 +47,7 @@ sudo apt install secubox-full
 | 开发板 | 镜像 |
 |--------|------|
 | MOCHAbin | `secubox-mochabin-bookworm.img.gz` |
-| ESPRESSObin v7 | `secubox-espressobin-v7-bookworm.img.gz` |
+| ESPRESSObin v7 | `secubox-minimal-espressobin-v7-trixie.img.gz` |
 | ESPRESSObin Ultra | `secubox-espressobin-ultra-bookworm.img.gz` |
 | VM x64 | `secubox-vm-x64-bookworm.img.gz` |
 
@@ -161,7 +161,7 @@ systemctl enable --now nftables
 
 ### 软件
 
-- Debian 12 (bookworm)
+- Debian 13 (trixie)
 - systemd
 - Python 3.11+
 

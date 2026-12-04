@@ -50,7 +50,8 @@ sudo pacman -S qemu-system-aarch64 edk2-ovmf
 
 ```bash
 # From releases
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-espressobin-v7-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-minimal-espressobin-v7-trixie.img.xz
+xz -dc secubox-minimal-espressobin-v7-trixie.img.xz | gzip -c > secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Or build locally
 sudo bash image/build-image.sh --board vm-arm64
@@ -60,10 +61,10 @@ sudo bash image/build-image.sh --board vm-arm64
 
 ```bash
 # GUI mode (default)
-bash image/create-qemu-arm64-vm.sh secubox-espressobin-v7-bookworm.img.gz
+bash image/create-qemu-arm64-vm.sh secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Headless mode (serial console)
-bash image/create-qemu-arm64-vm.sh --no-gui secubox-espressobin-v7-bookworm.img.gz
+bash image/create-qemu-arm64-vm.sh --no-gui secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Custom resources
 bash image/create-qemu-arm64-vm.sh --ram 2048 --cpus 2 secubox-arm64.img
@@ -84,7 +85,7 @@ Default credentials: `admin` / `secubox`
 
 ```bash
 # Decompress image
-gunzip -k secubox-espressobin-v7-bookworm.img.gz
+gunzip -k secubox-minimal-espressobin-v7-trixie.img.gz
 
 # Create UEFI vars file
 truncate -s 64M /tmp/uefi-vars.fd
@@ -98,7 +99,7 @@ qemu-system-aarch64 \
   -m 4096 \
   -drive if=pflash,format=raw,file=/usr/share/qemu-efi-aarch64/QEMU_EFI.fd,readonly=on \
   -drive if=pflash,format=raw,file=/tmp/uefi-vars.fd \
-  -drive if=virtio,format=raw,file=secubox-espressobin-v7-bookworm.img \
+  -drive if=virtio,format=raw,file=secubox-minimal-espressobin-v7-trixie.img \
   -netdev user,id=net0,hostfwd=tcp::2222-:22,hostfwd=tcp::8080-:80,hostfwd=tcp::8443-:443 \
   -device virtio-net-pci,netdev=net0 \
   -device virtio-rng-pci \

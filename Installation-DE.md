@@ -32,7 +32,7 @@ sudo apt install secubox-lite
 curl -fsSL https://apt.secubox.in/gpg.key | gpg --dearmor -o /etc/apt/keyrings/secubox.gpg
 
 # Repository hinzufügen
-echo "deb [signed-by=/etc/apt/keyrings/secubox.gpg] https://apt.secubox.in bookworm main" \
+echo "deb [signed-by=/etc/apt/keyrings/secubox.gpg] https://apt.secubox.in trixie main" \
   | sudo tee /etc/apt/sources.list.d/secubox.list
 
 # Aktualisieren und installieren
@@ -46,19 +46,19 @@ sudo apt install secubox-full
 
 | Board | Image |
 |-------|-------|
-| MOCHAbin | `secubox-mochabin-bookworm.img.gz` |
-| ESPRESSObin v7 | `secubox-espressobin-v7-bookworm.img.gz` |
-| ESPRESSObin Ultra | `secubox-espressobin-ultra-bookworm.img.gz` |
-| VM x64 | `secubox-vm-x64-bookworm.img.gz` |
+| MOCHAbin | `secubox-lite-mochabin-trixie.img.gz` |
+| ESPRESSObin v7 | `secubox-minimal-espressobin-v7-trixie.img.gz` |
+| ESPRESSObin Ultra | `secubox-lite-espressobin-ultra-trixie.img.xz` |
+| VM x64 | `secubox-minimal-vm-x64-trixie.img.gz` |
 
 ### Auf SD-Karte / eMMC flashen
 
 ```bash
 # Herunterladen
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-mochabin-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-lite-mochabin-trixie.img.gz
 
 # Auf SD-Karte flashen
-gunzip -c secubox-mochabin-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+gunzip -c secubox-lite-mochabin-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
 sync
 ```
 
@@ -66,10 +66,10 @@ sync
 
 ```bash
 # Dekomprimieren
-gunzip secubox-vm-x64-bookworm.img.gz
+gunzip secubox-minimal-vm-x64-trixie.img.gz
 
 # In VDI konvertieren
-VBoxManage convertfromraw secubox-vm-x64-bookworm.img secubox.vdi --format VDI
+VBoxManage convertfromraw secubox-minimal-vm-x64-trixie.img secubox.vdi --format VDI
 
 # VM erstellen
 VBoxManage createvm --name SecuBox --ostype Debian_64 --register
@@ -84,9 +84,9 @@ VBoxManage startvm SecuBox
 ### QEMU-Einrichtung
 
 ```bash
-gunzip secubox-vm-x64-bookworm.img.gz
+gunzip secubox-minimal-vm-x64-trixie.img.gz
 qemu-system-x86_64 \
-  -drive file=secubox-vm-x64-bookworm.img,format=raw \
+  -drive file=secubox-minimal-vm-x64-trixie.img,format=raw \
   -enable-kvm \
   -m 2048 \
   -smp 2 \
@@ -161,7 +161,7 @@ systemctl enable --now nftables
 
 ### Software
 
-- Debian 12 (bookworm)
+- Debian 13 (trixie)
 - systemd
 - Python 3.11+
 
