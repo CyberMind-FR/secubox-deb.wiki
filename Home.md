@@ -87,6 +87,10 @@ L'architecture repose sur six modules canoniques organisés en chemin hamiltonie
 
 ## 🔴 Démarrage rapide — Bêta 2
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/assets/poster/secubox-beta2.jpg" alt="SecuBox 3.0 — Bêta 2 : installeur en 1 étape, Vigie SOC, administration fermée à Internet, plusieurs box et plusieurs sites, box plus légères, pages vivantes, essai VirtualBox en 1 commande" width="900">
+</p>
+
 > Tester, installer ou démarrer la release **`v3.0.0-beta.2`** — en machine virtuelle ou sur matériel réel arm64. Le plus simple (A) ne demande aucun clone du dépôt : un seul script, qui télécharge l'image et vérifie sa somme.
 
 ### 🖥️ A. En VM — le plus rapide (une commande)
