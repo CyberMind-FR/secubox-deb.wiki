@@ -9,7 +9,7 @@
 
 **CyberMind · Gondwana · Notre-Dame-du-Cruet · Savoie** | [EN](Home) | [FR](Home-FR) | [中文](Home-ZH)
 
-Vollständige Sicherheitsappliance-Lösung auf Debian bookworm in drei Profilen (lite, isp, full). Entwickelt für GlobalScale ARM64-Boards (MOCHAbin, ESPRESSObin, Raspberry Pi) und x86_64-Systeme. **rund 190 Pakete** mit **2000+ API-Endpunkten**.
+Vollständige Sicherheitsappliance-Lösung auf Debian 13 trixie (amd64 und ARM64) mit Dienstprofilen (minimal, mobile, lite, isp, full…), aktuelle Version **v3.0.0-beta.2**. Entwickelt für GlobalScale ARM64-Boards (MOCHAbin, ESPRESSObin, Raspberry Pi) und x86_64-Systeme. **rund 190 Pakete** mit **2000+ API-Endpunkten**.
 
 ---
 
@@ -38,8 +38,8 @@ Dann `https://127.0.0.1:9443`, Zugang `admin` / `secubox` (beim ersten Login än
 Direkt von USB auf physischer Hardware booten:
 
 ```bash
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
-zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-trixie.img.gz
+zcat secubox-live-amd64-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
 ```
 
 Siehe [[Live-USB]] für vollständige Anleitung.
@@ -70,7 +70,7 @@ Siehe [[Installation]] für detaillierte Anweisungen.
 | Board | SoC | Profil | Anwendungsfall |
 |-------|-----|--------|----------------|
 | MOCHAbin | Armada 7040 | Full | Enterprise Gateway |
-| ESPRESSObin v7 | Armada 3720 | Lite | Home/SMB Router |
+| ESPRESSObin v7 2 GB (ohne eMMC) | Armada 3720 | Lite | Home/SMB Router |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | Home mit Wi-Fi |
 | Raspberry Pi 4 / 400 | BCM2711 | Minimal, Mobile, Lite | Kiosk, Mesh-Knoten |
 | Raspberry Pi 400 | BCM2711 | Full | Maker-Projekte |

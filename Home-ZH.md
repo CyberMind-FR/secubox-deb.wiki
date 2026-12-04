@@ -9,7 +9,7 @@
 
 **Debian 安全设备** | [English](Home) | [Français](Home-FR)
 
-SecuBox 是一个完整的安全设备解决方案，基于 Debian bookworm，提供 lite、isp、full 三种配置，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin、Raspberry Pi）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
+SecuBox 是一个完整的安全设备解决方案，基于 Debian 13 trixie（amd64 与 ARM64），提供多种服务配置（minimal、mobile、lite、isp、full…），当前版本 **v3.0.0-beta.2**，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin、Raspberry Pi）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
 
 ---
 
@@ -39,10 +39,10 @@ powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
 
 ```bash
 # 下载
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
+wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-trixie.img.gz
 
 # 写入 USB 驱动器（将 /dev/sdX 替换为您的设备）
-zcat secubox-live-amd64-bookworm.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
+zcat secubox-live-amd64-trixie.img.gz | sudo dd of=/dev/sdX bs=4M status=progress
 sync
 ```
 
@@ -115,7 +115,7 @@ sudo apt install secubox-full   # 或 secubox-lite
 | 开发板 | SoC | 配置 | 用途 |
 |--------|-----|------|------|
 | MOCHAbin | Armada 7040 | Full | 企业网关 |
-| ESPRESSObin v7 | Armada 3720 | Lite | 家庭/中小企业路由器 |
+| ESPRESSObin v7 2 GB（无 eMMC） | Armada 3720 | Lite | 家庭/中小企业路由器 |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | 带 Wi-Fi 的家庭网关 |
 | Raspberry Pi 4 / 400 | BCM2711 | Minimal, Mobile, Lite | 信息亭、网状节点 |
 | Raspberry Pi 4/5 | BCM2711/2712 | Lite/Full | 创客项目 |
