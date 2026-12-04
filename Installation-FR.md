@@ -84,7 +84,23 @@ Un passage interactif (avec confirmation) est aussi possible depuis le système 
 
 ## Machine virtuelle
 
-Le plus rapide, depuis un clone du dépôt :
+Le plus rapide, **sans cloner le dépôt** : un seul script télécharge l'image de la dernière release, vérifie sa somme SHA256 et la démarre dans VirtualBox ([[Essayer-dans-VirtualBox]]).
+
+```bash
+# Linux, macOS Intel
+curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh
+bash secubox-vbox.sh test            # image prête (minimal) ; « install » démarre l'installateur
+```
+
+```powershell
+# Windows
+Invoke-WebRequest https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.ps1 -OutFile secubox-vbox.ps1
+powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
+```
+
+Ouvrez ensuite `https://127.0.0.1:9443`, identifiants `admin` / `secubox` (à changer à la première connexion) ; SSH sur le port 2222.
+
+Depuis un clone du dépôt (image live) :
 
 ```bash
 git clone https://github.com/CyberMind-FR/secubox-deb.git

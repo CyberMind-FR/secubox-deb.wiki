@@ -15,7 +15,7 @@
 
 ## Téléchargement
 
-Depuis la [dernière release](https://github.com/CyberMind-FR/secubox-deb/releases/latest) (ligne actuelle : `v3.0.0-alpha.12`, une préversion) :
+Depuis la [dernière release](https://github.com/CyberMind-FR/secubox-deb/releases/latest) (version actuelle : `v3.0.0-beta.2`, une bêta ; pour l'essayer en VM sans cloner, voir [[Essayer-dans-VirtualBox]]) :
 
 | Fichier | Usage |
 |---|---|

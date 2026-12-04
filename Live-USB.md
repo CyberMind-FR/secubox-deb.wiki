@@ -15,7 +15,7 @@
 
 ## Download
 
-From the [latest release](https://github.com/CyberMind-FR/secubox-deb/releases/latest) (current line: `v3.0.0-alpha.12`, a pre-release):
+From the [latest release](https://github.com/CyberMind-FR/secubox-deb/releases/latest) (current release: `v3.0.0-beta.2`, a beta; to try it in a VM without cloning, see [[Essayer-dans-VirtualBox]]):
 
 | Asset | Use |
 |---|---|

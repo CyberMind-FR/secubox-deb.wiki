@@ -15,31 +15,23 @@ Vollständige Sicherheitsappliance-Lösung auf Debian bookworm in drei Profilen 
 
 ## 🔴 BOOT — Schnellstart
 
-### VirtualBox (2 Minuten) ⭐
+### VirtualBox — ein Befehl, ohne Klonen ⭐
 
-Testen Sie SecuBox sofort in VirtualBox — kein USB-Laufwerk erforderlich:
-
-```bash
-# Neuestes Image herunterladen
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
-gunzip secubox-live-amd64-bookworm.img.gz
-
-# In VDI-Format konvertieren
-VBoxManage convertfromraw secubox-live-amd64-bookworm.img secubox-live.vdi --format VDI
-
-# VM erstellen und starten
-curl -sLO https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/image/create-vbox-vm.sh
-chmod +x create-vbox-vm.sh
-./create-vbox-vm.sh secubox-live.vdi
-```
-
-**Einzeiler mit automatischem Download:**
+Beta 2 in VirtualBox testen: das Skript lädt das Image der neuesten Release, prüft die SHA256-Summe, erstellt und startet die VM.
 
 ```bash
-curl -sL https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/image/create-vbox-vm.sh | bash -s -- --download
+# Linux, macOS Intel
+curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh
+bash secubox-vbox.sh test
 ```
 
-Siehe [[Live-USB-VirtualBox]] für vollständige Dokumentation.
+```powershell
+# Windows
+Invoke-WebRequest https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.ps1 -OutFile secubox-vbox.ps1
+powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
+```
+
+Dann `https://127.0.0.1:9443`, Zugang `admin` / `secubox` (beim ersten Login ändern). `install` statt `test` startet den Installer. Details: [[Essayer-dans-VirtualBox]].
 
 ### Live USB (Hardware) ⚡
 

@@ -20,21 +20,23 @@ Quick guide to run SecuBox in VirtualBox for testing and development.
 
 ---
 
-## Quick Start (Automated)
+## Quick Start (one command, no clone)
+
+The current release (`v3.0.0-beta.2`) ships a standalone launcher: it downloads the image from the latest release, checks its SHA256, creates and boots the VM. See [[Essayer-dans-VirtualBox]].
 
 ```bash
-# Download and run the setup script
-curl -fsSL https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/scripts/vbox-setup.sh | bash
+# Linux, macOS Intel
+curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh
+bash secubox-vbox.sh test
 ```
 
-Or download manually:
-```bash
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vm-x64-bookworm.vdi.gz
-gunzip secubox-vm-x64-bookworm.vdi.gz
-bash scripts/vbox-setup.sh --vdi secubox-vm-x64-bookworm.vdi
+```powershell
+# Windows
+Invoke-WebRequest https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.ps1 -OutFile secubox-vbox.ps1
+powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
 ```
 
----
+Then open `https://127.0.0.1:9443` and log in with `admin` / `secubox` (change it at first login); SSH on port 2222. Use `install` instead of `test` to boot the installer.
 
 ## Manual Setup
 

@@ -84,7 +84,23 @@ An interactive run (with a confirmation prompt) is also possible from the live s
 
 ## Virtual machine
 
-The fastest path, from a clone of the repository:
+The fastest path, **no clone needed**: one script downloads the image from the latest release, checks its SHA256 and boots it in VirtualBox ([[Essayer-dans-VirtualBox]]).
+
+```bash
+# Linux, macOS Intel
+curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh
+bash secubox-vbox.sh test            # ready image (minimal); "install" boots the installer
+```
+
+```powershell
+# Windows
+Invoke-WebRequest https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.ps1 -OutFile secubox-vbox.ps1
+powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
+```
+
+Then open `https://127.0.0.1:9443` and log in with `admin` / `secubox` (change it at first login); SSH on port 2222.
+
+From a clone of the repository (live image helper):
 
 ```bash
 git clone https://github.com/CyberMind-FR/secubox-deb.git

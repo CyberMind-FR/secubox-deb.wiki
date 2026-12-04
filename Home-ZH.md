@@ -15,41 +15,23 @@ SecuBox 是一个完整的安全设备解决方案，基于 Debian bookworm，�
 
 ## 快速开始
 
-### VirtualBox（2 分钟）⭐
+### VirtualBox — 一条命令，无需克隆 ⭐
 
-在 VirtualBox 中即时测试 SecuBox - 无需 USB 驱动器：
-
-```bash
-# 下载镜像
-wget https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-live-amd64-bookworm.img.gz
-gunzip secubox-live-amd64-bookworm.img.gz
-
-# 转换为 VDI 格式
-VBoxManage convertfromraw secubox-live-amd64-bookworm.img secubox-live.vdi --format VDI
-
-# 创建并启动虚拟机（使用我们的脚本）
-curl -sLO https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/image/create-vbox-vm.sh
-chmod +x create-secubox-vm.sh
-./create-secubox-vm.sh secubox-live.vdi
-```
-
-**或者一行命令自动下载：**
+在 VirtualBox 中试用 beta 2：脚本下载最新发布的镜像，校验 SHA256，创建并启动虚拟机。
 
 ```bash
-curl -sL https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/image/create-vbox-vm.sh | bash -s -- --download
+# Linux, macOS Intel
+curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh
+bash secubox-vbox.sh test
 ```
 
-**访问方式（等待 30-60 秒启动）：**
+```powershell
+# Windows
+Invoke-WebRequest https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.ps1 -OutFile secubox-vbox.ps1
+powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
+```
 
-| 服务 | 访问方式 |
-|------|----------|
-| **SSH** | `ssh -p 2222 root@localhost` |
-| **Web 界面** | https://localhost:9443 |
-| **密码** | `secubox` |
-
-完整文档和故障排除请参阅 [[Live-USB-VirtualBox]]。
-
----
+然后打开 `https://127.0.0.1:9443`，账号 `admin` / `secubox`（首次登录时修改）。用 `install` 代替 `test` 启动安装程序。详见 [[Essayer-dans-VirtualBox]]。
 
 ### Live USB（硬件）
 
