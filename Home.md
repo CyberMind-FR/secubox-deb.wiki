@@ -131,7 +131,7 @@ Nécessite `qemu-system-aarch64` + `qemu-efi-aarch64` (`apt install qemu-system-
 
 ### 🔌 C. Sur matériel réel arm64 (MOCHAbin / ESPRESSObin / Raspberry Pi)
 
-> ESPRESSObin v7 (1 Go) : suivre le [guide pas à pas](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/INSTALL-ESPRESSOBIN.md) et le profil `minimal` ; le WAF et HAProxy saturent cette carte.
+> ESPRESSObin : version retenue **v7 2 Go sans eMMC**, système sur microSD ou clé/disque USB. Une v7 1 Go reste possible en profil `minimal` seulement (le WAF et HAProxy la saturent). [Guide pas à pas](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/INSTALL-ESPRESSOBIN.md).
 
 ```bash
 # 1) Construire l'image (defaut : mochabin) :
@@ -213,7 +213,7 @@ SecuBox-Deb est un projet libre sans campagne de financement participatif, sans 
 | Carte | SoC | Profil | Usage |
 |-------|-----|--------|-------|
 | MOCHAbin | Armada 7040 | Full | Gateway entreprise |
-| ESPRESSObin v7 | Armada 3720 | Lite | Routeur PME/domicile |
+| ESPRESSObin v7 2 Go (sans eMMC) | Armada 3720 | Lite | Routeur PME/domicile |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | Routeur avec Wi-Fi |
 | Raspberry Pi 4 / 400 | BCM2711 | Minimal, Mobile, Lite | Kiosque HDMI, nœud du maillage |
 | Raspberry Pi 4 + écran 7" DSI | BCM2711 | Mobile | Écran tactile local |
