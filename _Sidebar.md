@@ -37,6 +37,7 @@
 ### 🔴 BOOT — Démarrer
 
 * [[Multiboot]] ⭐
+* [[Essayer-dans-VirtualBox]] ⚡ bêta 2 en 1 commande (Linux, macOS, Windows)
 * [[Live-USB-VirtualBox]] `run-vbox.sh`
 * [[Live-USB-QEMU]] `run-qemu.sh`
 * [[Live-USB]] | [FR](Live-USB-FR) | [DE](Live-USB-DE) | [中文](Live-USB-ZH)

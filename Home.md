@@ -91,6 +91,8 @@ L'architecture repose sur six modules canoniques organisés en chemin hamiltonie
 
 ### 🖥️ A. En VM — le plus rapide (une commande)
 
+> **Bêta 2, sans cloner le dépôt** (Linux, macOS Intel, Windows) : **[[Essayer-dans-VirtualBox]]** — `curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh && bash secubox-vbox.sh test` (Windows : `secubox-vbox.ps1`).
+
 VirtualBox amd64, image **téléchargée** depuis les releases GitHub, VM créée automatiquement :
 
 ```bash
