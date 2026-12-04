@@ -47,7 +47,7 @@ sudo apt install secubox-full
 | Board | Image |
 |-------|-------|
 | MOCHAbin | `secubox-lite-mochabin-trixie.img.gz` |
-| ESPRESSObin v7 | `secubox-minimal-espressobin-v7-trixie.img.gz` |
+| ESPRESSObin v7 | `secubox-minimal-espressobin-v7-trixie.img.xz` |
 | ESPRESSObin Ultra | `secubox-lite-espressobin-ultra-trixie.img.xz` |
 | VM x64 | `secubox-minimal-vm-x64-trixie.img.gz` |
 
