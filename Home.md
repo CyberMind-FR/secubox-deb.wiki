@@ -129,18 +129,20 @@ bash image/create-qemu-arm64-vm.sh output/secubox-*-mochabin-trixie.img --conver
 
 Nécessite `qemu-system-aarch64` + `qemu-efi-aarch64` (`apt install qemu-system-arm qemu-efi-aarch64 ovmf`). → **[[QEMU-ARM64]]**
 
-### 🔌 C. Sur matériel réel arm64 (MOCHAbin / ESPRESSObin)
+### 🔌 C. Sur matériel réel arm64 (MOCHAbin / ESPRESSObin / Raspberry Pi)
 
 > ESPRESSObin v7 (1 Go) : suivre le [guide pas à pas](https://github.com/CyberMind-FR/secubox-deb/blob/master/docs/INSTALL-ESPRESSOBIN.md) et le profil `minimal` ; le WAF et HAProxy saturent cette carte.
 
 ```bash
 # 1) Construire l'image (defaut : mochabin) :
 sudo bash image/build-image.sh --board mochabin --out ./output
-#    cibles : mochabin | espressobin-v7 | espressobin-ultra | vm-x64
+#    cibles : mochabin | espressobin-v7 | espressobin-ultra | rpi4 | rpi400 | vm-x64
 
 # 2) Flasher sur SD/eMMC — VÉRIFIEZ le device (lsblk) avant dd :
 sudo dd if=output/secubox-*-mochabin-trixie.img of=/dev/sdX bs=4M status=progress conv=fsync
 ```
+
+**Raspberry Pi 4 / 400** : prendre directement `secubox-{minimal,mobile,lite}-rpi-arm64-trixie.img.gz` (écran 7" : `secubox-mobile-rpi4-dsi-arm64-trixie.img.gz`) dans la [release](https://github.com/CyberMind-FR/secubox-deb/releases/latest) et la flasher sur carte SD ou clé USB — voir **[[RPi-Ecran-DSI-7]]**.
 
 Ou **netboot U-Boot** (images `secubox-mochabin-trixie.img.gz`) — voir **[[ARM-Installation]]** / **[[ESPRESSObin]]**.
 
@@ -213,6 +215,8 @@ SecuBox-Deb est un projet libre sans campagne de financement participatif, sans 
 | MOCHAbin | Armada 7040 | Full | Gateway entreprise |
 | ESPRESSObin v7 | Armada 3720 | Lite | Routeur PME/domicile |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | Routeur avec Wi-Fi |
+| Raspberry Pi 4 / 400 | BCM2711 | Minimal, Mobile, Lite | Kiosque HDMI, nœud du maillage |
+| Raspberry Pi 4 + écran 7" DSI | BCM2711 | Mobile | Écran tactile local |
 | VM x86_64 | — | Full | Test/développement |
 | QEMU ARM64 | Émulé | Full | Test ARM sur x86 |
 

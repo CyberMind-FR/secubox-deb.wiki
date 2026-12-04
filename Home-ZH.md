@@ -9,7 +9,7 @@
 
 **Debian 安全设备** | [English](Home) | [Français](Home-FR)
 
-SecuBox 是一个完整的安全设备解决方案，基于 Debian bookworm，提供 lite、isp、full 三种配置，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
+SecuBox 是一个完整的安全设备解决方案，基于 Debian bookworm，提供 lite、isp、full 三种配置，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin、Raspberry Pi）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
 
 ---
 
@@ -117,6 +117,7 @@ sudo apt install secubox-full   # 或 secubox-lite
 | MOCHAbin | Armada 7040 | Full | 企业网关 |
 | ESPRESSObin v7 | Armada 3720 | Lite | 家庭/中小企业路由器 |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | 带 Wi-Fi 的家庭网关 |
+| Raspberry Pi 4 / 400 | BCM2711 | Minimal, Mobile, Lite | 信息亭、网状节点 |
 | Raspberry Pi 4/5 | BCM2711/2712 | Lite/Full | 创客项目 |
 | VM x86_64 | 任意 | Full | 测试/开发 |
 

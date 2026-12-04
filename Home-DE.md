@@ -9,7 +9,7 @@
 
 **CyberMind · Gondwana · Notre-Dame-du-Cruet · Savoie** | [EN](Home) | [FR](Home-FR) | [中文](Home-ZH)
 
-Vollständige Sicherheitsappliance-Lösung auf Debian bookworm in drei Profilen (lite, isp, full). Entwickelt für GlobalScale ARM64-Boards (MOCHAbin, ESPRESSObin) und x86_64-Systeme. **rund 190 Pakete** mit **2000+ API-Endpunkten**.
+Vollständige Sicherheitsappliance-Lösung auf Debian bookworm in drei Profilen (lite, isp, full). Entwickelt für GlobalScale ARM64-Boards (MOCHAbin, ESPRESSObin, Raspberry Pi) und x86_64-Systeme. **rund 190 Pakete** mit **2000+ API-Endpunkten**.
 
 ---
 
@@ -72,6 +72,7 @@ Siehe [[Installation]] für detaillierte Anweisungen.
 | MOCHAbin | Armada 7040 | Full | Enterprise Gateway |
 | ESPRESSObin v7 | Armada 3720 | Lite | Home/SMB Router |
 | ESPRESSObin Ultra | Armada 3720 | Lite+ | Home mit Wi-Fi |
+| Raspberry Pi 4 / 400 | BCM2711 | Minimal, Mobile, Lite | Kiosk, Mesh-Knoten |
 | Raspberry Pi 400 | BCM2711 | Full | Maker-Projekte |
 | VM x86_64 | Beliebig | Full | Test/Entwicklung |
 | QEMU ARM64 | Emuliert | Full | ARM-Tests auf x86 |
