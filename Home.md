@@ -85,20 +85,27 @@ L'architecture repose sur six modules canoniques organisés en chemin hamiltonie
 
 ---
 
-## 🔴 Démarrage rapide — Alpha 19
+## 🔴 Démarrage rapide — Bêta 2
 
-> Tester, installer ou booter la release **`v3.0.0-alpha.19`** — en machine virtuelle ou sur matériel réel arm64. Toutes les commandes se lancent depuis un clone du dépôt (`git clone` puis `cd secubox-deb`).
+> Tester, installer ou démarrer la release **`v3.0.0-beta.2`** — en machine virtuelle ou sur matériel réel arm64. Le plus simple (A) ne demande aucun clone du dépôt : un seul script, qui télécharge l'image et vérifie sa somme.
 
 ### 🖥️ A. En VM — le plus rapide (une commande)
 
-> **Bêta 2, sans cloner le dépôt** (Linux, macOS Intel, Windows) : **[[Essayer-dans-VirtualBox]]** — `curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh && bash secubox-vbox.sh test` (Windows : `secubox-vbox.ps1`).
-
-VirtualBox amd64, image **téléchargée** depuis les releases GitHub, VM créée automatiquement :
+Linux et macOS Intel :
 
 ```bash
-bash image/create-vbox-vm.sh --download
-# ou une release précise :  bash image/create-vbox-vm.sh --download v3.0.0-alpha.19
+curl -fsSLO https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.sh
+bash secubox-vbox.sh test          # image prête (minimal) ; « install » pour l'installateur
 ```
+
+Windows (PowerShell) :
+
+```powershell
+Invoke-WebRequest https://github.com/CyberMind-FR/secubox-deb/releases/latest/download/secubox-vbox.ps1 -OutFile secubox-vbox.ps1
+powershell -ExecutionPolicy Bypass -File .\secubox-vbox.ps1 test
+```
+
+Options (`--profil minimal|mobile|lite`, mémoire, processeurs, `--headless`) : **[[Essayer-dans-VirtualBox]]**. Identifiants par défaut `admin` / `secubox`, à changer à la première connexion.
 
 La VM redirige les ports invité 22/80/443 vers l'hôte. Accès :
 
@@ -107,7 +114,7 @@ ssh -p 2222 root@localhost           # console
 # portail :  https://localhost:9443/
 ```
 
-→ Détails, options (`--headless`, RAM/CPU, ports) : **[[Live-USB-VirtualBox]]**
+→ Image live depuis un clone du dépôt (`image/create-vbox-vm.sh`) : **[[Live-USB-VirtualBox]]**
 
 ### 🧪 B. En VM ARM64 émulée (QEMU — dev arm64)
 
@@ -183,7 +190,7 @@ SecuBox-Deb est un projet libre sans campagne de financement participatif, sans 
 
 | Élément | Valeur |
 |---------|--------|
-| Release courante | **v3.0.0-alpha.19** (pré-version, 27 octobre 2026) |
+| Release courante | **v3.0.0-beta.2** (bêta, 3 décembre 2026) |
 | Base Debian | **trixie (13)** |
 | Kernel | 6.12 |
 | Paquets | environ 190 |

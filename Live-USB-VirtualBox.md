@@ -7,7 +7,9 @@
 
 # 🔴 Live image → VirtualBox — Quick Start
 
-Test SecuBox (Alpha3, `v3.0.0-alpha`) on VirtualBox in minutes. The helper
+> **Current release `v3.0.0-beta.2`: the simplest way is now [[Essayer-dans-VirtualBox]]** (one script, no clone). This page covers the live image helper from a repository clone.
+
+Test the SecuBox live image on VirtualBox in minutes. The helper
 `image/create-vbox-vm.sh` downloads the live amd64 image from the GitHub
 releases, converts it, and creates + starts the VM — one command.
 

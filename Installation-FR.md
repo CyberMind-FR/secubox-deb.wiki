@@ -13,7 +13,7 @@
 
 **À quoi ça sert.** Choisir la bonne façon de mettre SecuBox sur une machine : une clé USB live pour l'essayer, un installateur sans écran pour dédier un PC, une image prête pour une carte, une machine virtuelle, ou le dépôt APT sur un Debian existant. SecuBox tourne sur **Debian 13 (Trixie)** depuis l'alpha 9 (voir [[Trixie]]).
 
-> **Préversion.** La ligne actuelle est `v3.0.0-alpha.12` (octobre 2026). À essayer sur une box de test, pas sur la connexion dont dépend la maison.
+> **Bêta.** La version actuelle est `v3.0.0-beta.2` (décembre 2026). À essayer sur une machine de rechange, pas sur la connexion dont dépend la maison. Essai le plus rapide, sans clone : [[Essayer-dans-VirtualBox]].
 
 ## Quel chemin ?
 
@@ -26,20 +26,23 @@
 | Ajouter SecuBox à un Debian 13 existant | Dépôt APT | ci-dessous |
 | Livrer des boxes qui se mettent en service seules | Image préparée + Auto-Load | [[Auto-Load-FR]] |
 
-## Fichiers de la release (alpha.12)
+## Fichiers de la release (beta.2)
 
-Les noms d'image suivent `secubox-<profil>-<carte>-<suite>`. Vérifiez toujours la page de la release pour ce qu'elle livre.
+Les noms suivent `secubox-<profil>-<carte>-<suite>` ; les profils des images sont `minimal`, `mobile` et `lite`. Vérifiez toujours la page de la release.
 
 | Cible | Fichier |
 |---|---|
-| Clé live x86-64 (UEFI et BIOS) | `secubox-live-amd64-trixie.img.gz` |
-| Installateur x86-64 sans écran | `secubox-installer-amd64-trixie.iso.gz` et `.img.gz` |
-| VM x64 (VirtualBox, QEMU) | `secubox-full-vm-x64-trixie.img.gz` et `secubox-isp-vm-x64-trixie.img.gz` (coupés en `.part00`, `.part01`) |
-| Raspberry Pi 4 / 400 | `secubox-full-rpi-arm64-trixie.img.gz`, `secubox-isp-rpi-arm64-trixie.img.gz` |
-| MOCHAbin | `secubox-lite-mochabin-trixie.img.gz`, `secubox-isp-mochabin-trixie.img.gz` (coupés) |
-| ESPRESSObin v7 | `secubox-lite-espressobin-v7-trixie.img.xz` (microSD) |
-| Scripts d'aide | `create-vbox-vm.sh`, `create-qemu-arm64-vm.sh` |
-| Sommes de contrôle | `SHA256SUMS` |
+| Installateur x86-64 (clé USB ou ISO) | `secubox-installer-amd64-trixie.img.gz`, `.iso.gz` |
+| Live USB x86-64 | `secubox-live-amd64-trixie.img.gz` |
+| VM x64 (VirtualBox, QEMU) | `secubox-{minimal,mobile}-vm-x64-trixie.img.gz`, `secubox-lite-vm-x64-trixie.img.xz` |
+| VM arm64 (QEMU, UTM) | `secubox-{minimal,mobile,lite}-vm-arm64-trixie.img.gz` |
+| Raspberry Pi 4 / 400 | `secubox-{minimal,mobile,lite}-rpi-arm64-trixie.img.gz`, écran 7" : `secubox-mobile-rpi4-dsi-arm64-trixie.img.gz` |
+| MOCHAbin | `secubox-{minimal,mobile,lite}-mochabin-trixie.img.gz`, live : `secubox-mochabin-live-usb.img.gz` |
+| ESPRESSObin v7 | `secubox-{minimal,mobile}-espressobin-v7-trixie.img.xz`, live : `secubox-espressobin-v7-live-usb.img.gz` |
+| ESPRESSObin Ultra | `secubox-{minimal,mobile,lite}-espressobin-ultra-trixie.img.xz` |
+| Lanceur VirtualBox en une commande | `secubox-vbox.sh` (Linux, macOS Intel), `secubox-vbox.ps1` (Windows) |
+| Autres scripts | `create-vbox-vm.sh`, `create-qemu-arm64-vm.sh` |
+| Sommes de contrôle | `SHA256SUMS`, `SHA256SUMS.installer` |
 
 Les grosses images sont coupées en morceaux de 1900 Mo au plus. Les réunir, puis décompresser :
 
@@ -89,7 +92,7 @@ cd secubox-deb
 ./image/create-vbox-vm.sh --download        # dernière release, crée et démarre la VM
 ```
 
-Options utiles : `--download <tag>` (par exemple `v3.0.0-alpha.12`), `--name`, `--memory` (4096 Mo par défaut), `--cpus` (4 par défaut), `--bridge <interface de l'hôte>` (pont au lieu du NAT), `--headless`, `--no-start`, `--force`. En NAT, l'hôte redirige `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) et `8080 -> 80` (HTTP).
+Options utiles : `--download <tag>` (par exemple `v3.0.0-beta.2`), `--name`, `--memory` (4096 Mo par défaut), `--cpus` (4 par défaut), `--bridge <interface de l'hôte>` (pont au lieu du NAT), `--headless`, `--no-start`, `--force`. En NAT, l'hôte redirige `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) et `8080 -> 80` (HTTP).
 
 VirtualBox ne lance que des images amd64 ; les images ARM64 passent par QEMU (`create-qemu-arm64-vm.sh`, voir [[QEMU-ARM64]]). Pages pas à pas : [[Live-USB-VirtualBox]], [[Live-USB-QEMU]], [[VirtualBox-Setup]].
 

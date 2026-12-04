@@ -17,10 +17,10 @@
 
 | Élément | Valeur |
 |---------|--------|
-| Version release | v3.0.0-alpha.8 (pré-release) |
-| Base Debian | bookworm (12) ; images Trixie (13) pour VM et Raspberry Pi |
+| Version release | v3.0.0-beta.2 (bêta) |
+| Base Debian | trixie (13) |
 | Paquets | environ 190 |
-| Profils | `lite`, `isp`, `full` |
+| Profils | images `minimal`, `mobile`, `lite` ; profils de l'assistant de la Passerelle durcie au Complet |
 
 ### Ce qui est livré et en service
 

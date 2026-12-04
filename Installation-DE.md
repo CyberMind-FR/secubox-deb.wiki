@@ -8,7 +8,7 @@
 # Installationsanleitung
 
 
-> **Hinweis.** Diese Seite ist noch nicht an die aktuelle Version (Debian 13 Trixie, `v3.0.0-alpha.12`) angepasst. Maßgeblich sind die englische Seite [Installation](Installation) und die französische [Installation-FR](Installation-FR).
+> **Hinweis.** Diese Seite ist noch nicht an die aktuelle Version (Debian 13 Trixie, `v3.0.0-beta.2`) angepasst. Maßgeblich sind die englische Seite [Installation](Installation) und die französische [Installation-FR](Installation-FR).
 
 [English](Installation) | [Français](Installation-FR) | [中文](Installation-ZH)
 

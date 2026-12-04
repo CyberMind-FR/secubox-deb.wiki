@@ -13,7 +13,7 @@
 
 **What it is for.** Pick the right way to put SecuBox on a machine: a live USB stick to try it, a headless installer to dedicate a PC, a ready-made image for a board, a virtual machine, or the APT repository on an existing Debian. SecuBox runs on **Debian 13 (Trixie)** since alpha 9 (see [[Trixie]]).
 
-> **Pre-release.** The current line is `v3.0.0-alpha.12` (October 2026). Run it on a test box, not on the link your household depends on.
+> **Beta.** The current release is `v3.0.0-beta.2` (December 2026). Run it on a spare machine, not on the link your household depends on. Fastest try, no clone: [[Essayer-dans-VirtualBox]].
 
 ## Which path?
 
@@ -21,25 +21,28 @@
 |---|---|---|
 | Try SecuBox on a PC without touching its disk | Live image `secubox-live-amd64-trixie.img.gz` on a USB stick | [[Live-USB]] |
 | Dedicate an x86-64 PC, no screen, no keyboard | Installer `secubox-installer-amd64-trixie` (writes to the **first disk**) | below |
-| Run it in a VM (lab, demo) | `create-vbox-vm.sh`, or a VM image | [[Live-USB-VirtualBox]], [[Live-USB-QEMU]] |
+| Run it in a VM (lab, demo) | `secubox-vbox.sh` / `.ps1` (one command, no clone), or a VM image | [[Essayer-dans-VirtualBox]], [[Live-USB-VirtualBox]], [[Live-USB-QEMU]] |
 | Use a board (Raspberry Pi, MOCHAbin, ESPRESSObin) | Board image | [[ARM-Installation]] |
 | Add SecuBox to an existing Debian 13 | APT repository | below |
 | Ship boxes that set themselves up | Prepared image + Auto-Load | [[Auto-Load]] |
 
-## Release assets (alpha.12)
+## Release assets (beta.2)
 
-Image names follow `secubox-<profile>-<board>-<suite>`. Always check the release page for what a given release ships.
+Image names follow `secubox-<profile>-<board>-<suite>`; profiles in images are `minimal`, `mobile` and `lite`. Always check the release page for what a given release ships.
 
 | Target | Asset |
 |---|---|
-| x86-64 live USB (UEFI and BIOS) | `secubox-live-amd64-trixie.img.gz` |
-| x86-64 headless installer | `secubox-installer-amd64-trixie.iso.gz` and `.img.gz` |
-| VM x64 (VirtualBox, QEMU) | `secubox-full-vm-x64-trixie.img.gz` and `secubox-isp-vm-x64-trixie.img.gz` (split in `.part00`, `.part01`) |
-| Raspberry Pi 4 / 400 | `secubox-full-rpi-arm64-trixie.img.gz`, `secubox-isp-rpi-arm64-trixie.img.gz` |
-| MOCHAbin | `secubox-lite-mochabin-trixie.img.gz`, `secubox-isp-mochabin-trixie.img.gz` (split) |
-| ESPRESSObin v7 | `secubox-lite-espressobin-v7-trixie.img.xz` (microSD) |
-| Helper scripts | `create-vbox-vm.sh`, `create-qemu-arm64-vm.sh` |
-| Checksums | `SHA256SUMS` |
+| x86-64 installer (USB stick or ISO) | `secubox-installer-amd64-trixie.img.gz`, `.iso.gz` |
+| x86-64 live USB | `secubox-live-amd64-trixie.img.gz` |
+| VM x64 (VirtualBox, QEMU) | `secubox-{minimal,mobile}-vm-x64-trixie.img.gz`, `secubox-lite-vm-x64-trixie.img.xz` |
+| VM arm64 (QEMU, UTM) | `secubox-{minimal,mobile,lite}-vm-arm64-trixie.img.gz` |
+| Raspberry Pi 4 / 400 | `secubox-{minimal,mobile,lite}-rpi-arm64-trixie.img.gz`, 7" screen: `secubox-mobile-rpi4-dsi-arm64-trixie.img.gz` |
+| MOCHAbin | `secubox-{minimal,mobile,lite}-mochabin-trixie.img.gz`, live: `secubox-mochabin-live-usb.img.gz` |
+| ESPRESSObin v7 | `secubox-{minimal,mobile}-espressobin-v7-trixie.img.xz`, live: `secubox-espressobin-v7-live-usb.img.gz` |
+| ESPRESSObin Ultra | `secubox-{minimal,mobile,lite}-espressobin-ultra-trixie.img.xz` |
+| VirtualBox one-command launcher | `secubox-vbox.sh` (Linux, macOS Intel), `secubox-vbox.ps1` (Windows) |
+| Other helper scripts | `create-vbox-vm.sh`, `create-qemu-arm64-vm.sh` |
+| Checksums | `SHA256SUMS`, `SHA256SUMS.installer` |
 
 Large images are cut into parts of at most 1900 MB. Join them, then decompress:
 
@@ -89,7 +92,7 @@ cd secubox-deb
 ./image/create-vbox-vm.sh --download        # latest release, creates and boots the VM
 ```
 
-Useful options: `--download <tag>` (for example `v3.0.0-alpha.12`), `--name`, `--memory` (default 4096 MB), `--cpus` (default 4), `--bridge <host interface>` (bridged instead of NAT), `--headless`, `--no-start`, `--force`. In NAT mode the host forwards `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) and `8080 -> 80` (HTTP).
+Useful options: `--download <tag>` (for example `v3.0.0-beta.2`), `--name`, `--memory` (default 4096 MB), `--cpus` (default 4), `--bridge <host interface>` (bridged instead of NAT), `--headless`, `--no-start`, `--force`. In NAT mode the host forwards `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) and `8080 -> 80` (HTTP).
 
 VirtualBox only runs amd64 images; ARM64 images go through QEMU (`create-qemu-arm64-vm.sh`, see [[QEMU-ARM64]]). Step-by-step pages: [[Live-USB-VirtualBox]], [[Live-USB-QEMU]], [[VirtualBox-Setup]].
 
