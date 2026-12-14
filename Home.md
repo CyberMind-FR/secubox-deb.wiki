@@ -88,7 +88,7 @@ L'architecture repose sur six modules canoniques organisés en chemin hamiltonie
 ## 🔴 Démarrage rapide — Bêta 4
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/assets/poster/secubox-beta3.jpg" alt="SecuBox 3.0 — Bêta 3 : six langues, sas des robots, labo d'analyse, DMZ protégée, WAF plus clair, courbes complètes" width="900">
+  <img src="https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/assets/poster/secubox-beta4.jpg" alt="SecuBox 3.0 — Bêta 4 : Vivarium, C2 réel par Tor, DeviceLab, registre des botnets, sas telnet, rapports PDF" width="900">
 </p>
 
 > Tester, installer ou démarrer la release **`v3.0.0-beta.4`** — en machine virtuelle ou sur matériel réel arm64. Le plus simple (A) ne demande aucun clone du dépôt : un seul script, qui télécharge l'image et vérifie sa somme.
