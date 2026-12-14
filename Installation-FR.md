@@ -13,7 +13,7 @@
 
 **À quoi ça sert.** Choisir la bonne façon de mettre SecuBox sur une machine : une clé USB live pour l'essayer, un installateur sans écran pour dédier un PC, une image prête pour une carte, une machine virtuelle, ou le dépôt APT sur un Debian existant. SecuBox tourne sur **Debian 13 (Trixie)** depuis l'alpha 9 (voir [[Trixie]]).
 
-> **Bêta.** La version actuelle est `v3.0.0-beta.2` (décembre 2026). À essayer sur une machine de rechange, pas sur la connexion dont dépend la maison. Essai le plus rapide, sans clone : [[Essayer-dans-VirtualBox]].
+> **Bêta.** La version actuelle est `v3.0.0-beta.4` (décembre 2026). À essayer sur une machine de rechange, pas sur la connexion dont dépend la maison. Essai le plus rapide, sans clone : [[Essayer-dans-VirtualBox]].
 
 ## Quel chemin ?
 
@@ -26,7 +26,7 @@
 | Ajouter SecuBox à un Debian 13 existant | Dépôt APT | ci-dessous |
 | Livrer des boxes qui se mettent en service seules | Image préparée + Auto-Load | [[Auto-Load-FR]] |
 
-## Fichiers de la release (beta.2)
+## Fichiers de la release (beta.4)
 
 Les noms suivent `secubox-<profil>-<carte>-<suite>` ; les profils des images sont `minimal`, `mobile` et `lite`. Vérifiez toujours la page de la release.
 
@@ -108,7 +108,7 @@ cd secubox-deb
 ./image/create-vbox-vm.sh --download        # dernière release, crée et démarre la VM
 ```
 
-Options utiles : `--download <tag>` (par exemple `v3.0.0-beta.2`), `--name`, `--memory` (4096 Mo par défaut), `--cpus` (4 par défaut), `--bridge <interface de l'hôte>` (pont au lieu du NAT), `--headless`, `--no-start`, `--force`. En NAT, l'hôte redirige `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) et `8080 -> 80` (HTTP).
+Options utiles : `--download <tag>` (par exemple `v3.0.0-beta.4`), `--name`, `--memory` (4096 Mo par défaut), `--cpus` (4 par défaut), `--bridge <interface de l'hôte>` (pont au lieu du NAT), `--headless`, `--no-start`, `--force`. En NAT, l'hôte redirige `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) et `8080 -> 80` (HTTP).
 
 VirtualBox ne lance que des images amd64 ; les images ARM64 passent par QEMU (`create-qemu-arm64-vm.sh`, voir [[QEMU-ARM64]]). Pages pas à pas : [[Live-USB-VirtualBox]], [[Live-USB-QEMU]], [[VirtualBox-Setup]].
 

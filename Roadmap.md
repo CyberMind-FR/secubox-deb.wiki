@@ -17,7 +17,7 @@
 
 | Élément | Valeur |
 |---------|--------|
-| Version release | v3.0.0-beta.2 (bêta) |
+| Version release | v3.0.0-beta.4 (bêta) |
 | Base Debian | trixie (13) |
 | Paquets | environ 190 |
 | Profils | images `minimal`, `mobile`, `lite` ; profils de l'assistant de la Passerelle durcie au Complet |

@@ -85,13 +85,13 @@ L'architecture repose sur six modules canoniques organisés en chemin hamiltonie
 
 ---
 
-## 🔴 Démarrage rapide — Bêta 2
+## 🔴 Démarrage rapide — Bêta 4
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/assets/poster/secubox-beta2.jpg" alt="SecuBox 3.0 — Bêta 2 : installeur en 1 étape, Vigie SOC, administration fermée à Internet, plusieurs box et plusieurs sites, box plus légères, pages vivantes, essai VirtualBox en 1 commande" width="900">
+  <img src="https://raw.githubusercontent.com/CyberMind-FR/secubox-deb/master/docs/assets/poster/secubox-beta3.jpg" alt="SecuBox 3.0 — Bêta 3 : six langues, sas des robots, labo d'analyse, DMZ protégée, WAF plus clair, courbes complètes" width="900">
 </p>
 
-> Tester, installer ou démarrer la release **`v3.0.0-beta.2`** — en machine virtuelle ou sur matériel réel arm64. Le plus simple (A) ne demande aucun clone du dépôt : un seul script, qui télécharge l'image et vérifie sa somme.
+> Tester, installer ou démarrer la release **`v3.0.0-beta.4`** — en machine virtuelle ou sur matériel réel arm64. Le plus simple (A) ne demande aucun clone du dépôt : un seul script, qui télécharge l'image et vérifie sa somme.
 
 ### 🖥️ A. En VM — le plus rapide (une commande)
 
@@ -194,9 +194,11 @@ SecuBox-Deb est un projet libre sans campagne de financement participatif, sans 
 
 ## Statut
 
+Nouveautés de la bêta 4 : [[Beta-4]] (banc d'analyse « Vivarium », contact C2 par Tor seulement, registre des botnets, DeviceLab).
+
 | Élément | Valeur |
 |---------|--------|
-| Release courante | **v3.0.0-beta.2** (bêta, 3 décembre 2026) |
+| Release courante | **v3.0.0-beta.4** (bêta, 14 décembre 2026) |
 | Base Debian | **trixie (13)** |
 | Kernel | 6.12 |
 | Paquets | environ 190 |

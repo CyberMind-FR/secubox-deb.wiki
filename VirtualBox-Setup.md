@@ -22,7 +22,7 @@ Quick guide to run SecuBox in VirtualBox for testing and development.
 
 ## Quick Start (one command, no clone)
 
-The current release (`v3.0.0-beta.2`) ships a standalone launcher: it downloads the image from the latest release, checks its SHA256, creates and boots the VM. See [[Essayer-dans-VirtualBox]].
+The current release (`v3.0.0-beta.4`) ships a standalone launcher: it downloads the image from the latest release, checks its SHA256, creates and boots the VM. See [[Essayer-dans-VirtualBox]].
 
 ```bash
 # Linux, macOS Intel

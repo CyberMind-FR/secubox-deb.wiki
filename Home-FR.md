@@ -9,7 +9,7 @@
 
 **CyberMind · Gondwana · Notre-Dame-du-Cruet · Savoie** | [EN](Home) | [中文](Home-ZH)
 
-Solution complète d'appliance de sécurité sous Debian 13 trixie (amd64 et ARM64), en profils de services (minimal, mobile, lite, isp, full…), version courante **v3.0.0-beta.2**. Conçue pour les cartes ARM64 GlobalScale (MOCHAbin, ESPRESSObin, Raspberry Pi) et les systèmes x86_64. **environ 190 paquets** avec plus de **3000 points d'API**.
+Solution complète d'appliance de sécurité sous Debian 13 trixie (amd64 et ARM64), en profils de services (minimal, mobile, lite, isp, full…), version courante **v3.0.0-beta.4**. Conçue pour les cartes ARM64 GlobalScale (MOCHAbin, ESPRESSObin, Raspberry Pi) et les systèmes x86_64. **environ 190 paquets** avec plus de **3000 points d'API**.
 
 ---
 
@@ -17,7 +17,9 @@ Solution complète d'appliance de sécurité sous Debian 13 trixie (amd64 et ARM
 
 ### VirtualBox — une commande, sans cloner ⭐
 
-Testez la bêta 2 dans VirtualBox : le script télécharge l'image de la dernière release, vérifie sa somme SHA256, crée et démarre la VM.
+Nouveautés de la bêta 4 : [[Beta-4]] (banc d'analyse, contact C2 par Tor, registre des botnets).
+
+Testez la bêta 4 dans VirtualBox : le script télécharge l'image de la dernière release, vérifie sa somme SHA256, crée et démarre la VM.
 
 ```bash
 # Linux, macOS Intel

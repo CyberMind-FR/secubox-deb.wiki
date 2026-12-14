@@ -5,9 +5,9 @@
   See LICENCE-CMSD-1.0.md for terms.
 -->
 
-# 🔴 BOOT — Essayer dans VirtualBox (bêta 2)
+# 🔴 BOOT — Essayer dans VirtualBox (bêta 4)
 
-Deux scripts, publiés avec la release `v3.0.0-beta.2` et présents dans `image/` :
+Deux scripts, publiés avec la release `v3.0.0-beta.4` et présents dans `image/` :
 `secubox-vbox.sh` (Linux, macOS Intel) et `secubox-vbox.ps1` (Windows). Ils téléchargent l'image depuis la
 release GitHub, vérifient sa somme SHA256 (`SHA256SUMS` ou `SHA256SUMS.installer`), la gardent en cache, créent
 une VM VirtualBox (EFI, 4 Go, 2 vCPU, NAT) et la démarrent. Une VM existante n'est jamais remplacée : le nom
@@ -44,7 +44,7 @@ Modes :
   Le DVD peut rester branché : l'entrée UEFI « SecuBox » démarre le disque une fois l'installation finie.
 
 Options (PowerShell : `-Profil`, `-Nom`, `-Memoire`, `-Cpus`, `-Version`, `-Headless`, `-Attendre`, …) :
-`--nom`, `--memoire` (Mo), `--cpus`, `--version` (défaut `v3.0.0-beta.2`, `latest` possible), `--headless`,
+`--nom`, `--memoire` (Mo), `--cpus`, `--version` (défaut `v3.0.0-beta.4`, `latest` possible), `--headless`,
 `--attendre` (attend la réponse HTTPS), `--port-ssh`, `--port-https`, `--fichier` (image locale, sans
 téléchargement ni vérification), `--cache`.
 
@@ -68,4 +68,4 @@ VBoxManage unregistervm SecuBox-minimal --delete
 Cache : `~/.cache/secubox-vbox` (Linux), `~/Library/Caches/secubox-vbox` (macOS), `%LOCALAPPDATA%\secubox-vbox`
 (Windows). En mode `install`, la VM lit l'`.iso` dans ce cache : ne le videz qu'après l'installation.
 
-Téléchargement : [release v3.0.0-beta.2](https://github.com/CyberMind-FR/secubox-deb/releases/tag/v3.0.0-beta.2) (assets `secubox-vbox.sh`, `secubox-vbox.ps1`). Image live-USB : [[Live-USB-VirtualBox]].
+Téléchargement : [release v3.0.0-beta.4](https://github.com/CyberMind-FR/secubox-deb/releases/tag/v3.0.0-beta.4) (assets `secubox-vbox.sh`, `secubox-vbox.ps1`). Image live-USB : [[Live-USB-VirtualBox]].

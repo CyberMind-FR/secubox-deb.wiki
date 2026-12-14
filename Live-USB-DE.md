@@ -8,7 +8,7 @@
 # Live USB Anleitung
 
 
-> **Hinweis.** Diese Seite ist noch nicht an die aktuelle Version (Debian 13 Trixie, `v3.0.0-beta.2`) angepasst. Maßgeblich sind die englische Seite [Live-USB](Live-USB) und die französische [Live-USB-FR](Live-USB-FR).
+> **Hinweis.** Diese Seite ist noch nicht an die aktuelle Version (Debian 13 Trixie, `v3.0.0-beta.4`) angepasst. Maßgeblich sind die englische Seite [Live-USB](Live-USB) und die französische [Live-USB-FR](Live-USB-FR).
 
 [English](Live-USB) | [Français](Live-USB-FR) | [中文](Live-USB-ZH)
 

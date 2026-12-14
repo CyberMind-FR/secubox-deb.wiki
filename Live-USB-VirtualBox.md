@@ -7,7 +7,7 @@
 
 # 🔴 Live image → VirtualBox — Quick Start
 
-> **Current release `v3.0.0-beta.2`: the simplest way is now [[Essayer-dans-VirtualBox]]** (one script, no clone). This page covers the live image helper from a repository clone.
+> **Current release `v3.0.0-beta.4`: the simplest way is now [[Essayer-dans-VirtualBox]]** (one script, no clone). This page covers the live image helper from a repository clone.
 
 Test the SecuBox live image on VirtualBox in minutes. The helper
 `image/create-vbox-vm.sh` downloads the live amd64 image from the GitHub
@@ -29,7 +29,7 @@ cd secubox-deb
 bash image/create-vbox-vm.sh --download
 
 # …or pin a specific pre-release:
-bash image/create-vbox-vm.sh --download v3.0.0-beta.2
+bash image/create-vbox-vm.sh --download v3.0.0-beta.4
 ```
 
 That's it. The script converts the image to VDI, creates an EFI VM named
@@ -70,7 +70,7 @@ If you prefer to drive `VBoxManage` yourself:
 
 ```bash
 # 1) Get + extract the image
-gh release download v3.0.0-beta.2 -p 'secubox-live-amd64-trixie.img.gz'
+gh release download v3.0.0-beta.4 -p 'secubox-live-amd64-trixie.img.gz'
 gunzip secubox-live-amd64-trixie.img.gz
 
 # 2) Convert to VDI

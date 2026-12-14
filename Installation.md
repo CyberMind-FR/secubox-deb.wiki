@@ -13,7 +13,7 @@
 
 **What it is for.** Pick the right way to put SecuBox on a machine: a live USB stick to try it, a headless installer to dedicate a PC, a ready-made image for a board, a virtual machine, or the APT repository on an existing Debian. SecuBox runs on **Debian 13 (Trixie)** since alpha 9 (see [[Trixie]]).
 
-> **Beta.** The current release is `v3.0.0-beta.2` (December 2026). Run it on a spare machine, not on the link your household depends on. Fastest try, no clone: [[Essayer-dans-VirtualBox]].
+> **Beta.** The current release is `v3.0.0-beta.4` (December 2026). Run it on a spare machine, not on the link your household depends on. Fastest try, no clone: [[Essayer-dans-VirtualBox]].
 
 ## Which path?
 
@@ -26,7 +26,7 @@
 | Add SecuBox to an existing Debian 13 | APT repository | below |
 | Ship boxes that set themselves up | Prepared image + Auto-Load | [[Auto-Load]] |
 
-## Release assets (beta.2)
+## Release assets (beta.4)
 
 Image names follow `secubox-<profile>-<board>-<suite>`; profiles in images are `minimal`, `mobile` and `lite`. Always check the release page for what a given release ships.
 
@@ -108,7 +108,7 @@ cd secubox-deb
 ./image/create-vbox-vm.sh --download        # latest release, creates and boots the VM
 ```
 
-Useful options: `--download <tag>` (for example `v3.0.0-beta.2`), `--name`, `--memory` (default 4096 MB), `--cpus` (default 4), `--bridge <host interface>` (bridged instead of NAT), `--headless`, `--no-start`, `--force`. In NAT mode the host forwards `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) and `8080 -> 80` (HTTP).
+Useful options: `--download <tag>` (for example `v3.0.0-beta.4`), `--name`, `--memory` (default 4096 MB), `--cpus` (default 4), `--bridge <host interface>` (bridged instead of NAT), `--headless`, `--no-start`, `--force`. In NAT mode the host forwards `2222 -> 22` (SSH), `9443 -> 443` (HTTPS) and `8080 -> 80` (HTTP).
 
 VirtualBox only runs amd64 images; ARM64 images go through QEMU (`create-qemu-arm64-vm.sh`, see [[QEMU-ARM64]]). Step-by-step pages: [[Live-USB-VirtualBox]], [[Live-USB-QEMU]], [[VirtualBox-Setup]].
 

@@ -9,7 +9,7 @@
 
 **Debian 安全设备** | [English](Home) | [Français](Home-FR)
 
-SecuBox 是一个完整的安全设备解决方案，基于 Debian 13 trixie（amd64 与 ARM64），提供多种服务配置（minimal、mobile、lite、isp、full…），当前版本 **v3.0.0-beta.2**，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin、Raspberry Pi）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
+SecuBox 是一个完整的安全设备解决方案，基于 Debian 13 trixie（amd64 与 ARM64），提供多种服务配置（minimal、mobile、lite、isp、full…），当前版本 **v3.0.0-beta.4**，专为 GlobalScale ARM64 开发板（MOCHAbin、ESPRESSObin、Raspberry Pi）和 x86_64 系统设计。现在包含 约 **190 个软件包**和 **2000+ 个 API 端点**。
 
 ---
 
@@ -17,7 +17,7 @@ SecuBox 是一个完整的安全设备解决方案，基于 Debian 13 trixie（a
 
 ### VirtualBox — 一条命令，无需克隆 ⭐
 
-在 VirtualBox 中试用 beta 2：脚本下载最新发布的镜像，校验 SHA256，创建并启动虚拟机。
+在 VirtualBox 中试用 beta 4：脚本下载最新发布的镜像，校验 SHA256，创建并启动虚拟机。
 
 ```bash
 # Linux, macOS Intel

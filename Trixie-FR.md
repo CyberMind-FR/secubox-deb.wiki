@@ -17,7 +17,7 @@
 
 ## Ce que livre la release actuelle
 
-Depuis la ligne `v3.0.0-alpha.12` (octobre 2026) jusqu'à la bêta 2 actuelle (`v3.0.0-beta.2`, décembre 2026), tout est en Trixie :
+Depuis la ligne `v3.0.0-alpha.12` (octobre 2026) jusqu'à la bêta 4 actuelle (`v3.0.0-beta.4`, décembre 2026), tout est en Trixie :
 
 | Cible | Image |
 |---|---|

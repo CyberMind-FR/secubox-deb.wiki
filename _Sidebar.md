@@ -5,7 +5,7 @@
   See LICENCE-CMSD-1.0.md for terms.
 -->
 
-**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v3.0.0-beta.2**
+**[SecuBox](Home)** | [FR](Home-FR) | [DE](Home-DE) | [中文](Home-ZH) | **v3.0.0-beta.4**
 
 ---
 
@@ -37,7 +37,8 @@
 ### 🔴 BOOT — Démarrer
 
 * [[Multiboot]] ⭐
-* [[Essayer-dans-VirtualBox]] ⚡ bêta 2 en 1 commande (Linux, macOS, Windows)
+* [[Essayer-dans-VirtualBox]] ⚡ bêta 4 en 1 commande (Linux, macOS, Windows)
+* [[Beta-4]] 🕸️ nouveautés de la bêta 4 (banc d'analyse, registre des botnets)
 * [[Live-USB-VirtualBox]] `run-vbox.sh`
 * [[Live-USB-QEMU]] `run-qemu.sh`
 * [[Live-USB]] | [FR](Live-USB-FR) | [DE](Live-USB-DE) | [中文](Live-USB-ZH)
